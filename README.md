@@ -103,12 +103,19 @@ This repository contains the complete simulation and verification suite for the 
 
 All results in this repository derive their existence and numerical values from a **single algebraic object** — the 19-dimensional Z₃-graded Lie superalgebra — and its unique 44-vector vacuum lattice. The four papers below form a complete, logically ordered chain from algebra to observable physics:
 
+## Publications
+
+> ✅ 3 published　｜　📝 3 preprints　｜　order: algebraic foundation → mixing-angle test → lattice rigor → mass spectrum → atomic constants
+
 | # | Paper | Role | Status | Key Equation |
 |---|---|---|---|---|
-| **0** | **Symmetry 2026, 18(1), 54** | 🔵 Algebraic Foundation — defines and verifies the 19D Z₃-graded Lie superalgebra, proves Jacobi identity closure | ✅ Published | `[F, F] = 0`, `[F, Z] = −TᵃBᵃ` |
-| **1** | **Preprint 202606.1401** | 🟠 Symmetry → Mixing Angles — derives Cabibbo angle & PMNS matrix from S₃×Z₂ orbit dimension ratios | 📝 Preprint | `λ = 73/324` |
-| **2** | **Preprint 202607.0474** | 🟢 Distance → Mass — derives propagator from weighted Cayley graph, computes full flavor mass spectrum | 🆕 Preprint | `M = G(x,A)G(A,y)` |
-| **3** | **Preprint 202606.2217** | 🔴 Local Shape → Atoms — derives orbital quantum numbers & fine-structure constant from octahedral Laplacian spectrum | 📝 Preprint | `α⁻¹ = π√3[I₀/I₁]⁴` |
+| **0** | **Symmetry 2026, 18(1), 54** | 🔵 Algebraic Foundation — defines and verifies the 19D Z₃-graded Lie superalgebra; proves closure of the Jacobi identity | ✅ Published | `[F, F] = 0`, `[F, Z] = −TᵃBᵃ` |
+| **1** | **[The sum-rule residual as an angle-only null test of column-preserving mixing schemes](https://doi.org/10.1142/S021773232750009X)**<br>Mod. Phys. Lett. A, 2026 | 🟦 Mixing-Angle Test — treats the sum-rule residual as an angle-only null test that constrains column-preserving mixing schemes | ✅ Published | `R(θ) → 0` |
+| **2** | **[Exact lattice gauge theory on the octahedron: a rigorous laboratory for confinement, topological rigidity, and the limits of emergent model building](https://doi.org/10.1016/j.nuclphysb.2026.117750)**<br>Nucl. Phys. B, 2026, 117750 | 🟪 Lattice Rigor — constructs an exactly solvable lattice gauge theory on the octahedron; gives rigorous criteria for confinement and topological rigidity | ✅ Published | `— TBD` |
+| **3** | **Preprint 202606.1401** | 🟠 Symmetry → Mixing Angles — derives the Cabibbo angle and the PMNS matrix from S₃×Z₂ orbit dimension ratios | 📝 Preprint | `λ = 73/324` |
+| **4** | **Preprint 202607.0474** | 🟢 Distance → Mass — derives the propagator from a weighted Cayley graph and computes the full flavor mass spectrum | 🆕 Preprint | `M = G(x,A)G(A,y)` |
+| **5** | **Preprint 202606.2217** | 🔴 Local Shape → Atoms — derives orbital quantum numbers and the fine-structure constant from the octahedral Laplacian spectrum | 📝 Preprint | `α⁻¹ = π√3[I₀/I₁]⁴` |
+
 
 > *📘 Beginner note: Think of these four papers as a single argument in four steps. Paper 0 builds the mathematical machine. Paper 1 shows the machine generates mixing angles. Paper 2 shows it generates particle masses. Paper 3 shows it generates atomic structure. The same 44-vector lattice is used in every step — no new assumptions are added.*
 
