@@ -1,0 +1,61 @@
+{
+  "generated_utc": "2026-12-08T12:46:57+00:00",
+  "python": "3.14.6",
+  "arithmetic": "exact integer / rational (fractions.Fraction); no floating point",
+  "checks_total": 9,
+  "checks_passed": 9,
+  "all_passed": true,
+  "elapsed_seconds": 2.4,
+  "checks": [
+    {
+      "name": "check_01_homogeneity_obstruction",
+      "passed": true,
+      "summary": "homogeneity obstruction verified; 6d gives a class, not a number"
+    },
+    {
+      "name": "check_02_rank_and_kernel",
+      "passed": true,
+      "summary": "rank 4, nullity 1, kernel = diagonal ray: N_g exactly free"
+    },
+    {
+      "name": "check_03_cubic_factorisation",
+      "passed": true,
+      "summary": "18a(3a-b)(3a+b) exact on 169 points; symmetry and rays confirmed"
+    },
+    {
+      "name": "check_04_universality_crosscheck",
+      "passed": true,
+      "summary": "brute force agrees with rank argument; diagonal valid for all k"
+    },
+    {
+      "name": "check_05_evans_constant_provenance",
+      "passed": true,
+      "summary": "constant 6 is SU(3) gaugino alone; 2*3+2*2=10 regression guarded"
+    },
+    {
+      "name": "check_06_evans_table1_and_uniqueness",
+      "passed": true,
+      "summary": "Evans Table 1 reproduced exactly; three unique only with Eq.(9)"
+    },
+    {
+      "name": "check_07_hypercharge_residue_classes",
+      "passed": true,
+      "summary": "residue sets {0,1,3,4} (RH) and {0,1,2,3} (LH) both verified"
+    },
+    {
+      "name": "check_08_spinor_and_sterile_direction",
+      "passed": true,
+      "summary": "spinor fixes n_c=3 uniquely; sterile singlet raises nullity to 2"
+    },
+    {
+      "name": "check_09_regime_separation",
+      "passed": true,
+      "summary": "regimes separated: charges give nullity 3, multiplicities give 2"
+    }
+  ],
+  "wording_scan": {
+    "unallowed_defects": 0,
+    "allow_listed": 12,
+    "clean": true
+  }
+}

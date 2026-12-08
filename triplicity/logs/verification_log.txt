@@ -1,0 +1,339 @@
+==============================================================================
+TRIPLICITY -- VERIFICATION LOG
+==============================================================================
+
+Purpose : exact-arithmetic verification of the numerical claims
+          covered by the nine checks in 'A homogeneity obstruction
+          to deriving the number of fermion generations'.
+Scope   : claims outside these checks (experimental limits, the
+          Landau-pole bound) are quoted from sources, not recomputed.
+
+Generated : 2026-12-08 12:46:55 UTC
+Python    : 3.14.6
+Platform  : Windows-11-10.0.26300-SP0
+Arithmetic: Python int / fractions.Fraction in all numerical checks;
+            floating point is used only for wall-clock timing.
+Dependencies: standard library only
+
+------------------------------------------------------------------------------
+CHECK_01_HOMOGENEITY
+------------------------------------------------------------------------------
+
+Part (a): rescaling closure of the fixed-charge system
+  matrix M (rows = SU3^2U1, SU2^2U1, gravitational, U1^3):
+    [2, -4, 2, 0, 0]
+    [3, 0, 0, -3, 0]
+    [6, -12, 6, -6, 6]
+    [6, -192, 24, -54, 216]
+    k=       1: M@(k,k,k,k,k) = ['0', '0', '0', '0']  zero=True
+    k=       2: M@(k,k,k,k,k) = ['0', '0', '0', '0']  zero=True
+    k=       3: M@(k,k,k,k,k) = ['0', '0', '0', '0']  zero=True
+    k=       4: M@(k,k,k,k,k) = ['0', '0', '0', '0']  zero=True
+    k=    1000: M@(k,k,k,k,k) = ['0', '0', '0', '0']  zero=True
+    k= 1000000: M@(k,k,k,k,k) = ['0', '0', '0', '0']  zero=True
+  [PASS] every rescaled diagonal vector is annihilated exactly
+
+Part (b): the 6d global anomaly condition is homogeneous
+  n_g in 1..24 satisfying n_g*(3+1) = 0 mod 6: [3, 6, 9, 12, 15, 18, 21, 24]
+  [PASS] admissible set is exactly the multiples of 3 (a congruence class)
+  [PASS] closed under n_g -> k*n_g for k = 1..39
+
+  CONSEQUENCE: the anomaly alone cannot select 3 over 6 or 9.
+  Selecting three requires minimality + perturbativity (separate inputs).
+
+  VERDICT: PASS -- homogeneity obstruction verified; 6d gives a class, not a number
+
+------------------------------------------------------------------------------
+CHECK_02_RANK_NULLITY
+------------------------------------------------------------------------------
+
+Coefficient matrix with hypercharges fixed to (1,-4,2,-3,6)/6:
+    [2, -4, 2, 0, 0]
+    [3, 0, 0, -3, 0]
+    [6, -12, 6, -6, 6]
+    [6, -192, 24, -54, 216]
+
+  exact rank      = 4
+  unknowns        = 5
+  nullity = 5 - r = 1
+  [PASS] rank is exactly 4
+  [PASS] nullity is exactly 1 (rank-nullity theorem)
+
+  integer kernel basis: [[1, 1, 1, 1, 1]]
+  [PASS] kernel basis has exactly one vector
+  [PASS] kernel vector is the diagonal ray (all entries equal)
+  [PASS] M @ [1, 1, 1, 1, 1] = 0 verified by direct multiplication
+
+  INTERPRETATION
+    - unequal multiplicities are forbidden (universality is EXACT)
+    - the common multiplicity k is FREE for every integer k >= 0
+    - therefore N_g is not determined, and no enumeration is needed
+
+  VERDICT: PASS -- rank 4, nullity 1, kernel = diagonal ray: N_g exactly free
+
+------------------------------------------------------------------------------
+CHECK_03_CUBIC_FACTORISATION
+------------------------------------------------------------------------------
+
+Basis of the linear solution space (hypercharges unknown):
+    (y_Q,y_u,y_d,y_L,y_e) = (a, -a+b, -a-b, -3a, 6a)   [HYPERCHARGES]
+
+Comparing direct evaluation against 18*a*(3a-b)*(3a+b)
+on the grid a,b in [-6,6]  (13 x 13 = 169 points):
+  points tested : 169
+  mismatches    : 0
+  [PASS] closed form agrees with direct evaluation everywhere
+  [PASS] factorisation is symmetric under b -> -b (u <-> d)
+
+  The three linear factors and their rays:
+    a=0, b=1   -> (0, 1, -1, 0, 0)   vector-like direction
+    a=1, b=-3  -> (1, -4, 2, -3, 6)   chiral ray #1
+    a=1, b=+3  -> (1, 2, -4, -3, 6)   chiral ray #2
+  [PASS] ray #1 is (1,-4,2,-3,6)
+  [PASS] ray #2 is (1,2,-4,-3,6)
+  [PASS] u <-> d exchange maps ray #1 to ray #2
+
+  VERDICT: PASS -- 18a(3a-b)(3a+b) exact on 169 points; symmetry and rays confirmed
+
+------------------------------------------------------------------------------
+CHECK_04_UNIVERSALITY_BRUTEFORCE
+------------------------------------------------------------------------------
+
+Exhaustive scan of (n_Q,n_u,n_d,n_L,n_e) in {0,...,6}^5
+  total tuples: 7^5 = 16807
+  tuples examined: 16807
+  solutions found: [(0, 0, 0, 0, 0), (1, 1, 1, 1, 1), (2, 2, 2, 2, 2), (3, 3, 3, 3, 3), (4, 4, 4, 4, 4), (5, 5, 5, 5, 5), (6, 6, 6, 6, 6)]
+  [PASS] solutions are exactly the seven diagonal tuples
+  [PASS] every solution is diagonal
+
+Large-k test (beyond any scan range), confirming the theorem has no bound:
+    k =           10: annihilated = True
+  [PASS] diagonal tuple with k=10 is admissible
+    k =          100: annihilated = True
+  [PASS] diagonal tuple with k=100 is admissible
+    k =        10000: annihilated = True
+  [PASS] diagonal tuple with k=10000 is admissible
+    k =      1000000: annihilated = True
+  [PASS] diagonal tuple with k=1000000 is admissible
+    k =   1000000000: annihilated = True
+  [PASS] diagonal tuple with k=1000000000 is admissible
+
+  VERDICT: PASS -- brute force agrees with rank argument; diagonal valid for all k
+
+------------------------------------------------------------------------------
+CHECK_05_EVANS_CONSTANTS
+------------------------------------------------------------------------------
+
+Gaugino anomaly constants, 2*T(adj) with T(adj)=N for SU(N):
+  SU(3)_c : 2*3 = 6   <- appears in Evans Eq. (1), survives into Eq. (4)
+  SU(2)_L : 2*2 = 4   <- appears in Evans Eq. (2), a SEPARATE equation
+  [PASS] SU(3) constant is 6
+  [PASS] SU(2) constant is 4
+
+REGRESSION: the two constants are NOT added.
+  2*3 + 2*2 = 10   (this is 10, and is NOT the constant in Eq. (4))
+  [PASS] 2*3+2*2 = 10 (guards against the earlier '=6' error)
+  [PASS] the sum differs from the Eq.(4) constant, so 'summed' is wrong
+
+Replaying the elimination symbolically, then evaluating it.
+  [PASS] Yukawa identity r_u+r_d = 4-3r10-r5 holds on a 9x9 grid
+  Eq.(5): r_u+r_d = 4; identity r_u+r_d = 4 - S
+  solving 4 - S = 4 gives S = 3r10+r5 = 0
+  [PASS] Eq.(5) + Yukawa force 3r10+r5 = 0 (solved, not assumed)
+  X = (3r10+r5) - 4 = 0 - 4 = -4
+  [PASS] X = -4 follows from the solved combination
+  cross-check with Table 2 charges r_10=-1, r_5=3: 3r10+r5 = 0, X = -4
+  [PASS] Table 2 charges satisfy the constraint
+  [PASS] Table 2 charges give the same X
+
+  Substituting X = -4 into Eq.(1): 6 + n_g*(-4) = 6 - 4 n_g
+    n_g=1: 6 + 1*(-4) =    2   evans_eq4 =    2
+  [PASS] Eq.(4) at n_g=1 matches the elimination
+    n_g=2: 6 + 2*(-4) =   -2   evans_eq4 =   -2
+  [PASS] Eq.(4) at n_g=2 matches the elimination
+    n_g=3: 6 + 3*(-4) =   -6   evans_eq4 =   -6
+  [PASS] Eq.(4) at n_g=3 matches the elimination
+    n_g=4: 6 + 4*(-4) =  -10   evans_eq4 =  -10
+  [PASS] Eq.(4) at n_g=4 matches the elimination
+    n_g=5: 6 + 5*(-4) =  -14   evans_eq4 =  -14
+  [PASS] Eq.(4) at n_g=5 matches the elimination
+
+  Eq.(9) is also inhomogeneous: 2(-10 n_g + 3) = -20 n_g + 6
+    n_g=3: evans_eq9 = -54, -20*3+6 = -54
+  [PASS] Eq.(9) expands correctly at n_g=3
+    n_g=4: evans_eq9 = -74, -20*4+6 = -74
+  [PASS] Eq.(9) expands correctly at n_g=4
+    n_g=5: evans_eq9 = -94, -20*5+6 = -94
+  [PASS] Eq.(9) expands correctly at n_g=5
+
+  VERDICT: PASS -- constant 6 is SU(3) gaugino alone; 2*3+2*2=10 regression guarded
+
+------------------------------------------------------------------------------
+CHECK_06_EVANS_TABLE_AND_UNIQUENESS
+------------------------------------------------------------------------------
+
+STEP 1 -- reproduce Evans Table 1 from Eq.(4): 6 - 4 n_g = 0 mod N
+  n_g | 6-4n_g | admissible N (divisors)      | published Table 1
+  ----+--------+----------------------------+------------------
+   1  |      2 | [2, 1]                     | [2, 1]
+  [PASS] Table 1 row n_g=1 reproduced exactly
+   2  |     -2 | [2, 1]                     | [2, 1]
+  [PASS] Table 1 row n_g=2 reproduced exactly
+   3  |     -6 | [6, 3, 2, 1]               | [6, 3, 2, 1]
+  [PASS] Table 1 row n_g=3 reproduced exactly
+   4  |    -10 | [10, 5, 2, 1]              | [10, 5, 2, 1]
+  [PASS] Table 1 row n_g=4 reproduced exactly
+   5  |    -14 | [14, 7, 2, 1]              | [14, 7, 2, 1]
+  [PASS] Table 1 row n_g=5 reproduced exactly
+
+STEP 2 -- Eq.(4) ALONE does not give uniqueness
+  n_g=1: R-symmetries (N>2) from Eq.(4) alone = []
+  n_g=2: R-symmetries (N>2) from Eq.(4) alone = []
+  n_g=3: R-symmetries (N>2) from Eq.(4) alone = [6, 3]
+  n_g=4: R-symmetries (N>2) from Eq.(4) alone = [10, 5]
+  n_g=5: R-symmetries (N>2) from Eq.(4) alone = [14, 7]
+  [PASS] n_g=3 allowed by Eq.(4)
+  [PASS] n_g=4 ALSO allowed by Eq.(4)
+  [PASS] n_g=5 ALSO allowed by Eq.(4)
+  => Eq.(4) alone only excludes n_g = 1, 2. Uniqueness needs Eq.(9).
+
+STEP 3 -- add Eq.(9): 2(-10 n_g + 3) = 0 mod N, then intersect
+  n_g | Eq.(9) value | divisors of Eq.(9)                  | intersection
+  ----+--------------+-------------------------------------+-------------
+   3  |          -54 | [54, 27, 18, 9, 6, 3, 2, 1]         | [6, 3, 2, 1]
+        R-symmetries surviving (N>2): [6, 3]
+  [PASS] n_g=3 retains N=6 and N=3
+   4  |          -74 | [74, 37, 2, 1]                      | [2, 1]
+        R-symmetries surviving (N>2): []
+  [PASS] n_g=4 retains NO R-symmetry of order > 2
+   5  |          -94 | [94, 47, 2, 1]                      | [2, 1]
+        R-symmetries surviving (N>2): []
+  [PASS] n_g=5 retains NO R-symmetry of order > 2
+
+STEP 4 -- scope limit: product-group (non-semi-simple) unification
+  Eq.(9) is unavailable, so only Eq.(4) applies and n_g=3,4,5 all survive.
+  Uniqueness of three is therefore CONDITIONAL on a semi-simple embedding.
+  n_g >= 6 is excluded by a Landau pole (input from the source, not computed).
+
+  VERDICT: PASS -- Evans Table 1 reproduced exactly; three unique only with Eq.(9)
+
+------------------------------------------------------------------------------
+CHECK_07_RESIDUE_CLASSES
+------------------------------------------------------------------------------
+
+First, the arithmetic that was previously got wrong:
+  -1/3 mod 1 = 2/3   ->  n = 4
+  [PASS] -1/3 mod 1 equals 2/3 (= 4/6), NOT 2/6
+  [PASS] residue index of -1/3 is n=4
+
+RIGHT-HANDED convention (as in Hattori et al., Q_em = I_3 + Y):
+    q_L  Y =   1/6  ->  n = 1
+    u_R  Y =   2/3  ->  n = 4
+    d_R  Y =  -1/3  ->  n = 4
+    l_L  Y =  -1/2  ->  n = 3
+    e_R  Y =    -1  ->  n = 0
+    Phi  Y =   1/2  ->  n = 3
+  residue set = [0, 1, 3, 4]
+  [PASS] right-handed convention gives exactly {0,1,3,4} (source is CORRECT)
+
+ALL-LEFT-HANDED convention (used elsewhere in this repository):
+    Q    Y =   1/6  ->  n = 1
+    u^c  Y =  -2/3  ->  n = 2
+    d^c  Y =   1/3  ->  n = 2
+    L    Y =  -1/2  ->  n = 3
+    e^c  Y =     1  ->  n = 0
+  residue set = [0, 1, 2, 3]
+  [PASS] left-handed convention gives {0,1,2,3} (a different, also valid, set)
+
+  CONCLUSION: the two sets differ ONLY by convention. Neither is an error.
+  The representation-dependent rule Y = r2/2 - r3/3 (mod Z) is the
+  convention-independent statement, and is what the manuscript quotes.
+
+  VERDICT: PASS -- residue sets {0,1,3,4} (RH) and {0,1,2,3} (LH) both verified
+
+------------------------------------------------------------------------------
+CHECK_08_SPINOR_AND_STERILE
+------------------------------------------------------------------------------
+
+Part (a): spinor counting condition 4(n_c+1) = 2^(n_c+1)
+    n_c=3: 4*4 = 16, 2^4 = 16  <-- SOLUTION
+  solutions in n_c = 0..12: [3]
+  [PASS] unique solution is n_c = 3
+  [PASS] both sides equal 16 at n_c=3
+  NOTE: this fixes n_c. It says nothing about n_g.
+
+Part (b): appending a hypercharge-neutral sterile singlet
+  5-multiplet system: rank = 4, unknowns = 5, nullity = 1
+  matrix with the sterile column appended (all zeros):
+    [2, -4, 2, 0, 0, 0]
+    [3, 0, 0, -3, 0, 0]
+    [6, -12, 6, -6, 6, 0]
+    [6, -192, 24, -54, 216, 0]
+  6-multiplet system: rank = 4, unknowns = 6, nullity = 2
+  [PASS] rank unchanged at 4 (a zero column cannot add rank)
+  [PASS] nullity grows to 2: the sterile count is a free direction
+  integer kernel basis: [[1, 1, 1, 1, 1, 0], [0, 0, 0, 0, 0, 1]]
+  [PASS] kernel basis has two vectors
+
+  This is a linear-algebra ANALOGUE of the topological replacement of
+  missing sterile neutrinos, not a reproduction of the bordism argument.
+
+  VERDICT: PASS -- spinor fixes n_c=3 uniquely; sterile singlet raises nullity to 2
+
+------------------------------------------------------------------------------
+CHECK_09_REGIME_SEPARATION
+------------------------------------------------------------------------------
+
+Regime A: unknowns are HYPERCHARGES, multiplicities all equal one.
+  3 linear conditions on 5 charge unknowns: rank=3, nullity=2
+  [PASS] Regime A linear rank is 3 (two-dimensional charge space)
+  [PASS] (a,-a+b,-a-b,-3a,6a) solves the CHARGE system on an 11x11 grid
+  [PASS] a=1,b=-3a reproduces 6Y of the SM -> these are hypercharges
+  [PASS] generic (a,b) gives negative entries -> cannot be multiplicities
+
+Regime A + one hypercharge-carrying singlet (6 charge unknowns):
+  rank=3, unknowns=6, nullity=3
+  [PASS] Regime A with a charged singlet has nullity THREE
+
+Regime B: unknowns are MULTIPLICITIES, hypercharges fixed.
+  rank=4, unknowns=5, nullity=1
+  + singlet y_nu= 0: rank=4, nullity=2
+  [PASS] rank saturates at 4 for y_nu=0
+  [PASS] Regime B nullity is TWO (not three) for y_nu=0
+  + singlet y_nu= 1: rank=4, nullity=2
+  [PASS] rank saturates at 4 for y_nu=1
+  [PASS] Regime B nullity is TWO (not three) for y_nu=1
+  + singlet y_nu=-1: rank=4, nullity=2
+  [PASS] rank saturates at 4 for y_nu=-1
+  [PASS] Regime B nullity is TWO (not three) for y_nu=-1
+  + singlet y_nu= 2: rank=4, nullity=2
+  [PASS] rank saturates at 4 for y_nu=2
+  [PASS] Regime B nullity is TWO (not three) for y_nu=2
+  + singlet y_nu= 6: rank=4, nullity=2
+  [PASS] rank saturates at 4 for y_nu=6
+  [PASS] Regime B nullity is TWO (not three) for y_nu=6
+
+  The 'three dimensions' statement belongs to Regime A only.
+
+  VERDICT: PASS -- regimes separated: charges give nullity 3, multiplicities give 2
+
+==============================================================================
+SUMMARY
+==============================================================================
+
+  PASS  check_01_homogeneity_obstruction
+  PASS  check_02_rank_and_kernel
+  PASS  check_03_cubic_factorisation
+  PASS  check_04_universality_crosscheck
+  PASS  check_05_evans_constant_provenance
+  PASS  check_06_evans_table1_and_uniqueness
+  PASS  check_07_hypercharge_residue_classes
+  PASS  check_08_spinor_and_sterile_direction
+  PASS  check_09_regime_separation
+
+  9 / 9 checks passed
+  elapsed: 2.40 s
+
+  ALL CHECKS PASSED.
+  Every numerical claim covered by the nine checks is reproduced exactly.
+  Claims outside their scope are quoted from the sources, not recomputed.

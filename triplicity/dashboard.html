@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triplicity — Verification Console</title>
+<style>
+:root{
+  --ink:#070b16; --panel:#0e1424; --panel2:#141c30; --line:#1f2b45;
+  --text:#e8eefc; --dim:#8fa3c8; --cyan:#22d3ee; --amber:#fbbf24;
+  --rose:#fb7185; --green:#34d399; --violet:#a78bfa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--ink); color:var(--text);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  overflow-x:hidden;
+}
+/* animated background lattice */
+#bg{position:fixed;inset:0;z-index:0;opacity:.5}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 90px}
+
+/* ---------- hero ---------- */
+header{padding:74px 0 40px;text-align:center}
+.tag{
+  display:inline-block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cyan);border:1px solid rgba(34,211,238,.35);border-radius:999px;
+  padding:6px 16px;background:rgba(34,211,238,.07);margin-bottom:24px;
+}
+h1{font-size:clamp(28px,5vw,50px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+h1 .grad{
+  background:linear-gradient(100deg,var(--cyan),var(--violet) 45%,var(--amber));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--dim);max-width:660px;margin:20px auto 0;font-size:17px}
+
+/* ---------- status strip ---------- */
+.strip{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:34px 0 8px}
+.pill{
+  display:flex;align-items:center;gap:9px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:11px 17px;font-size:13px;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}
+  70%{box-shadow:0 0 0 11px rgba(52,211,153,0)}
+  100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}
+}
+.pill b{color:var(--text)}
+.pill span{color:var(--dim)}
+
+/* ---------- sections ---------- */
+section{margin-top:60px}
+h2{font-size:22px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:11px}
+h2::before{content:"";width:4px;height:21px;border-radius:2px;background:var(--cyan)}
+.lead{color:var(--dim);font-size:14px;margin-bottom:22px;max-width:800px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- scaling demo ---------- */
+.demo{display:flex;flex-direction:column;gap:18px}
+.ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ctrl label{font-size:13px;color:var(--dim);min-width:112px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;height:5px;border-radius:3px;
+  background:var(--line);flex:1;min-width:170px;outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:19px;height:19px;border-radius:50%;
+  background:var(--cyan);cursor:pointer;border:3px solid var(--ink);
+  box-shadow:0 0 12px rgba(34,211,238,.65);
+}
+input[type=range]::-moz-range-thumb{
+  width:19px;height:19px;border-radius:50%;background:var(--cyan);
+  cursor:pointer;border:3px solid var(--ink);
+}
+.kval{font-variant-numeric:tabular-nums;font-weight:700;color:var(--cyan);min-width:62px;text-align:right}
+.famrow{display:flex;gap:7px;flex-wrap:wrap;min-height:46px;align-items:center}
+.fam{
+  width:26px;height:38px;border-radius:5px;
+  background:linear-gradient(160deg,rgba(34,211,238,.85),rgba(34,211,238,.28));
+  border:1px solid rgba(34,211,238,.55);
+  animation:pop .3s cubic-bezier(.2,1.4,.4,1) backwards;
+}
+.fam.const{
+  background:linear-gradient(160deg,rgba(251,113,133,.9),rgba(251,113,133,.3));
+  border-color:rgba(251,113,133,.6);
+}
+@keyframes pop{from{transform:scale(.3) translateY(9px);opacity:0}to{transform:none;opacity:1}}
+.eq{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:15px;padding:13px 16px;border-radius:10px;background:var(--panel2);
+  border:1px solid var(--line);
+}
+.ok{color:var(--green);font-weight:700}
+.bad{color:var(--rose);font-weight:700}
+.note{font-size:12.5px;color:var(--dim);margin-top:9px}
+
+/* ---------- checks table ---------- */
+.chk{
+  display:flex;align-items:flex-start;gap:14px;padding:15px 17px;
+  border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  margin-bottom:10px;transition:.22s;cursor:pointer;
+}
+.chk:hover{border-color:rgba(34,211,238,.5);transform:translateX(4px)}
+.badge{
+  flex:none;width:44px;height:26px;border-radius:7px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:800;letter-spacing:.06em;
+  background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.4);
+}
+.chk .nm{font-weight:650;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.chk .sm{color:var(--dim);font-size:13px;margin-top:3px}
+.chk .num{color:var(--violet);font-weight:800;font-size:12px;flex:none;width:22px}
+
+/* ---------- rank viz ---------- */
+.rankbar{display:flex;height:44px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.rankbar div{display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#04121a}
+.r4{flex:4;background:linear-gradient(90deg,#22d3ee,#0891b2)}
+.r1{flex:1;background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.ker{
+  margin-top:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;
+  color:var(--amber);text-align:center;
+}
+
+/* ---------- divisor grid ---------- */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{
+  text-align:left;color:var(--dim);font-weight:600;font-size:11px;
+  text-transform:uppercase;letter-spacing:.1em;padding:9px 11px;border-bottom:1px solid var(--line);
+}
+td{padding:11px;border-bottom:1px solid rgba(31,43,69,.55);font-variant-numeric:tabular-nums}
+tr.win{background:rgba(52,211,153,.07)}
+tr.win td{border-bottom-color:rgba(52,211,153,.25)}
+.chip{
+  display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);
+}
+.chip.g{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.4);color:var(--green)}
+.chip.r{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.35);color:var(--rose)}
+
+/* ---------- price table ---------- */
+.price{display:flex;flex-direction:column;gap:9px}
+.prow{
+  display:grid;grid-template-columns:130px 1fr 1fr;gap:14px;align-items:center;
+  padding:13px 15px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);
+  font-size:13px;
+}
+@media(max-width:760px){.prow{grid-template-columns:1fr;gap:6px}}
+.prow .rt{font-weight:700}
+.prow .ip{color:var(--dim);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.prow .ac{font-size:12.5px}
+.bar{width:3px;height:100%;border-radius:2px}
+
+/* ---------- log ---------- */
+.logbox{
+  background:#05080f;border:1px solid var(--line);border-radius:12px;
+  padding:16px;max-height:340px;overflow:auto;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.65;
+  color:#b8c8e8;white-space:pre-wrap;
+}
+.logbox .p{color:var(--green)}
+.logbox .h{color:var(--cyan);font-weight:700}
+
+footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);
+  color:var(--dim);font-size:12.5px;text-align:center}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.btn{
+  display:inline-block;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4);color:var(--cyan);
+  cursor:pointer;transition:.2s;
+}
+.btn:hover{background:rgba(34,211,238,.2)}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="wrap">
+
+<header>
+  <div class="tag">Verification Console</div>
+  <h1>A Homogeneity Obstruction to<br><span class="grad">Deriving the Generation Number</span></h1>
+  <p class="sub">Anomaly conditions are sums over families, so they cannot count families.
+  Every route that succeeds must buy a family-independent input — and that input is the price.</p>
+
+  <div class="strip">
+    <div class="pill"><span class="dot"></span><b id="pPass">9 / 9</b><span>checks passed</span></div>
+    <div class="pill"><b>exact</b><span>integer / rational arithmetic</span></div>
+    <div class="pill"><b>0</b><span>third-party dependencies</span></div>
+    <div class="pill"><b id="pTime">1.76 s</b><span>runtime</span></div>
+  </div>
+</header>
+
+<!-- ============ SCALING DEMO ============ -->
+<section>
+  <h2>The obstruction, live</h2>
+  <p class="lead">Drag the slider. On the left the condition contains only family contributions, so
+  rescaling keeps it at zero. On the right a single non-replicated term is added — and the balance breaks.</p>
+
+  <div class="grid2">
+    <div class="card demo">
+      <div style="font-weight:700;color:var(--cyan);font-size:14px">HOMOGENEOUS &nbsp;·&nbsp; N<sub>g</sub> · f = 0</div>
+      <div class="ctrl">
+        <label>families N<sub>g</sub></label>
+        <input type="range" id="kL" min="1" max="12" value="3">
+        <span class="kval" id="kLv">3</span>
+      </div>
+      <div class="famrow" id="famL"></div>
+      <div class="eq" id="eqL"></div>
+      <div class="note">Zero for <b>every</b> N<sub>g</sub>. The condition fixes a class, never a number.</div>
+    </div>
+
+    <div class="card demo">
+      <div style="font-weight:700;color:var(--amber);font-size:14px">INHOMOGENEOUS &nbsp;·&nbsp; 6 − 4N<sub>g</sub> ≡ 0 (mod N)</div>
+      <div class="ctrl">
+        <label>families N<sub>g</sub></label>
+        <input type="range" id="kR" min="1" max="8" value="3">
+        <span class="kval" id="kRv">3</span>
+      </div>
+      <div class="famrow" id="famR"></div>
+      <div class="eq" id="eqR"></div>
+      <div class="note">The constant <b>6</b> comes from the SU(3) gaugino — one copy, not N<sub>g</sub>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RANK ============ -->
+<section>
+  <h2>Rank 4 on 5 multiplicities</h2>
+  <p class="lead">With hypercharges fixed, all four anomaly conditions — including the cubic one — become
+  linear and homogeneous in the multiplicities. Four pivots force equal multiplicities; one free direction leaves N<sub>g</sub> unconstrained.</p>
+  <div class="card">
+    <div class="rankbar"><div class="r4">rank = 4 &nbsp;(pivots)</div><div class="r1">nullity 1</div></div>
+    <div class="ker">ker M = span{ (1, 1, 1, 1, 1) }</div>
+    <div class="note" style="text-align:center">
+      Equal multiplicities are forced; the common value k is free for <b>every</b> integer — verified up to k = 10<sup>9</sup>.
+      This is a theorem, not a scan.
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIVISORS ============ -->
+<section>
+  <h2>Reproducing the published table</h2>
+  <p class="lead">A congruence C ≡ 0 (mod N) holds exactly when N divides C, so the admissible orders are the
+  divisors of C. Intersecting the two conditions leaves a genuine R-symmetry (N &gt; 2) only at N<sub>g</sub> = 3.</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>N<sub>g</sub></th><th>6 − 4N<sub>g</sub></th><th>orders from Eq.(4)</th><th>∩ Eq.(9)</th><th>N &gt; 2 survives</th></tr></thead>
+      <tbody id="divBody"></tbody>
+    </table>
+    <div class="note">Eq.(4) alone only excludes N<sub>g</sub> = 1, 2. Uniqueness needs Eq.(9), which requires a
+    semi-simple embedding; N<sub>g</sub> ≥ 6 is excluded by a Landau pole (input from the source).</div>
+  </div>
+</section>
+
+<!-- ============ PRICE ============ -->
+<section>
+  <h2>The price of each route</h2>
+  <p class="lead">Reach attaches to the <b>accompanying structure</b>, not to the input. A spinor dimension,
+  an Euler characteristic and a colour number are not themselves observable — their frameworks are.</p>
+  <div class="price" id="priceRows"></div>
+</section>
+
+<!-- ============ CHECKS ============ -->
+<section>
+  <h2>Verification results</h2>
+  <p class="lead">Nine checks, each carrying its own evidence into the log. Click any row to see its excerpt.</p>
+  <div id="checkList"></div>
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <b style="font-size:14px" id="logTitle">Log excerpt — check_01</b>
+      <span class="btn" id="copyBtn">Copy excerpt</span>
+    </div>
+    <div class="logbox" id="logBox">Select a check above.</div>
+  </div>
+</section>
+
+<footer>
+  Yuxuan Zhang · Weitong Hu · Wei Zhang &nbsp;|&nbsp;
+  Jilin University · Aviation University of Air Force<br>
+  Code and logs: <a href="https://github.com/csoftxyz/RIA_EISA/tree/main/triplicity" target="_blank" rel="noopener">github.com/csoftxyz/RIA_EISA/tree/main/triplicity</a><br>
+  <span style="opacity:.7" id="srcNote">Checking for logs/summary.json…</span>
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   Run data.
+
+   The object below is a SNAPSHOT of logs/summary.json, embedded so the
+   page still works when opened directly from the filesystem (browsers
+   block fetch() on file:// URLs).  On load we ATTEMPT to read the live
+   logs/summary.json and, if that succeeds, overwrite the snapshot and
+   reconcile the PASS badges with it.  The footer always states which
+   source is actually in use, so the page never claims live data it
+   did not load.
+   ============================================================ */
+const RUN = {
+  generated:"2026-12-08T11:23:29+00:00", python:"3.14.6",
+  total:9, passed:9, elapsed:1.756,
+  live:false          // becomes true only if the fetch below succeeds
+};
+
+/* Attempt to load the real summary. Served over http(s) this succeeds;
+   opened as a local file it normally fails and we keep the snapshot. */
+async function loadSummary(){
+  const note = document.getElementById('srcNote');
+  try{
+    const res = await fetch('logs/summary.json', {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const j = await res.json();
+
+    RUN.generated = j.generated_utc;
+    RUN.python    = j.python;
+    RUN.total     = j.checks_total;
+    RUN.passed    = j.checks_passed;
+    RUN.elapsed   = j.elapsed_seconds;
+    RUN.live      = true;
+
+    document.getElementById('pPass').textContent = RUN.passed+' / '+RUN.total;
+    document.getElementById('pTime').textContent = RUN.elapsed.toFixed(2)+' s';
+
+    // Reconcile each badge with the live verdict, matched by check name.
+    if(Array.isArray(j.checks)){
+      const byName = {};
+      j.checks.forEach(c => byName[c.name] = c);
+      document.querySelectorAll('.chk').forEach(el=>{
+        const c = CHECKS[+el.dataset.i];
+        const rec = byName[c.n];
+        if(!rec) return;
+        const badge = el.querySelector('.badge');
+        badge.textContent = rec.passed ? 'PASS' : 'FAIL';
+        if(!rec.passed){
+          badge.style.background='rgba(251,113,133,.14)';
+          badge.style.color='#fb7185';
+          badge.style.borderColor='rgba(251,113,133,.45)';
+        }
+        el.querySelector('.sm').textContent = rec.summary;
+      });
+    }
+
+    note.textContent = 'Live data loaded from logs/summary.json ('
+                     + RUN.generated + ', Python ' + RUN.python + ').';
+  }catch(err){
+    note.textContent = 'Showing an embedded snapshot of logs/summary.json '
+                     + '(live read unavailable: ' + err.message + '). '
+                     + 'Log excerpts below are quoted from verification_log.txt. '
+                     + 'Serve this folder over http to load live data.';
+  }
+}
+
+const CHECKS = [
+ {n:"check_01_homogeneity_obstruction", s:"homogeneity obstruction verified; 6d gives a class, not a number",
+  log:`Part (a): rescaling closure of the fixed-charge system
+  matrix M (rows = SU3^2U1, SU2^2U1, gravitational, U1^3):
+    [2, -4, 2, 0, 0]
+    [3, 0, 0, -3, 0]
+    [6, -12, 6, -6, 6]
+    [6, -192, 24, -54, 216]
+    k=       1: M@(k,k,k,k,k) = ['0','0','0','0']  zero=True
+    k=       3: M@(k,k,k,k,k) = ['0','0','0','0']  zero=True
+    k= 1000000: M@(k,k,k,k,k) = ['0','0','0','0']  zero=True
+  [PASS] every rescaled diagonal vector is annihilated exactly
+
+Part (b): the 6d global anomaly condition is homogeneous
+  n_g in 1..24 satisfying n_g*(3+1) = 0 mod 6: [3,6,9,12,15,18,21,24]
+  [PASS] admissible set is exactly the multiples of 3
+  [PASS] closed under n_g -> k*n_g for k = 1..39`},
+
+ {n:"check_02_rank_and_kernel", s:"rank 4, nullity 1, kernel = diagonal ray: N_g exactly free",
+  log:`  exact rank      = 4
+  unknowns        = 5
+  nullity = 5 - r = 1
+  [PASS] rank is exactly 4
+  [PASS] nullity is exactly 1 (rank-nullity theorem)
+
+  integer kernel basis: [[1, 1, 1, 1, 1]]
+  [PASS] kernel basis has exactly one vector
+  [PASS] kernel vector is the diagonal ray (all entries equal)
+  [PASS] M @ [1,1,1,1,1] = 0 verified by direct multiplication
+
+  INTERPRETATION
+    - unequal multiplicities are forbidden (universality is EXACT)
+    - the common multiplicity k is FREE for every integer k >= 0`},
+
+ {n:"check_03_cubic_factorisation", s:"18a(3a-b)(3a+b) exact on 169 points; symmetry and rays confirmed",
+  log:`Comparing direct evaluation against 18*a*(3a-b)*(3a+b)
+on the grid a,b in [-6,6]  (13 x 13 = 169 points):
+  points tested : 169
+  mismatches    : 0
+  [PASS] closed form agrees with direct evaluation everywhere
+  [PASS] factorisation is symmetric under b -> -b (u <-> d)
+
+  The three linear factors and their rays:
+    a=0, b=1   -> (0, 1, -1, 0, 0)   vector-like direction
+    a=1, b=-3  -> (1, -4, 2, -3, 6)  chiral ray #1
+    a=1, b=+3  -> (1, 2, -4, -3, 6)  chiral ray #2
+  [PASS] u <-> d exchange maps ray #1 to ray #2`},
+
+ {n:"check_04_universality_crosscheck", s:"brute force agrees with rank argument; diagonal valid for all k",
+  log:`Exhaustive scan of (n_Q,n_u,n_d,n_L,n_e) in {0,...,6}^5
+  total tuples: 7^5 = 16807
+  tuples examined: 16807
+  solutions found: [(0,0,0,0,0),(1,1,1,1,1),(2,2,2,2,2),
+                    (3,3,3,3,3),(4,4,4,4,4),(5,5,5,5,5),(6,6,6,6,6)]
+  [PASS] solutions are exactly the seven diagonal tuples
+
+Large-k test (beyond any scan range):
+    k =           10: annihilated = True
+    k =         1000: annihilated = True
+    k =   1000000000: annihilated = True`},
+
+ {n:"check_05_evans_constant_provenance", s:"constant 6 is SU(3) gaugino alone; 2*3+2*2=10 regression guarded",
+  log:`Gaugino anomaly constants, 2*T(adj) with T(adj)=N for SU(N):
+  SU(3)_c : 2*3 = 6   <- Evans Eq.(1), survives into Eq.(4)
+  SU(2)_L : 2*2 = 4   <- Evans Eq.(2), a SEPARATE equation
+  [PASS] SU(3) constant is 6
+  [PASS] SU(2) constant is 4
+
+REGRESSION: the two constants are NOT added.
+  2*3 + 2*2 = 10   (this is 10, and is NOT the constant in Eq.(4))
+  [PASS] 2*3+2*2 = 10 (guards against the earlier '=6' error)
+  [PASS] the sum differs from the Eq.(4) constant
+
+  Eq.(5) forces r_u+r_d = 4  =>  X = -4
+  Substituting into Eq.(1): 6 + n_g*(-4) = 6 - 4 n_g
+  [PASS] Eq.(4) matches the elimination at every n_g`},
+
+ {n:"check_06_evans_table1_and_uniqueness", s:"Evans Table 1 reproduced exactly; three unique only with Eq.(9)",
+  log:`STEP 1 -- reproduce Evans Table 1 from Eq.(4)
+  n_g | 6-4n_g | admissible N        | published
+   1  |      2 | [2, 1]              | [2, 1]
+   2  |     -2 | [2, 1]              | [2, 1]
+   3  |     -6 | [6, 3, 2, 1]        | [6, 3, 2, 1]
+   4  |    -10 | [10, 5, 2, 1]       | [10, 5, 2, 1]
+   5  |    -14 | [14, 7, 2, 1]       | [14, 7, 2, 1]
+  [PASS] every row reproduced exactly
+
+STEP 3 -- intersect with Eq.(9)
+   3  | -54 | intersection [6,3,2,1] -> N>2: [6, 3]
+   4  | -74 | intersection [2,1]     -> N>2: []
+   5  | -94 | intersection [2,1]     -> N>2: []
+  [PASS] n_g=3 retains N=6 and N=3
+  [PASS] n_g=4,5 retain NO R-symmetry of order > 2`},
+
+ {n:"check_07_hypercharge_residue_classes", s:"residue sets {0,1,3,4} (RH) and {0,1,2,3} (LH) both verified",
+  log:`First, the arithmetic that was previously got wrong:
+  -1/3 mod 1 = 2/3   ->  n = 4
+  [PASS] -1/3 mod 1 equals 2/3 (= 4/6), NOT 2/6
+
+RIGHT-HANDED convention (Q_em = I_3 + Y):
+    q_L  Y =   1/6  ->  n = 1
+    u_R  Y =   2/3  ->  n = 4
+    d_R  Y =  -1/3  ->  n = 4
+    l_L  Y =  -1/2  ->  n = 3
+    e_R  Y =    -1  ->  n = 0
+  residue set = [0, 1, 3, 4]
+  [PASS] right-handed convention gives {0,1,3,4} (source CORRECT)
+
+ALL-LEFT-HANDED convention:
+  residue set = [0, 1, 2, 3]
+  [PASS] left-handed convention gives {0,1,2,3}`},
+
+ {n:"check_08_spinor_and_sterile_direction", s:"spinor fixes n_c=3 uniquely; sterile singlet raises nullity to 2",
+  log:`Part (a): spinor counting 4(n_c+1) = 2^(n_c+1)
+    n_c=3: 4*4 = 16, 2^4 = 16  <-- SOLUTION
+  solutions in n_c = 0..12: [3]
+  [PASS] unique solution is n_c = 3
+  NOTE: this fixes n_c. It says nothing about n_g.
+
+Part (b): appending a hypercharge-neutral sterile singlet
+  5-multiplet system: rank = 4, nullity = 1
+  6-multiplet system: rank = 4, nullity = 2
+  [PASS] rank unchanged at 4 (a zero column cannot add rank)
+  [PASS] nullity grows to 2: the sterile count is a free direction`},
+
+ {n:"check_09_regime_separation", s:"regimes separated: charges give nullity 3, multiplicities give 2",
+  log:`Regime A: unknowns are HYPERCHARGES, multiplicities all equal one.
+  3 linear conditions on 5 charge unknowns: rank=3, nullity=2
+  [PASS] Regime A linear rank is 3
+  [PASS] (a,-a+b,-a-b,-3a,6a) solves the CHARGE system on an 11x11 grid
+  [PASS] a=1,b=-3a reproduces 6Y of the SM -> these are hypercharges
+  [PASS] generic (a,b) gives negative entries -> cannot be multiplicities
+
+Regime A + one hypercharge-carrying singlet (6 charge unknowns):
+  rank=3, unknowns=6, nullity=3
+  [PASS] Regime A with a charged singlet has nullity THREE
+
+Regime B: unknowns are MULTIPLICITIES, hypercharges fixed.
+  rank=4, unknowns=5, nullity=1
+  + singlet y_nu= 0: rank=4, nullity=2
+  + singlet y_nu= 1: rank=4, nullity=2
+  [PASS] Regime B nullity is TWO (not three)
+
+  The 'three dimensions' statement belongs to Regime A only.`},
+];
+
+const DIVROWS = [
+ {ng:1, c:2,   e4:"2, 1",       inter:"—",         surv:null, win:false},
+ {ng:2, c:-2,  e4:"2, 1",       inter:"—",         surv:null, win:false},
+ {ng:3, c:-6,  e4:"6, 3, 2, 1", inter:"6, 3, 2, 1",surv:"6, 3",win:true},
+ {ng:4, c:-10, e4:"10, 5, 2, 1",inter:"2, 1",      surv:"",   win:false},
+ {ng:5, c:-14, e4:"14, 7, 2, 1",inter:"2, 1",      surv:"",   win:false}
+];
+
+const PRICE = [
+ {r:"4d anomalies", i:"none (homogeneous)",        a:"— cannot fix N_g",              c:"#8fa3c8"},
+ {r:"6d global",    i:"none (homogeneous)",        a:"KK tower; fixes N_g mod 3",     c:"#8fa3c8"},
+ {r:"Discrete R",   i:"SU(3) gaugino 2T(adj)",     a:"light gauginos: direct",        c:"#34d399"},
+ {r:"Spinor",       i:"dim of SO(10) spinor",      a:"unified gauge sector: p decay", c:"#34d399"},
+ {r:"Bordism",      i:"Pontryagin / bordism data", a:"none known",                    c:"#fb7185"},
+ {r:"String",       i:"Euler characteristic χ(X)", a:"moduli, extra U(1), relics",    c:"#34d399"},
+ {r:"3-3-1",        i:"colour number N_c",         a:"Z′, bileptons",                 c:"#34d399"}
+];
+
+/* ============================================================
+   Background lattice animation
+   ============================================================ */
+const cv=document.getElementById('bg'), cx=cv.getContext('2d');
+let W,H,t=0;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize(); addEventListener('resize',resize);
+function draw(){
+  cx.clearRect(0,0,W,H);
+  const gap=46;
+  for(let x=gap/2;x<W;x+=gap){
+    for(let y=gap/2;y<H;y+=gap){
+      const col=Math.round(x/gap)%3;
+      const w=Math.sin(t*.012+x*.018+y*.011);
+      const r=col===0?1.9:1.0;
+      const a=col===0?.20+w*.13:.05+w*.035;
+      cx.beginPath();
+      cx.fillStyle=col===0?`rgba(34,211,238,${Math.max(a,0)})`
+                          :`rgba(143,163,200,${Math.max(a,0)})`;
+      cx.arc(x,y,r,0,6.2832); cx.fill();
+    }
+  }
+  t++; requestAnimationFrame(draw);
+}
+draw();
+
+/* ============================================================
+   Scaling demo
+   ============================================================ */
+function renderFamilies(el,n,withConst){
+  el.innerHTML='';
+  const shown=Math.min(n,12);
+  for(let i=0;i<shown;i++){
+    const d=document.createElement('div');
+    d.className='fam'; d.style.animationDelay=(i*32)+'ms';
+    el.appendChild(d);
+  }
+  if(withConst){
+    const c=document.createElement('div');
+    c.className='fam const'; c.style.animationDelay=(shown*32)+'ms';
+    c.title='family-independent constant';
+    el.appendChild(c);
+  }
+}
+function updL(){
+  const k=+document.getElementById('kL').value;
+  document.getElementById('kLv').textContent=k;
+  renderFamilies(document.getElementById('famL'),k,false);
+  document.getElementById('eqL').innerHTML=
+    `A·(${k},${k},${k},${k},${k}) = (0,0,0,0) &nbsp;<span class="ok">✓ zero for every k</span>`;
+}
+function divisorsOf(n){
+  n=Math.abs(n); if(n===0) return [];
+  const out=[]; for(let i=1;i<=n;i++) if(n%i===0) out.push(i);
+  return out.sort((a,b)=>b-a);
+}
+function updR(){
+  const ng=+document.getElementById('kR').value;
+  document.getElementById('kRv').textContent=ng;
+  renderFamilies(document.getElementById('famR'),ng,true);
+  const C=6-4*ng;
+  const ds=divisorsOf(C).filter(N=>N>2);
+  const verdict = ds.length
+    ? `<span class="ok">✓ R-symmetry N = ${ds.join(', ')}</span>`
+    : `<span class="bad">✗ no R-symmetry (N &gt; 2)</span>`;
+  document.getElementById('eqR').innerHTML=
+    `6 − 4·${ng} = <b>${C}</b> &nbsp;→&nbsp; ${verdict}`;
+}
+document.getElementById('kL').addEventListener('input',updL);
+document.getElementById('kR').addEventListener('input',updR);
+updL(); updR();
+
+/* ============================================================
+   Tables and lists
+   ============================================================ */
+document.getElementById('divBody').innerHTML = DIVROWS.map(r=>`
+  <tr class="${r.win?'win':''}">
+    <td><b>${r.ng}</b></td>
+    <td>${r.c}</td>
+    <td><span class="chip">${r.e4}</span></td>
+    <td><span class="chip ${r.win?'g':(r.inter==='—'?'':'r')}">${r.inter}</span></td>
+    <td>${r.surv===null?'<span style="color:#8fa3c8">—</span>'
+        : r.surv? `<span class="chip g">${r.surv}</span>`
+        : '<span class="chip r">none</span>'}</td>
+  </tr>`).join('');
+
+document.getElementById('priceRows').innerHTML = PRICE.map(p=>`
+  <div class="prow">
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="bar" style="background:${p.c};min-height:26px"></div>
+      <span class="rt">${p.r}</span>
+    </div>
+    <div class="ip">${p.i}</div>
+    <div class="ac" style="color:${p.c}">${p.a}</div>
+  </div>`).join('');
+
+document.getElementById('checkList').innerHTML = CHECKS.map((c,i)=>`
+  <div class="chk" data-i="${i}">
+    <span class="num">${String(i+1).padStart(2,'0')}</span>
+    <span class="badge">PASS</span>
+    <div><div class="nm">${c.n}</div><div class="sm">${c.s}</div></div>
+  </div>`).join('');
+
+function showLog(i){
+  document.getElementById('logTitle').textContent='Log excerpt — '+CHECKS[i].n;
+  const box=document.getElementById('logBox');
+  box.innerHTML = CHECKS[i].log
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/\[PASS\]/g,'<span class="p">[PASS]</span>')
+    .replace(/^(Part .*|STEP .*|REGRESSION.*|INTERPRETATION.*)$/gm,'<span class="h">$1</span>');
+  box.dataset.raw = CHECKS[i].log;
+}
+document.querySelectorAll('.chk').forEach(el=>
+  el.addEventListener('click',()=>showLog(+el.dataset.i)));
+showLog(0);
+
+document.getElementById('copyBtn').addEventListener('click',function(){
+  const raw=document.getElementById('logBox').dataset.raw||'';
+  navigator.clipboard?.writeText(raw).then(()=>{
+    this.textContent='Copied ✓';
+    setTimeout(()=>this.textContent='Copy excerpt',1600);
+  }).catch(()=>{ this.textContent='Select and copy manually'; });
+});
+
+document.getElementById('pPass').textContent = RUN.passed+' / '+RUN.total;
+document.getElementById('pTime').textContent = RUN.elapsed.toFixed(2)+' s';
+
+/* Try the live file; the footer reports which source ended up in use. */
+loadSummary();
+</script>
+</body>
+</html>

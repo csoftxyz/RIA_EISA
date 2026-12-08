@@ -1,0 +1,1217 @@
+%==============================================================================
+%  VISUAL COMPANION
+%  A homogeneity obstruction to deriving the number of fermion generations
+%
+%  A fully illustrated, self-contained guide to the result and to every line
+%  of the verification code.
+%
+%  Compile:  xelatex visual_companion.tex   (twice, for the TikZ external refs)
+%  Engine :  XeLaTeX (Tectonic uses XeTeX); fontspec + TikZ + tcolorbox
+%==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+%--- Engine and fonts ---------------------------------------------------------
+% XeTeX (used by Tectonic) with the default Latin Modern families.
+% We deliberately do NOT call \setmainfont with a system font name: the
+% repository must compile on any machine, including ones without the
+% Latin Modern fonts installed as OS fonts.  The TeX-distributed families
+% are always available.
+\usepackage{fontspec}
+\usepackage{lmodern}
+\defaultfontfeatures{Ligatures=TeX}
+
+%--- Layout -------------------------------------------------------------------
+\usepackage[a4paper,margin=2.1cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.06}
+
+%--- Mathematics --------------------------------------------------------------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+%--- Graphics -----------------------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,
+                decorations.pathmorphing,decorations.markings,backgrounds,
+                fit,patterns,fadings,shadows.blur,angles,quotes}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+%--- Boxes and code -----------------------------------------------------------
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,listings}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+%==============================================================================
+%  PALETTE  --  a dark, high-contrast scheme that still prints legibly
+%==============================================================================
+\definecolor{ink}{HTML}{0B1020}        % deep navy, primary text on light
+\definecolor{abyss}{HTML}{111827}      % panel background
+\definecolor{slate}{HTML}{334155}      % secondary text
+\definecolor{mist}{HTML}{F1F5F9}       % light panel
+\definecolor{cyanx}{HTML}{06B6D4}      % accent: homogeneous / obstruction
+\definecolor{amberx}{HTML}{F59E0B}     % accent: inhomogeneous / price
+\definecolor{rosex}{HTML}{F43F5E}      % accent: excluded / failure
+\definecolor{emerald}{HTML}{10B981}    % accent: verified / pass
+\definecolor{violetx}{HTML}{8B5CF6}    % accent: topology
+\definecolor{gold}{HTML}{EAB308}
+
+%==============================================================================
+%  SECTION STYLING
+%==============================================================================
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{ink}}
+  {\colorbox{cyanx}{\color{white}\thesection}}{0.8em}{}
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{slate}}
+  {\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\bfseries\color{slate}}
+  {\thesubsubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}Homogeneity Obstruction --- Visual Companion}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%==============================================================================
+%  BOX STYLES
+%==============================================================================
+\newtcolorbox{keyidea}[1][]{
+  enhanced, breakable,
+  colback=mist, colframe=cyanx,
+  boxrule=0pt, leftrule=4pt,
+  arc=2pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\sffamily\bfseries\color{ink},
+  title={#1}
+}
+
+\newtcolorbox{warnbox}[1][]{
+  enhanced, breakable,
+  colback=rosex!6, colframe=rosex,
+  boxrule=0pt, leftrule=4pt,
+  arc=2pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\sffamily\bfseries\color{rosex!85!black},
+  title={#1}
+}
+
+\newtcolorbox{passbox}[1][]{
+  enhanced, breakable,
+  colback=emerald!7, colframe=emerald,
+  boxrule=0pt, leftrule=4pt,
+  arc=2pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\sffamily\bfseries\color{emerald!70!black},
+  title={#1}
+}
+
+\newtcolorbox{codebox}[1][]{
+  enhanced, breakable,
+  colback=abyss, colframe=abyss,
+  arc=3pt, left=8pt, right=8pt, top=7pt, bottom=7pt,
+  fonttitle=\sffamily\bfseries\color{white},
+  coltitle=white, colbacktitle=slate,
+  title={#1}
+}
+
+%--- Python listing style on the dark panel -----------------------------------
+\lstdefinestyle{pydark}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize\color{mist},
+  keywordstyle=\color{cyanx}\bfseries,
+  commentstyle=\color{slate!60!mist}\itshape,
+  stringstyle=\color{amberx},
+  numberstyle=\tiny\color{slate},
+  numbers=left, numbersep=8pt,
+  showstringspaces=false,
+  breaklines=true, breakatwhitespace=true,
+  frame=none, backgroundcolor=\color{abyss},
+  tabsize=4, columns=fullflexible, keepspaces=true,
+  morekeywords={self,True,False,None,Fraction},
+  literate={->}{{\textcolor{cyanx}{->}}}1 {>=}{{\textcolor{cyanx}{>=}}}1,
+}
+\lstset{style=pydark}
+
+%--- Inline code --------------------------------------------------------------
+\newcommand{\code}[1]{\texttt{\small\color{violetx}#1}}
+\newcommand{\Ng}{N_g}
+\newcommand{\Nc}{N_c}
+
+%--- Theorem environments -----------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{requirement}[proposition]{Requirement}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+%------------------------------------------------------------------------------
+%  TITLE PANEL
+%------------------------------------------------------------------------------
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  % Full-page dark gradient background
+  \shade[top color=ink, bottom color=abyss!90!violetx]
+    (current page.south west) rectangle (current page.north east);
+
+  % Decorative lattice of "generations": three bright columns, faded copies
+  \foreach \i in {0,...,11} {
+    \pgfmathsetmacro{\xx}{-7.2 + \i*1.32}
+    \pgfmathsetmacro{\op}{0.05 + 0.03*mod(\i,3)}
+    \foreach \j in {0,...,16} {
+      \pgfmathsetmacro{\yy}{-12.5 + \j*1.55}
+      \fill[cyanx, opacity=\op] (\xx,\yy) circle (0.055);
+    }
+  }
+
+  % Three highlighted "family" columns
+  \foreach \k/\col in {0/cyanx, 1/amberx, 2/emerald} {
+    \pgfmathsetmacro{\xx}{-4.6 + \k*4.6}
+    \foreach \j in {0,...,16} {
+      \pgfmathsetmacro{\yy}{-12.5 + \j*1.55}
+      \fill[\col, opacity=0.55] (\xx,\yy) circle (0.11);
+    }
+    \draw[\col, opacity=0.25, line width=1.2pt] (\xx,-12.6) -- (\xx,12.4);
+  }
+
+  % Scaling arrow: the visual statement of the obstruction
+  \draw[-{Latex[length=5mm,width=3mm]}, line width=2.2pt, gold, opacity=0.9]
+    (-6.4,-9.4) .. controls (-2,-10.6) and (2,-10.6) .. (6.4,-9.4);
+  \node[gold, font=\sffamily\bfseries\large, opacity=0.95] at (0,-10.5)
+    {$n \;\longmapsto\; k\,n$};
+\end{tikzpicture}
+
+\vspace*{2.2cm}
+{\sffamily\color{cyanx}\large\bfseries VISUAL COMPANION}\\[0.5cm]
+{\sffamily\color{white}\fontsize{27}{32}\selectfont\bfseries
+A Homogeneity Obstruction\\[0.25cm]
+to Deriving the Number of\\[0.25cm]
+Fermion Generations}\\[0.9cm]
+
+{\color{mist}\large
+Why anomaly cancellation \emph{cannot} count families ---\\
+and what every successful derivation must buy.}\\[1.4cm]
+
+\begin{tikzpicture}
+  \node[draw=cyanx, line width=1pt, rounded corners=3pt,
+        fill=cyanx!12, text=white, inner sep=9pt, font=\sffamily\small]
+        (a) {8 / 8 checks passed};
+  \node[right=0.5cm of a, draw=emerald, line width=1pt, rounded corners=3pt,
+        fill=emerald!12, text=white, inner sep=9pt, font=\sffamily\small]
+        (b) {exact arithmetic only};
+  \node[right=0.5cm of b, draw=amberx, line width=1pt, rounded corners=3pt,
+        fill=amberx!12, text=white, inner sep=9pt, font=\sffamily\small]
+        (c) {standard library only};
+\end{tikzpicture}
+
+\vfill
+{\color{mist}\sffamily
+Yuxuan Zhang\textsuperscript{1}\quad
+Weitong Hu\textsuperscript{2}\quad
+Wei Zhang\textsuperscript{3}\\[0.35cm]
+\footnotesize
+\textsuperscript{1}College of Communication Engineering, Jilin University\\
+\textsuperscript{2}Aviation University of Air Force\\
+\textsuperscript{3}College of Computer Science and Technology, Jilin University\\[0.5cm]
+\color{cyanx}
+Repository: \texttt{github.com/csoftxyz/RIA\_EISA/tree/main/triplicity}
+}
+\end{titlepage}
+
+%------------------------------------------------------------------------------
+\section*{\sffamily How to read this document}
+\addcontentsline{toc}{section}{How to read this document}
+
+This companion has two halves.
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Part I --- The physics, visually.} Sections \ref{sec:idea}--\ref{sec:price}
+        explain the result with diagrams. No code knowledge is needed.
+  \item \textbf{Part II --- The code, line by line.} Sections \ref{sec:code}--\ref{sec:checks}
+        walk through \emph{every} module and \emph{every} check, explaining what
+        each piece does, how it does it, and why it is written that way.
+\end{itemize}
+
+Every number quoted here is produced by the code in Part II and recorded in
+\code{logs/verification\_log.txt}. Claims outside the scope of the eight checks
+--- experimental limits and the Landau-pole bound --- are quoted from the cited
+sources and are explicitly not recomputed.
+
+\begin{keyidea}[The one-sentence result]
+Anomaly conditions are \emph{sums over families}. Any such condition is blind to
+how many families there are. To count families you must add something that does
+\emph{not} come in family copies --- and that addition is the price.
+\end{keyidea}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{The idea in one picture}\label{sec:idea}
+%==============================================================================
+
+Figure~\ref{fig:core} is the whole paper. On the left, a condition built only
+from family contributions: multiplying the spectrum by $k$ multiplies the
+condition by $k$, so zero stays zero. On the right, a condition with a constant
+term: multiplying by $k$ scales the family part but \emph{not} the constant, so
+the balance is destroyed and only particular $\Ng$ survive.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  panel/.style={rounded corners=5pt, inner sep=10pt, minimum width=6.5cm,
+                minimum height=5.4cm, align=center},
+  lbl/.style={font=\sffamily\bfseries\small},
+]
+
+%--- LEFT PANEL: homogeneous --------------------------------------------------
+\node[panel, fill=cyanx!8, draw=cyanx, line width=1pt] (L) at (0,0) {};
+\node[lbl, cyanx!80!black, anchor=north] at (L.north) [yshift=-6pt]
+      {HOMOGENEOUS};
+\node[font=\sffamily\scriptsize, slate, anchor=north] at (L.north) [yshift=-24pt]
+      {family contributions only};
+
+% three family blocks
+\foreach \i in {0,1,2} {
+  \pgfmathsetmacro{\xx}{-2.0 + \i*1.35}
+  \node[draw=cyanx, fill=cyanx!25, rounded corners=2pt,
+        minimum width=1.0cm, minimum height=1.5cm] (f\i) at (\xx,0.35) {};
+  \node[font=\sffamily\tiny, cyanx!70!black] at (\xx,0.35) {$f$};
+}
+\node[font=\sffamily\scriptsize, slate] at (0,-0.85) {$\Ng$ copies of $f$};
+\node[font=\sffamily\small\bfseries, cyanx!80!black] at (0,-1.65)
+      {$\Ng \cdot f = 0$};
+\node[font=\sffamily\tiny, slate, align=center] at (0,-2.25)
+      {scale by $k$: $\;k\Ng f = 0$ still holds};
+
+%--- ARROW between panels -----------------------------------------------------
+\node[font=\sffamily\bfseries\scriptsize, slate, align=center] at (3.55,0.9)
+      {add a sector\\with ONE copy};
+\draw[-{Latex[length=3.5mm]}, line width=1.6pt, amberx] (3.05,0.15) -- (4.05,0.15);
+
+%--- RIGHT PANEL: inhomogeneous -----------------------------------------------
+\node[panel, fill=amberx!8, draw=amberx, line width=1pt,
+      minimum width=6.2cm] (R) at (7.6,0) {};
+\node[lbl, amberx!85!black, anchor=north] at (R.north) [yshift=-6pt]
+      {INHOMOGENEOUS};
+\node[font=\sffamily\scriptsize, slate, anchor=north] at (R.north) [yshift=-24pt]
+      {a family-independent term appears};
+
+\foreach \i in {0,1,2} {
+  \pgfmathsetmacro{\xx}{5.9 + \i*1.05}
+  \node[draw=amberx, fill=amberx!25, rounded corners=2pt,
+        minimum width=0.78cm, minimum height=1.5cm] at (\xx,0.35) {};
+  \node[font=\sffamily\tiny, amberx!70!black] at (\xx,0.35) {$f$};
+}
+\node[draw=rosex, fill=rosex!25, rounded corners=2pt,
+      minimum width=0.85cm, minimum height=1.5cm] (g) at (9.55,0.35) {};
+\node[font=\sffamily\tiny, rosex!70!black] at (9.55,0.35) {$c$};
+\node[font=\sffamily\tiny, rosex!70!black] at (9.55,-0.62) {one copy};
+
+\node[font=\sffamily\small\bfseries, amberx!85!black] at (7.6,-1.65)
+      {$\Ng \cdot f + c = 0$};
+\node[font=\sffamily\tiny, slate, align=center] at (7.6,-2.25)
+      {scale by $k$: $\;k\Ng f + c \neq 0$ in general};
+
+\end{tikzpicture}
+\caption{\textbf{The obstruction and its cure.} Left: a homogeneous condition is
+invariant under rescaling the whole spectrum, so it can never single out a
+generation number. Right: a single non-replicated contribution $c$ breaks the
+scaling symmetry and pins $\Ng$ down. Identifying $c$ route by route is the
+content of the paper.}
+\label{fig:core}
+\end{figure}
+
+\begin{proposition}[Homogeneity obstruction]
+If the consistency conditions read $A n = 0 \pmod m$ with $A$ independent of the
+multiplicities $n$, then the admissible set is closed under $n \mapsto kn$ for
+every integer $k \ge 1$. Such conditions \emph{by themselves} cannot single out a
+unique or bounded $\Ng$.
+\end{proposition}
+
+\begin{proof}
+$A(kn) = k(An) \equiv 0$. Rescaling sends $\Ng \to k\Ng$, so no finite value is
+selected without a further, family-independent input.
+\end{proof}
+
+%==============================================================================
+\section{Four dimensions: the generation number is exactly free}\label{sec:4d}
+%==============================================================================
+
+Here is the subtlety that must not be blurred. The \emph{same} four anomaly
+conditions have two different mathematical characters depending on what is
+treated as unknown.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  bx/.style={rounded corners=4pt, draw, line width=0.9pt, inner sep=8pt,
+             minimum width=5.9cm, align=left, text width=5.5cm}
+]
+\node[bx, fill=violetx!8, draw=violetx] (A) at (0,0) {
+  \textbf{\color{violetx!80!black}REGIME A}\\[3pt]
+  \footnotesize
+  unknowns: \textbf{hypercharges}\\
+  multiplicities: fixed to 1\\[4pt]
+  three conditions \textbf{linear} in $Y$\\
+  one condition \textbf{cubic} in $Y$\\[4pt]
+  $\Rightarrow$ the cubic \emph{quantises hypercharge}
+};
+
+\node[bx, fill=cyanx!8, draw=cyanx, right=0.9cm of A] (B) {
+  \textbf{\color{cyanx!80!black}REGIME B}\\[3pt]
+  \footnotesize
+  unknowns: \textbf{multiplicities}\\
+  hypercharges: fixed to SM values\\[4pt]
+  now $Y_i$ and $Y_i^3$ are \emph{constants}\\
+  all four conditions \textbf{linear homogeneous}\\[4pt]
+  $\Rightarrow$ \emph{$\Ng$ is free}
+};
+
+\draw[-{Latex[length=3mm]}, line width=1.3pt, slate] (A) -- (B)
+  node[midway, above, font=\sffamily\tiny, slate] {fix the charges};
+\end{tikzpicture}
+\caption{The two regimes. The obstruction lives in Regime B. Confusing them is
+the easiest way to make a false claim about what anomalies do.}
+\end{figure}
+
+\subsection{The matrix and its rank}
+
+With hypercharges fixed to $(1,-4,2,-3,6)/6$ in the all-left-handed basis, the
+four conditions become the integer system
+
+\begin{equation}
+M \;=\;
+\begin{pmatrix}
+2 & -4 & 2 & 0 & 0\\
+3 & 0 & 0 & -3 & 0\\
+6 & -12 & 6 & -6 & 6\\
+6 & -192 & 24 & -54 & 216
+\end{pmatrix},
+\qquad
+M \begin{pmatrix}n_Q\\ n_u\\ n_d\\ n_L\\ n_e\end{pmatrix} = 0 .
+\label{eq:M}
+\end{equation}
+
+Row by row: $SU(3)^2U(1)$, $SU(2)^2U(1)$, mixed gravitational, and $U(1)^3$.
+The last row looks dramatic ($-192$, $216$) but it is \emph{linear in the
+multiplicities}: the cubes act on the fixed hypercharges, not on the unknowns.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+% rank bar
+\draw[slate, line width=0.8pt] (0,0) rectangle (10,0.85);
+\fill[cyanx!75] (0,0) rectangle (8,0.85);
+\fill[amberx!85] (8,0) rectangle (10,0.85);
+\foreach \i in {1,...,5} {
+  \pgfmathsetmacro{\xx}{\i*2}
+  \draw[white, line width=0.8pt] (\xx,0) -- (\xx,0.85);
+}
+\node[font=\sffamily\bfseries\small, white] at (4,0.42) {rank $=4$};
+\node[font=\sffamily\bfseries\small, white] at (9,0.42) {$1$};
+
+\node[font=\sffamily\tiny, slate, anchor=north west] at (0,-0.15)
+      {4 pivot columns};
+\node[font=\sffamily\tiny, slate, anchor=north east] at (10,-0.15)
+      {1 free direction};
+
+% kernel vector display
+\node[font=\sffamily\small, anchor=west, amberx!85!black] at (0,-1.5)
+      {$\ker M = \operatorname{span}\{(1,1,1,1,1)\}$};
+\node[font=\sffamily\tiny, slate, anchor=west, align=left] at (0,-2.35)
+      {equal multiplicities forced; the common value $k$ is unconstrained};
+
+% arrows showing k freedom
+\foreach \k/\xx in {1/0.6, 2/2.3, 3/4.0, 6/5.7, 100/7.4} {
+  \node[draw=amberx, fill=amberx!15, rounded corners=2pt,
+        font=\sffamily\tiny, inner sep=4pt] at (\xx,-3.5) {$k=\k$};
+}
+\node[font=\sffamily\tiny, slate] at (9.2,-3.5) {$\cdots$};
+\draw[-{Latex[length=2.5mm]}, amberx, line width=1pt] (0.1,-4.15) -- (9.6,-4.15);
+\node[font=\sffamily\tiny\itshape, amberx!80!black] at (4.8,-4.6)
+      {no upper bound --- this is a theorem, not a scan};
+\end{tikzpicture}
+\caption{Rank--nullity for \eqref{eq:M}. Four pivots force equal multiplicities;
+the single free direction is the overall family number.}
+\end{figure}
+
+\begin{corollary}
+$\operatorname{rank} M = 4$, so $\dim\ker M = 1$, spanned by $(1,1,1,1,1)$.
+Family universality is exact, and $\Ng$ is completely free --- for every integer
+$k$, with no enumeration and no upper bound.
+\end{corollary}
+
+\begin{warnbox}[A framing error this corrects]
+An earlier draft presented a scan over $\{0,\dots,6\}^5$ as the evidence and then
+conceded that ``the range 6 is a scan bound, not a theorem''. That is backwards.
+The statement \emph{is} a theorem, provable in one line from the rank. The scan
+is retained in the code only as an independent cross-check
+(\code{check\_04}), and large $k$ up to $10^9$ is tested besides.
+\end{warnbox}
+
+%==============================================================================
+\section{The cubic factorisation, and a symmetry test}\label{sec:cubic}
+%==============================================================================
+
+In Regime A the cubic condition is genuinely cubic, and it is what quantises
+hypercharge. On the two-dimensional solution space of the linear conditions,
+parametrised by
+\[
+(y_Q,y_u,y_d,y_L,y_e) = (a,\; -a+b,\; -a-b,\; -3a,\; 6a),
+\]
+the cubic collapses to a product of three linear factors:
+\begin{equation}
+A_3 \;=\; 18\,a\,(3a-b)\,(3a+b).
+\label{eq:fact}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small, scale=1.0]
+% axes in (a,b) plane
+\draw[-{Latex[length=2.5mm]}, slate] (-3.6,0) -- (3.6,0) node[right] {$b$};
+\draw[-{Latex[length=2.5mm]}, slate] (0,-3.2) -- (0,3.2) node[above] {$a$};
+
+% the three root lines: a=0 (horizontal), b=3a, b=-3a
+\draw[cyanx, line width=1.8pt] (-3.4,0) -- (3.4,0);
+\node[cyanx!80!black, font=\sffamily\tiny, anchor=west] at (3.5,0.28) {$a=0$};
+
+\draw[amberx, line width=1.8pt] (-1.0,-3.0) -- (1.0,3.0);
+\node[amberx!85!black, font=\sffamily\tiny, anchor=west] at (1.05,2.75) {$b=3a$};
+
+\draw[emerald, line width=1.8pt] (-1.0,3.0) -- (1.0,-3.0);
+\node[emerald!75!black, font=\sffamily\tiny, anchor=west] at (1.05,-2.75) {$b=-3a$};
+
+% mirror arrow showing b -> -b symmetry
+\draw[{Latex[length=2mm]}-{Latex[length=2mm]}, violetx, line width=1.1pt,
+      dashed] (-2.5,2.2) .. controls (0,3.0) .. (2.5,2.2);
+\node[violetx, font=\sffamily\tiny\bfseries] at (0,3.05) {$b \to -b$ \;=\; $u\leftrightarrow d$};
+
+% legend of the rays
+\node[draw=cyanx, fill=cyanx!10, rounded corners=2pt, font=\sffamily\tiny,
+      inner sep=4pt, anchor=west] at (-3.5,-3.9) {$(0,1,-1,0,0)$ vector-like};
+\node[draw=amberx, fill=amberx!10, rounded corners=2pt, font=\sffamily\tiny,
+      inner sep=4pt, anchor=west] at (0.9,-3.9) {$(1,2,-4,-3,6)$};
+\node[draw=emerald, fill=emerald!10, rounded corners=2pt, font=\sffamily\tiny,
+      inner sep=4pt, anchor=west] at (0.9,-4.7) {$(1,-4,2,-3,6)$};
+\end{tikzpicture}
+\caption{The three factors of \eqref{eq:fact} as lines in the $(a,b)$ plane.
+The two chiral rays are mirror images under $b\to-b$, which is exactly the
+$u\leftrightarrow d$ relabelling.}
+\end{figure}
+
+\begin{keyidea}[Why the symmetry is a proof-checking tool]
+The product $(3a-b)(3a+b)$ is invariant under $b\to-b$. Any proposed
+factorisation must share that symmetry, because swapping up and down is a
+relabelling and cannot change the anomaly. An asymmetric expression such as
+$(3c_0-c_1)(3c_0+2c_1)$ is therefore \emph{structurally} impossible, independent
+of its coefficients. \code{check\_03} tests both numerical agreement on 169
+integer points \emph{and} this symmetry.
+\end{keyidea}
+
+%==============================================================================
+\section{Six dimensions: a congruence class, not a number}\label{sec:6d}
+%==============================================================================
+
+The global anomaly condition for the SM in two universal extra dimensions reads
+$\Ng(\Nc+1) = 0 \pmod 6$. There is no constant term, so the obstruction applies.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+% number line 1..13
+\draw[slate, line width=0.7pt] (0,0) -- (13,0);
+\foreach \n in {1,...,13} {
+  \pgfmathsetmacro{\xx}{\n-0.5}
+  \pgfmathtruncatemacro{\ismult}{mod(\n,3)==0 ? 1 : 0}
+  \ifnum\ismult=1
+    \fill[emerald] (\xx,0) circle (0.19);
+    \node[font=\sffamily\tiny\bfseries, emerald!70!black] at (\xx,-0.55) {\n};
+  \else
+    \fill[slate!35] (\xx,0) circle (0.10);
+    \node[font=\sffamily\tiny, slate] at (\xx,-0.55) {\n};
+  \fi
+}
+\node[font=\sffamily\tiny, slate, anchor=west] at (0,0.75)
+      {$\Ng$ satisfying $\Ng\cdot 4 \equiv 0 \pmod 6$:};
+
+% braces / annotation
+\draw[-{Latex[length=2.5mm]}, emerald, line width=1.1pt]
+  (2.5,1.5) -- (2.5,0.45);
+\node[font=\sffamily\tiny\bfseries, emerald!70!black, align=center] at (2.5,1.95)
+      {minimality\\picks this one};
+
+\draw[-{Latex[length=2.5mm]}, rosex, line width=1.1pt] (5.5,1.5) -- (5.5,0.45);
+\draw[-{Latex[length=2.5mm]}, rosex, line width=1.1pt] (8.5,1.5) -- (8.5,0.45);
+\node[font=\sffamily\tiny\bfseries, rosex!80!black, align=center] at (7.0,1.95)
+      {also allowed by the anomaly;\\excluded only by perturbativity};
+\end{tikzpicture}
+\caption{The six-dimensional condition admits $3,6,9,12,\dots$ --- an infinite
+congruence class. ``Three'' is selected by minimality and perturbativity, which
+are separate physical inputs.}
+\end{figure}
+
+The original authors also state that their argument holds for \emph{any}
+compactification radius $R$ admitting a six-dimensional effective description.
+The TeV preference therefore comes from the hierarchy problem, not from the
+anomaly.
+
+%==============================================================================
+\section{Breaking the obstruction: the discrete \texorpdfstring{$R$}{R}-symmetry}\label{sec:evans}
+%==============================================================================
+
+This is the cleanest example of a route that works, and it shows exactly where
+the constant comes from.
+
+\subsection{The equations and their provenance}
+
+For a $\mathbb{Z}_N^R$ symmetry with the supersymmetric SM minimally embedded in
+$SU(5)$, writing $X = 3r_{10}+r_5-4$:
+\begin{align}
+SU(3):\quad & 6 + \Ng X = 0 \pmod N, \label{eq:e1}\\
+SU(2):\quad & 4 + \Ng X + (r_u+r_d-2) = 0 \pmod N. \label{eq:e2}
+\end{align}
+The Yukawa relations give $r_u+r_d = 4-3r_{10}-r_5$; imposing $r_u+r_d=4$ forces
+$3r_{10}+r_5=0$, hence $X=-4$. Substituting into \eqref{eq:e1}:
+\begin{equation}
+\boxed{\;6 - 4\Ng = 0 \pmod N\;}
+\label{eq:e4}
+\end{equation}
+and, for semi-simple embeddings, the $\mathbb{Z}_N^R U(1)_Y^2$ condition adds
+\begin{equation}
+\boxed{\;2(-10\Ng+3) = 0 \pmod N\;}
+\label{eq:e9}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small,
+  nd/.style={rounded corners=3pt, draw, line width=0.9pt, inner sep=7pt,
+             align=center, font=\sffamily\scriptsize}]
+
+\node[nd, fill=cyanx!12, draw=cyanx] (s3) at (0,0)
+      {\textbf{SU(3) gaugino}\\$2T(\mathrm{adj})=2\cdot3=\mathbf{6}$};
+\node[nd, fill=violetx!12, draw=violetx, right=1.5cm of s3] (s2)
+      {\textbf{SU(2) gaugino}\\$2T(\mathrm{adj})=2\cdot2=\mathbf{4}$};
+
+\node[nd, fill=mist, draw=slate, below=1.1cm of s2] (yuk)
+      {Yukawa + $r_u+r_d=4$\\$\Rightarrow X=-4$};
+
+\node[nd, fill=amberx!15, draw=amberx, line width=1.2pt, below=1.1cm of s3] (e4)
+      {\textbf{Eq.~\eqref{eq:e4}}\\$6-4\Ng=0$};
+
+\draw[-{Latex[length=2.5mm]}, cyanx, line width=1.3pt] (s3) -- (e4);
+\draw[-{Latex[length=2.5mm]}, violetx, line width=1.1pt] (s2) -- (yuk);
+\draw[-{Latex[length=2.5mm]}, slate, line width=1.1pt] (yuk) -- (e4);
+
+% the crossed-out wrong sum
+\node[nd, fill=rosex!8, draw=rosex, dashed, right=1.4cm of e4] (wrong)
+      {\textbf{NOT this:}\\$2\cdot3+2\cdot2=10 \neq 6$};
+\draw[rosex, line width=1.6pt] (wrong.north west) -- (wrong.south east);
+\draw[rosex, line width=1.6pt] (wrong.north east) -- (wrong.south west);
+\end{tikzpicture}
+\caption{Provenance of the constant. The $6$ in \eqref{eq:e4} is the
+\textbf{SU(3) gaugino alone}. The SU(2) constant $4$ lives in a different
+equation and is consumed in fixing $X$. The two are never added.}
+\end{figure}
+
+\begin{warnbox}[Regression guarded by \code{check\_05}]
+An earlier draft described the $6$ as ``$2T(\mathrm{adj})$ summed over the SU(3)
+and SU(2) gauginos: $2\cdot3+2\cdot2=6$''. Both the arithmetic
+($2\cdot3+2\cdot2=10$) and the attribution are wrong. The check asserts
+$2\cdot3+2\cdot2=10$ explicitly and replays the elimination, so the error cannot
+silently return.
+\end{warnbox}
+
+\subsection{Reproducing the published table, then intersecting}
+
+A congruence $C \equiv 0 \pmod N$ holds exactly when $N \mid C$, so the
+admissible orders are the \emph{divisors} of $C$. This turns the physics into a
+finite, exhaustive computation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+% table-like grid of divisor sets
+\foreach \ng/\yy in {1/0, 2/-1.05, 3/-2.10, 4/-3.15, 5/-4.20} {
+  \node[font=\sffamily\scriptsize\bfseries, slate, anchor=east] at (-0.2,\yy) {$\Ng=\ng$};
+}
+% headers
+\node[font=\sffamily\tiny\bfseries, slate] at (2.2,0.85) {from Eq.~\eqref{eq:e4}};
+\node[font=\sffamily\tiny\bfseries, slate] at (6.6,0.85) {$\cap$ Eq.~\eqref{eq:e9}};
+\node[font=\sffamily\tiny\bfseries, slate] at (9.9,0.85) {$N>2$ survives?};
+
+% rows: Eq4 sets
+\def\rowA{{$2,1$}}
+\node[font=\sffamily\tiny, draw=slate!40, rounded corners=2pt, inner sep=3pt] at (2.2,0) {$2,1$};
+\node[font=\sffamily\tiny, draw=slate!40, rounded corners=2pt, inner sep=3pt] at (2.2,-1.05) {$2,1$};
+\node[font=\sffamily\tiny, draw=emerald, fill=emerald!10, rounded corners=2pt, inner sep=3pt] at (2.2,-2.10) {$6,3,2,1$};
+\node[font=\sffamily\tiny, draw=slate!40, rounded corners=2pt, inner sep=3pt] at (2.2,-3.15) {$10,5,2,1$};
+\node[font=\sffamily\tiny, draw=slate!40, rounded corners=2pt, inner sep=3pt] at (2.2,-4.20) {$14,7,2,1$};
+
+% intersections
+\node[font=\sffamily\tiny, slate] at (6.6,0) {---};
+\node[font=\sffamily\tiny, slate] at (6.6,-1.05) {---};
+\node[font=\sffamily\tiny, draw=emerald, fill=emerald!12, rounded corners=2pt, inner sep=3pt] at (6.6,-2.10) {$6,3,2,1$};
+\node[font=\sffamily\tiny, draw=rosex, fill=rosex!8, rounded corners=2pt, inner sep=3pt] at (6.6,-3.15) {$2,1$};
+\node[font=\sffamily\tiny, draw=rosex, fill=rosex!8, rounded corners=2pt, inner sep=3pt] at (6.6,-4.20) {$2,1$};
+
+% verdicts
+\node[font=\sffamily\tiny\bfseries, rosex] at (9.9,0) {no};
+\node[font=\sffamily\tiny\bfseries, rosex] at (9.9,-1.05) {no};
+\node[font=\sffamily\tiny\bfseries, emerald!70!black] at (9.9,-2.10) {YES: $N=6,3$};
+\node[font=\sffamily\tiny\bfseries, rosex] at (9.9,-3.15) {no};
+\node[font=\sffamily\tiny\bfseries, rosex] at (9.9,-4.20) {no};
+
+% highlight row 3
+\begin{scope}[on background layer]
+\fill[emerald!7, rounded corners=3pt] (-0.9,-2.55) rectangle (11.4,-1.65);
+\end{scope}
+
+\node[font=\sffamily\tiny\itshape, slate, align=center] at (5.2,-5.25)
+      {$\Ng\ge6$ excluded by a Landau pole (input from the source)\\
+       $\Rightarrow$ three is unique, \emph{provided} the embedding is semi-simple};
+\end{tikzpicture}
+\caption{Divisor sets from \eqref{eq:e4}, their intersection with \eqref{eq:e9},
+and which rows retain a genuine $R$-symmetry ($N>2$). Only $\Ng=3$ survives.}
+\end{figure}
+
+\begin{keyidea}[Two limits that must be stated]
+\textbf{(i)} Equation \eqref{eq:e4} \emph{alone} only excludes $\Ng=1,2$; it still
+permits $3,4,5$. Uniqueness needs \eqref{eq:e9} as well.
+\textbf{(ii)} Equation \eqref{eq:e9} requires a semi-simple embedding. For
+product-group unification $\Ng=3,4,5$ all survive.
+\end{keyidea}
+
+%==============================================================================
+\section{The price table}\label{sec:price}
+%==============================================================================
+
+\setcounter{proposition}{3}
+\begin{requirement}
+Within the class, pinning $\Ng$ requires a term independent of the family
+multiplicities. Such a term is supplied by a non-replicated dynamical sector, a
+group-theoretic datum, or topological / geometric data. \emph{The price is that
+input together with the structure needed to accommodate it.}
+\end{requirement}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  row/.style={rounded corners=2pt, inner sep=5pt, align=left},
+  hd/.style={font=\sffamily\scriptsize\bfseries, slate}
+]
+% headers
+\node[hd, anchor=west] at (0,0.6) {ROUTE};
+\node[hd, anchor=west] at (3.3,0.6) {FAMILY-INDEPENDENT INPUT};
+\node[hd, anchor=west] at (8.0,0.6) {ACCOMMODATING STRUCTURE / REACH};
+\draw[slate!50, line width=0.6pt] (0,0.3) -- (14.2,0.3);
+
+% rows
+\foreach \i/\name/\inp/\acc/\col in {
+  0/{4d anomalies}/{none (homogeneous)}/{--- cannot fix $\Ng$}/slate,
+  1/{6d global}/{none (homogeneous)}/{KK tower; fixes $\Ng$ mod 3}/slate,
+  2/{Discrete $R$}/{SU(3) gaugino $2T(\mathrm{adj})$}/{light gauginos: \textbf{direct}}/emerald,
+  3/{Spinor}/{$\dim$ of $SO(10)$ spinor}/{unified gauge sector: $p$ decay}/emerald,
+  4/{Bordism}/{Pontryagin / bordism data}/{\textbf{none known}}/rosex,
+  5/{String}/{$\chi(X)$}/{moduli, extra $U(1)$, relics}/emerald,
+  6/{3-3-1}/{colour number $\Nc$}/{$Z'$, bileptons}/emerald} {
+  \pgfmathsetmacro{\yy}{-\i*0.82 - 0.25}
+  \node[row, anchor=west, font=\sffamily\scriptsize\bfseries] at (0,\yy) {\name};
+  \node[row, anchor=west] at (3.3,\yy) {\inp};
+  \node[row, anchor=west, text=\col!75!black] at (8.0,\yy) {\acc};
+  \fill[\col] (-0.35,\yy-0.13) rectangle (-0.2,\yy+0.13);
+}
+\end{tikzpicture}
+\caption{The price of each route. \textbf{Reach attaches to the last column, not
+to the input.} A spinor dimension, an Euler characteristic and a colour number
+are not themselves observable; their accompanying frameworks are.}
+\end{figure}
+
+\begin{warnbox}[Why this is not an ``if and only if'']
+An earlier draft claimed a derivation is testable \emph{exactly when} the sector
+supplying its constant is dynamical. The table refutes that: the spinor, string
+and 3-3-1 inputs are non-dynamical yet testable through their frameworks. The
+correct statement is the weaker one above --- reach is a property of the
+\emph{accompanying structure}. Reach is also not permanent: raising the scale or
+compressing the spectrum removes it.
+\end{warnbox}
+
+%==============================================================================
+\part*{\sffamily\color{ink} Part II --- The code, line by line}
+\addcontentsline{toc}{part}{Part II --- The code, line by line}
+%==============================================================================
+
+\section{Repository layout and design decisions}\label{sec:code}
+
+\begin{codebox}[Directory structure]
+\begin{lstlisting}[language={},basicstyle=\ttfamily\footnotesize\color{mist},
+                   keywordstyle=\color{mist},commentstyle=\color{mist}]
+triplicity/
+  run_all.py            entry point: runs all checks, writes logs
+  src/
+    exact.py            exact integer/rational linear algebra
+    physics.py          the physical input: matrices and equations
+    checks.py           the nine verification checks
+  logs/
+    verification_log.txt   full evidence, generated by run_all.py
+    summary.json           machine-readable verdicts
+  docs/
+    visual_companion.tex   this document
+  README.md             English instructions
+\end{lstlisting}
+\end{codebox}
+
+Three design decisions govern everything:
+
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Exact arithmetic only.} Rank is a discontinuous function of matrix
+entries. In floating point a rounding error can change a rank and silently
+destroy the conclusion. Every operation in the numerical verification uses
+Python \code{int} or \code{Fraction}: no rank, kernel, divisor or congruence
+computation touches a \code{float}. The runner uses \code{time.time()} for
+wall-clock timing only, which enters no result.
+
+\item \textbf{Standard library only.} No NumPy, no SymPy. A referee can run this
+with a bare Python installation, and there is no version drift to argue about.
+
+\item \textbf{Evidence, not testimony.} Checks do not print ``OK''. They carry
+the actual matrices, ranks and divisor sets into the log, so the log can be
+audited without re-running anything.
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\subsection{\code{exact.py} --- exact linear algebra}\label{sec:exact}
+%------------------------------------------------------------------------------
+
+\subsubsection{Why \code{Fraction} and not \code{float}}
+
+\begin{codebox}[The conversion that guarantees exactness]
+\begin{lstlisting}
+def _to_fraction_matrix(rows):
+    # Copy the matrix, converting EVERY entry to an exact rational.
+    # After this call the elimination loop never thinks about types:
+    # all arithmetic is Fraction arithmetic, which is exact.
+    return [[Fraction(x) for x in row] for row in rows]
+\end{lstlisting}
+\end{codebox}
+
+The reason is structural, not stylistic. Gaussian elimination divides by pivots.
+Over $\mathbb{Q}$ every non-zero element is invertible \emph{exactly}; over
+floating point the division introduces error that compounds through the
+elimination. Since the entire paper rests on ``rank $=4$'', we cannot tolerate a
+method that might return $5$.
+
+\subsubsection{Reduced row echelon form}
+
+\begin{codebox}[\code{rref} --- the five-step loop]
+\begin{lstlisting}
+for c in range(n_cols):
+    # STEP 1: find a non-zero entry in column c at or below row r.
+    pivot_row = None
+    for i in range(r, len(m)):
+        if m[i][c] != 0:        # exact comparison, never a tolerance
+            pivot_row = i
+            break
+
+    if pivot_row is None:
+        # No pivot here => column c is FREE. Do NOT advance r:
+        # the next pivot still belongs in row r.
+        continue
+
+    # STEP 2: swap the pivot row into position r.
+    m[r], m[pivot_row] = m[pivot_row], m[r]
+
+    # STEP 3: normalise so the pivot is exactly 1.
+    pv = m[r][c]
+    m[r] = [x / pv for x in m[r]]
+
+    # STEP 4: clear column c from EVERY other row (above and below).
+    # This is what makes the form REDUCED, not merely triangular.
+    for i in range(len(m)):
+        if i != r and m[i][c] != 0:
+            factor = m[i][c]
+            m[i] = [a - factor*b for a, b in zip(m[i], m[r])]
+
+    # STEP 5: record the pivot column and advance.
+    pivots.append(c)
+    r += 1
+\end{lstlisting}
+\end{codebox}
+
+The subtle line is \code{continue} in the ``no pivot'' branch. A free column must
+\emph{not} consume a row. Getting this wrong would misreport the rank, which is
+precisely the quantity the paper needs.
+
+\subsubsection{From rank to an integer kernel}
+
+\begin{codebox}[\code{nullspace} --- back-substitution and denominator clearing]
+\begin{lstlisting}
+free = [c for c in range(n_cols) if c not in pivots]
+
+for f in free:
+    vec = [Fraction(0) for _ in range(n_cols)]
+    vec[f] = Fraction(1)          # switch on ONE free variable
+
+    for row_index, pivot_col in enumerate(pivots):
+        # The RREF row says  x_pivot + m[row][f]*x_f = 0,
+        # and x_f = 1, hence  x_pivot = -m[row][f].
+        vec[pivot_col] = -m[row_index][f]
+
+    # Clear denominators: lcm fold, so the result is an INTEGER vector.
+    denom = 1
+    for x in vec:
+        denom = denom * x.denominator // _gcd(denom, x.denominator)
+    basis.append([int(x * denom) for x in vec])
+\end{lstlisting}
+\end{codebox}
+
+Clearing denominators is cosmetic but valuable: the kernel comes out as
+$(1,1,1,1,1)$, which a physicist recognises instantly as ``equal multiplicities'',
+rather than as a vector of fractions.
+
+\subsubsection{Divisors: solving a congruence exhaustively}
+
+\begin{codebox}[\code{divisors} --- why this is the right tool]
+\begin{lstlisting}
+def divisors(n):
+    n = abs(int(n))
+    if n == 0:
+        # Every positive integer divides 0: the set would be infinite.
+        # We refuse rather than return something misleading.
+        raise ValueError("divisors(0) is infinite; handle explicitly")
+    small, large = [], []
+    i = 1
+    while i * i <= n:            # trial division to sqrt(n)
+        if n % i == 0:
+            small.append(i)
+            if i != n // i:      # avoid duplicating a square root
+                large.append(n // i)
+        i += 1
+    return sorted(small + large, reverse=True)
+\end{lstlisting}
+\end{codebox}
+
+The physics reason: $C \equiv 0 \pmod N$ holds \emph{iff} $N \mid C$. Enumerating
+divisors therefore solves the congruence \textbf{completely} --- no search bound,
+no possibility of a missed solution. This is what makes the reproduction of the
+published table a proof rather than a sample.
+
+%------------------------------------------------------------------------------
+\subsection{\code{physics.py} --- the dictionary to the literature}\label{sec:physicscode}
+%------------------------------------------------------------------------------
+
+This module computes nothing clever. It transcribes cited equations into integer
+matrices, with every number annotated by its source, so that a dispute about a
+coefficient is localised to one documented line.
+
+\subsubsection{Conventions, stated once}
+
+\begin{codebox}[Field content and weights]
+\begin{lstlisting}
+# All-left-handed Weyl basis, hypercharge integers n with Y = n/6.
+# A right-handed field of charge Y is replaced by its conjugate,
+# which is left-handed with charge -Y. Hence u^c has -2/3, d^c has +1/3.
+HYPERCHARGES = (1, -4, 2, -3, 6)   # (Q, u^c, d^c, L, e^c)
+
+D3 = (3, 3, 3, 1, 1)               # colour dimension
+D2 = (2, 1, 1, 2, 1)               # weak dimension
+WEIGHTS = tuple(a*b for a, b in zip(D3, D2))   # (6,3,3,2,1)
+\end{lstlisting}
+\end{codebox}
+
+The sign pattern is the single most error-prone point in the whole repository.
+Section~\ref{sec:residue} shows a check devoted entirely to keeping the two
+conventions apart.
+
+\subsubsection{Building the matrix}
+
+\begin{codebox}[\code{anomaly\_conditions\_fixed\_charges}]
+\begin{lstlisting}
+Q, u, d, L, e = HYPERCHARGES
+return [
+    [2*Q, u, d, 0, 0],                              # SU(3)^2 U(1)
+    [3*Q, 0, 0, L, 0],                              # SU(2)^2 U(1)
+    [6*Q, 3*u, 3*d, 2*L, e],                        # gravitational
+    [6*Q**3, 3*u**3, 3*d**3, 2*L**3, e**3],         # U(1)^3
+]
+\end{lstlisting}
+\end{codebox}
+
+Read the last row carefully. The cubes act on $Q,u,d,L,e$ --- which are
+\emph{fixed numbers} in this regime. The unknowns $n_i$ appear only to the first
+power. That is the entire reason the system is linear, and it is why the
+manuscript's corollary is qualified ``with hypercharges \emph{fixed}''.
+
+\subsubsection{The gaugino constants}
+
+\begin{codebox}[Two constants, two equations, never added]
+\begin{lstlisting}
+def gaugino_constant_su3():
+    # T(adj) = N for SU(N); hence 2T(adj) = 2*3 = 6.
+    # This is the constant in Evans Eq.(1), surviving into Eq.(4).
+    # Gauginos come in ONE copy, not N_g copies.
+    return 2 * 3        # = 6
+
+def gaugino_constant_su2():
+    # 2*2 = 4, appearing in Evans Eq.(2) -- a SEPARATE equation.
+    # WARNING: 2*3 + 2*2 = 10, NOT 6. An earlier draft said "summed";
+    # check_05 asserts the correct arithmetic so it cannot return.
+    return 2 * 2        # = 4
+\end{lstlisting}
+\end{codebox}
+
+%------------------------------------------------------------------------------
+\subsection{\code{checks.py} --- the eight checks}\label{sec:checks}
+%------------------------------------------------------------------------------
+
+Every check returns a \code{Result} carrying a verdict \emph{and} the evidence.
+
+\begin{codebox}[The result container and the non-aborting assertion]
+\begin{lstlisting}
+class Result:
+    def expect(self, condition, description):
+        ok = bool(condition)
+        self.passed = self.passed and ok
+        self.log(("[PASS] " if ok else "[FAIL] ") + description)
+        return ok
+\end{lstlisting}
+\end{codebox}
+
+Note that \code{expect} records a failure but does \emph{not} raise. One run
+therefore reports \emph{all} problems, not merely the first.
+
+\subsubsection{Check 01 --- the obstruction}
+
+Verifies rescaling closure on the actual SM matrix for $k$ up to $10^6$, then
+enumerates the six-dimensional solutions and confirms they are exactly the
+multiples of three.
+
+\begin{codebox}[Core of check 01]
+\begin{lstlisting}
+for k in list(range(1,13)) + [10**3, 10**6]:
+    vec = [k]*5                    # (k,k,k,k,k)
+    image = mat_vec(M, vec)        # exact M @ v
+    ok = is_zero(image)            # exact zero test, no epsilon
+
+admissible = [n for n in range(1,25) if dp_condition(n, n_c=3)]
+# -> [3, 6, 9, 12, 15, 18, 21, 24]
+closure = all(dp_condition(3*k, n_c=3) for k in range(1,40))
+\end{lstlisting}
+\end{codebox}
+
+\subsubsection{Check 02 --- rank and kernel}
+
+\begin{codebox}[Core of check 02]
+\begin{lstlisting}
+rk = rank(M)                       # exact Gaussian elimination
+nullity = 5 - rk                   # rank-nullity theorem
+ker = nullspace(M)                 # integer basis
+
+r.expect(rk == 4, "rank is exactly 4")
+r.expect(nullity == 1, "nullity is exactly 1")
+r.expect(all(x == ker[0][0] for x in ker[0]),
+         "kernel vector is the diagonal ray")
+r.expect(is_zero(mat_vec(M, ker[0])),
+         "verified by direct multiplication")
+\end{lstlisting}
+\end{codebox}
+
+The last assertion matters: we do not merely trust the elimination that produced
+the kernel; we multiply it back and confirm it is annihilated.
+
+\subsubsection{Check 03 --- factorisation and symmetry}
+
+\begin{codebox}[Core of check 03]
+\begin{lstlisting}
+mismatches = []
+for a in range(-6,7):
+    for b in range(-6,7):
+        if cubic_on_basis(a,b) != cubic_factorised(a,b):
+            mismatches.append((a,b))
+
+# A degree-3 bivariate polynomial is pinned down by far fewer than
+# 169 points, so agreement here is an identity, not a coincidence.
+
+asym = [(a,b) for a in range(-6,7) for b in range(-6,7)
+        if cubic_factorised(a,b) != cubic_factorised(a,-b)]
+r.expect(not asym, "symmetric under b -> -b (u <-> d)")
+\end{lstlisting}
+\end{codebox}
+
+\subsubsection{Check 04 --- brute force as cross-check}
+
+Enumerates all $7^5 = 16807$ tuples with explicit nested loops, then tests
+$k = 10, 100, 10^4, 10^6, 10^9$ to demonstrate that the theorem has no bound.
+The scan is \emph{not} the proof; it is an independent implementation check.
+
+\subsubsection{Check 05 --- the arithmetic regression}
+
+\begin{codebox}[Core of check 05]
+\begin{lstlisting}
+c3, c2 = gaugino_constant_su3(), gaugino_constant_su2()
+r.expect(c3 + c2 == 10, "2*3+2*2 = 10 (guards the earlier '=6' error)")
+r.expect(c3 + c2 != c3, "the sum differs from Eq.(4)'s constant")
+
+X_forced = 0 - 4                   # from Yukawa + r_u+r_d = 4
+for ng in (1,2,3,4,5):
+    lhs = c3 + ng*X_forced         # 6 - 4 n_g
+    r.expect(lhs == evans_eq4(ng), "matches the elimination")
+\end{lstlisting}
+\end{codebox}
+
+\subsubsection{Check 06 --- table reproduction and uniqueness}
+
+\begin{codebox}[Core of check 06]
+\begin{lstlisting}
+published = {1:[2,1], 2:[2,1], 3:[6,3,2,1],
+             4:[10,5,2,1], 5:[14,7,2,1]}
+
+for ng in range(1,6):
+    ds = divisors(evans_eq4(ng))
+    r.expect(ds == published[ng], "Table 1 row reproduced exactly")
+
+for ng in (3,4,5):
+    inter = set(divisors(evans_eq4(ng))) & set(divisors(evans_eq9(ng)))
+    r_orders = [N for N in inter if N > 2]   # Z_2 is NOT an R-symmetry
+\end{lstlisting}
+\end{codebox}
+
+\subsubsection{Check 07 --- the convention regression}\label{sec:residue}
+
+\begin{codebox}[Core of check 07]
+\begin{lstlisting}
+def residue_n(y):
+    return int((Fraction(y) * 6) % 6)
+
+# The arithmetic that was previously got wrong:
+#   -1/3 = -2/6 = +4/6 (mod 1)  ->  n = 4, NOT 2.
+r.expect(Fraction(-1,3) % 1 == Fraction(2,3), "-1/3 mod 1 is 2/3")
+
+# Right-handed convention (as in the source): -> {0,1,3,4}
+# All-left-handed convention (used here):    -> {0,1,2,3}
+# Both are correct; they are different conventions.
+\end{lstlisting}
+\end{codebox}
+
+\begin{warnbox}[What this check protects against]
+An earlier review claimed the source's residue set $\{0,1,3,4\}$ was wrong,
+based on computing $-1/3 \bmod 1$ as $2/6$. That is an arithmetic slip:
+$-1/3 \equiv 4/6$. The source is correct in its own convention. This check
+computes both conventions and asserts each, so the distinction cannot be lost
+again.
+\end{warnbox}
+
+\subsubsection{Check 08 --- spinor and the sterile direction}
+
+\begin{codebox}[Core of check 08]
+\begin{lstlisting}
+sols = [nc for nc in range(13) if 4*(nc+1) == 2**(nc+1)]
+r.expect(sols == [3], "unique solution n_c = 3")
+
+# A Y = 0 singlet contributes nothing: its column is identically zero.
+M6 = [row + [0] for row in M]
+r.expect(rank(M6) == 4, "a zero column cannot add rank")
+r.expect(6 - rank(M6) == 2, "nullity grows to 2")
+\end{lstlisting}
+\end{codebox}
+
+The sterile count becomes a free direction. This is a \emph{linear-algebra
+analogue} of the freedom topological constructions exploit; it is \textbf{not} a
+reproduction of the bordism argument, which concerns discrete $(B+L)$
+gauge--gravitational anomalies classified by five-dimensional spin bordism.
+
+%------------------------------------------------------------------------------
+\subsection{\code{run\_all.py} --- the entry point}
+%------------------------------------------------------------------------------
+
+\begin{codebox}[Path setup and failure isolation]
+\begin{lstlisting}
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC  = os.path.join(HERE, "src")
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)      # works from any working directory
+
+for fn in ALL_CHECKS:
+    try:
+        res = fn()
+    except Exception as exc:
+        # One crashing check must not hide the other seven.
+        ...
+\end{lstlisting}
+\end{codebox}
+
+The script writes two artefacts: a human-readable
+\code{verification\_log.txt} containing every matrix and assertion, and a
+machine-readable \code{summary.json}. It exits $0$ only if all checks pass, so it
+can serve as a regression test in continuous integration.
+
+%==============================================================================
+\section{Verification results}\label{sec:results}
+%==============================================================================
+
+\begin{passbox}[Run outcome]
+\textbf{9 / 9 checks passed.} Every numerical claim covered by the nine checks
+is reproduced exactly. Full evidence: \code{logs/verification\_log.txt}.
+\end{passbox}
+
+\begin{center}
+\begin{tabular}{@{}clp{7.4cm}c@{}}
+\toprule
+\textbf{\#} & \textbf{Check} & \textbf{What it establishes} & \textbf{Status}\\
+\midrule
+01 & homogeneity & rescaling closure; 6d gives a class & \textcolor{emerald}{\textbf{PASS}}\\
+02 & rank \& kernel & rank 4, nullity 1, $\Ng$ free & \textcolor{emerald}{\textbf{PASS}}\\
+03 & factorisation & $18a(3a-b)(3a+b)$ on 169 points & \textcolor{emerald}{\textbf{PASS}}\\
+04 & universality & brute force agrees; all $k$ valid & \textcolor{emerald}{\textbf{PASS}}\\
+05 & constants & $6$ is SU(3) alone; $2\cdot3+2\cdot2=10$ & \textcolor{emerald}{\textbf{PASS}}\\
+06 & table \& uniqueness & published table reproduced & \textcolor{emerald}{\textbf{PASS}}\\
+07 & residues & both conventions verified & \textcolor{emerald}{\textbf{PASS}}\\
+08 & spinor \& sterile & $\Nc=3$ unique; nullity $\to 2$ & \textcolor{emerald}{\textbf{PASS}}\\
+09 & regime separation & charge nullity 3 vs multiplicity nullity 2 & \textcolor{emerald}{\textbf{PASS}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Scope and honesty statement}
+
+What this repository \emph{does} establish: the rank and kernel statements, the
+factorisation, the divisor sets and their intersections, the spinor uniqueness,
+and the convention arithmetic.
+
+What it does \emph{not} establish, and does not claim to:
+\begin{itemize}[leftmargin=1.4em]
+\item the bordism classification underlying the topological route --- we verify
+      only a linear-algebra analogue of one of its freedoms;
+\item the Landau-pole exclusion of $\Ng \ge 6$ --- taken as an input from the
+      source, not computed here;
+\item experimental limits --- quoted from the cited experimental papers, not
+      recomputed.
+\end{itemize}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}
+\node[draw=cyanx, line width=1pt, rounded corners=4pt, fill=cyanx!8,
+      inner sep=10pt, font=\sffamily\small, align=center] {
+  \textbf{Three is not explained; it is purchased.}\\[3pt]
+  The receipt tells you where to look.
+};
+\end{tikzpicture}
+\end{center}
+
+\end{document}
