@@ -702,17 +702,30 @@ def check_09_regime_separation():
     r.log("")
     r.log("Regime B: unknowns are MULTIPLICITIES, hypercharges fixed.")
     M = anomaly_conditions_fixed_charges()
-    r.log(f"  rank={rank(M)}, unknowns=5, nullity={5-rank(M)}")
+    rM = rank(M)
+    n_rows = len(M)
+    r.log(f"  rank={rM}, rows={n_rows}, unknowns=5, nullity={5-rM}")
+
+    # THE ARGUMENT IS AN IDENTITY, NOT A SAMPLE.
+    # Appending a column cannot create a new row, so any extension has
+    # rank <= n_rows = 4.  The original block already has rank 4, and adding
+    # columns never lowers rank, so the extension has rank EXACTLY 4 for every
+    # possible new column.  With 6 unknowns the nullity is 6 - 4 = 2 always.
+    r.expect(rM == n_rows == 4,
+             "rank already equals the row count, so it is saturated")
+    r.log("  IDENTITY: rank(extension) <= #rows = 4, and rank >= rank(M) = 4,")
+    r.log("            hence rank = 4 and nullity = 6 - 4 = 2 for ANY new column.")
+    r.expect(6 - n_rows == 2, "nullity is 2 by rank-nullity, for every singlet charge")
+
+    # The loop below merely ILLUSTRATES the identity; it is not the evidence.
+    r.log("  Illustration (not the proof) for a few singlet charges:")
     for ynu in (0, 1, -1, 2, 6):
         My = [row + [c] for row, c in zip(M, (0, 0, ynu, ynu**3))]
-        rk = rank(My)
-        r.log(f"  + singlet y_nu={ynu:>2}: rank={rk}, nullity={6-rk}")
-        r.expect(rk == 4, f"rank saturates at 4 for y_nu={ynu}")
-        r.expect(6 - rk == 2, f"Regime B nullity is TWO (not three) for y_nu={ynu}")
+        r.log(f"    y_nu={ynu:>2}: rank={rank(My)}, nullity={6-rank(My)}")
 
     r.log("")
     r.log("  The 'three dimensions' statement belongs to Regime A only.")
-    return r.finish("regimes separated: charges give nullity 3, multiplicities give 2")
+    return r.finish("regimes separated; Regime B nullity 2 is an identity, not a sample")
 
 
 # ==============================================================================

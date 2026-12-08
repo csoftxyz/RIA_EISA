@@ -1,11 +1,11 @@
 {
-  "generated_utc": "2026-12-08T12:46:57+00:00",
+  "generated_utc": "2026-12-08T13:21:49+00:00",
   "python": "3.14.6",
   "arithmetic": "exact integer / rational (fractions.Fraction); no floating point",
   "checks_total": 9,
   "checks_passed": 9,
   "all_passed": true,
-  "elapsed_seconds": 2.4,
+  "elapsed_seconds": 1.807,
   "checks": [
     {
       "name": "check_01_homogeneity_obstruction",
@@ -50,7 +50,7 @@
     {
       "name": "check_09_regime_separation",
       "passed": true,
-      "summary": "regimes separated: charges give nullity 3, multiplicities give 2"
+      "summary": "regimes separated; Regime B nullity 2 is an identity, not a sample"
     }
   ],
   "wording_scan": {

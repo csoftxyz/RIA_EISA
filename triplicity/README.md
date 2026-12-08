@@ -23,7 +23,7 @@ Claims outside their scope (experimental limits, the Landau-pole bound) are quot
 
 Double-click **`run_all.bat`**.
 
-The script locates a Python 3 interpreter, runs all eight checks, writes the logs, prints a PASS/FAIL banner, and offers to open the log and the visual dashboard.
+The script locates a Python 3 interpreter, runs all nine checks, writes the logs, prints a PASS/FAIL banner, and offers to open the log and the visual dashboard.
 
 From a terminal:
 
@@ -52,7 +52,7 @@ python run_all.py
 | `run_all.py` | Cross-platform entry point |
 | `src/exact.py` | Exact integer / rational linear algebra |
 | `src/physics.py` | Physical input: matrices and equations, with sources |
-| `src/checks.py` | The eight verification checks |
+| `src/checks.py` | The nine verification checks |
 | `src/wording_scan.py` | Cross-line prose guard against over-strong claims |
 | `logs/verification_log.txt` | Full evidence: every matrix, rank, divisor set, assertion |
 | `logs/summary.json` | Machine-readable verdicts |
@@ -82,9 +82,16 @@ python run_all.py
 | 04 | `universality_crosscheck` | Brute force over 16 807 tuples agrees; diagonal valid up to k = 10⁹ |
 | 05 | `evans_constant_provenance` | The constant 6 is the SU(3) gaugino alone; guards `2·3+2·2 = 10` |
 | 06 | `evans_table1_and_uniqueness` | Published table reproduced exactly; uniqueness requires the second condition |
-| 07 | `hypercharge_residue_classes` | Residue sets `{0,1,3,4}` (RH) and `{0,1,2,3}` (LH) both verified |
+| 07 | `hypercharge_residue_classes` | Residue sets `{0,1,3,4}` (RH) and `{0,1,2,3}` (LH) both verified — **additional check**, see note below |
 | 08 | `spinor_and_sterile_direction` | Spinor condition fixes N_c = 3 uniquely; a sterile singlet raises nullity to 2 |
 | 09 | `regime_separation` | Charge-space nullity 3 vs multiplicity-space nullity 2; guards the n/y symbol confusion |
+
+**Note on check 07.** The residue-class comparison is an *additional* check: the
+manuscript quotes the representation-dependent rule $Y \equiv r_2/2 - r_3/3 \pmod{\mathbb{Z}}$
+but does not tabulate the two convention-dependent residue sets. The check is
+included because an earlier review mistook a convention difference for an error in
+the source, and we wanted the arithmetic on record. It supports the manuscript's
+convention statement rather than a separate claim in it.
 
 Checks 05, 07 and 09 are **regression tests**: they exist because earlier drafts contained, respectively, an arithmetic/attribution error, a convention confusion, and a conflation of the charge and multiplicity regimes. All are asserted explicitly so the errors cannot silently return.
 

@@ -206,7 +206,7 @@ and what every successful derivation must buy.}\\[1.4cm]
 \begin{tikzpicture}
   \node[draw=cyanx, line width=1pt, rounded corners=3pt,
         fill=cyanx!12, text=white, inner sep=9pt, font=\sffamily\small]
-        (a) {8 / 8 checks passed};
+        (a) {9 / 9 checks passed};
   \node[right=0.5cm of a, draw=emerald, line width=1pt, rounded corners=3pt,
         fill=emerald!12, text=white, inner sep=9pt, font=\sffamily\small]
         (b) {exact arithmetic only};
@@ -244,7 +244,7 @@ This companion has two halves.
 \end{itemize}
 
 Every number quoted here is produced by the code in Part II and recorded in
-\code{logs/verification\_log.txt}. Claims outside the scope of the eight checks
+\code{logs/verification\_log.txt}. Claims outside the scope of the nine checks
 --- experimental limits and the Landau-pole bound --- are quoted from the cited
 sources and are explicitly not recomputed.
 
@@ -570,6 +570,14 @@ compactification radius $R$ admitting a six-dimensional effective description.
 The TeV preference therefore comes from the hierarchy problem, not from the
 anomaly.
 
+\begin{keyidea}[Abstract versus text in the source]
+The text of Dobrescu and Poppitz reads: ``Although anomaly cancellation in six
+dimensions allows the number of generations to be a multiple of three, the only
+reasonable prediction is $n_g=3$''. The abstract of the same paper states that
+anomaly cancellation ``implies that there must be three generations''. We record
+the gap between the two; we do not claim a new constraint.
+\end{keyidea}
+
 %==============================================================================
 \section{Breaking the obstruction: the discrete \texorpdfstring{$R$}{R}-symmetry}\label{sec:evans}
 %==============================================================================
@@ -727,7 +735,7 @@ input together with the structure needed to accommodate it.}
   1/{6d global}/{none (homogeneous)}/{KK tower; fixes $\Ng$ mod 3}/slate,
   2/{Discrete $R$}/{SU(3) gaugino $2T(\mathrm{adj})$}/{light gauginos: \textbf{direct}}/emerald,
   3/{Spinor}/{$\dim$ of $SO(10)$ spinor}/{unified gauge sector: $p$ decay}/emerald,
-  4/{Bordism}/{Pontryagin / bordism data}/{\textbf{none known}}/rosex,
+  4/{Bordism}/{Witten anomaly + colour-centre matching}/{\textbf{none known}}/rosex,
   5/{String}/{$\chi(X)$}/{moduli, extra $U(1)$, relics}/emerald,
   6/{3-3-1}/{colour number $\Nc$}/{$Z'$, bileptons}/emerald} {
   \pgfmathsetmacro{\yy}{-\i*0.82 - 0.25}
@@ -976,7 +984,7 @@ def gaugino_constant_su2():
 \end{codebox}
 
 %------------------------------------------------------------------------------
-\subsection{\code{checks.py} --- the eight checks}\label{sec:checks}
+\subsection{\code{checks.py} --- the nine checks}\label{sec:checks}
 %------------------------------------------------------------------------------
 
 Every check returns a \code{Result} carrying a verdict \emph{and} the evidence.
@@ -1134,6 +1142,47 @@ The sterile count becomes a free direction. This is a \emph{linear-algebra
 analogue} of the freedom topological constructions exploit; it is \textbf{not} a
 reproduction of the bordism argument, which concerns discrete $(B+L)$
 gauge--gravitational anomalies classified by five-dimensional spin bordism.
+
+\subsubsection{Check 09 --- separating the two regimes}\label{sec:regimes}
+
+This is the second regression test. An earlier draft wrote the parametrisation
+$(a,\,-a+b,\,-a-b,\,-3a,\,6a)$ as \emph{multiplicities} $(n_Q,n_u,n_d,n_L,n_e)$,
+and claimed that a hypercharge-carrying singlet makes the solution space
+three-dimensional. Both are wrong, and the check pins down why.
+
+\begin{codebox}[Core of check 09]
+\begin{lstlisting}
+# Regime A: the unknowns are CHARGES, all multiplicities equal one.
+A_lin = [[2,1,1,0,0], [3,0,0,1,0], [6,3,3,2,1]]
+r.expect(rank(A_lin) == 3, "two-dimensional charge space")
+r.expect(linear_basis(1,-3) == (1,-4,2,-3,6), "this is 6Y of the SM")
+# generic (a,b) has negative entries -> cannot be multiplicities
+
+# Regime A + one charged singlet: six charge unknowns, rank still 3.
+A6 = [row + [0] for row in A_lin]; A6[2][5] = 1
+r.expect(6 - rank(A6) == 3, "nullity THREE in the charge regime")
+
+# Regime B: the unknowns are MULTIPLICITIES, charges fixed.
+M = anomaly_conditions_fixed_charges()
+r.expect(rank(M) == len(M) == 4, "rank saturates at the row count")
+r.expect(6 - len(M) == 2, "nullity TWO for every singlet charge")
+\end{lstlisting}
+\end{codebox}
+
+\begin{keyidea}[Why the nullity is an identity, not a sample]
+Appending a column cannot create a row, so any extension of $M$ has rank at most
+the number of rows, four. Adding columns never lowers rank, and $M$ already has
+rank four. Hence the extension has rank \emph{exactly} four for \emph{every}
+possible new column, and with six unknowns the nullity is $6-4=2$ always. The
+loop over singlet charges in the code merely illustrates this; the row count is
+the proof. Three is the Regime~A answer, where six charges meet a rank-three
+system.
+\end{keyidea}
+
+The negative entries at generic $(a,b)$ are the quickest tell: a multiplicity
+counts fields and cannot be negative, whereas a hypercharge can. This is the
+distinction the manuscript draws when it says the quoted ``three dimensions''
+belongs to the charge regime.
 
 %------------------------------------------------------------------------------
 \subsection{\code{run\_all.py} --- the entry point}

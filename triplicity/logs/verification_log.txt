@@ -8,7 +8,7 @@ Purpose : exact-arithmetic verification of the numerical claims
 Scope   : claims outside these checks (experimental limits, the
           Landau-pole bound) are quoted from sources, not recomputed.
 
-Generated : 2026-12-08 12:46:55 UTC
+Generated : 2026-12-08 13:21:47 UTC
 Python    : 3.14.6
 Platform  : Windows-11-10.0.26300-SP0
 Arithmetic: Python int / fractions.Fraction in all numerical checks;
@@ -296,26 +296,21 @@ Regime A + one hypercharge-carrying singlet (6 charge unknowns):
   [PASS] Regime A with a charged singlet has nullity THREE
 
 Regime B: unknowns are MULTIPLICITIES, hypercharges fixed.
-  rank=4, unknowns=5, nullity=1
-  + singlet y_nu= 0: rank=4, nullity=2
-  [PASS] rank saturates at 4 for y_nu=0
-  [PASS] Regime B nullity is TWO (not three) for y_nu=0
-  + singlet y_nu= 1: rank=4, nullity=2
-  [PASS] rank saturates at 4 for y_nu=1
-  [PASS] Regime B nullity is TWO (not three) for y_nu=1
-  + singlet y_nu=-1: rank=4, nullity=2
-  [PASS] rank saturates at 4 for y_nu=-1
-  [PASS] Regime B nullity is TWO (not three) for y_nu=-1
-  + singlet y_nu= 2: rank=4, nullity=2
-  [PASS] rank saturates at 4 for y_nu=2
-  [PASS] Regime B nullity is TWO (not three) for y_nu=2
-  + singlet y_nu= 6: rank=4, nullity=2
-  [PASS] rank saturates at 4 for y_nu=6
-  [PASS] Regime B nullity is TWO (not three) for y_nu=6
+  rank=4, rows=4, unknowns=5, nullity=1
+  [PASS] rank already equals the row count, so it is saturated
+  IDENTITY: rank(extension) <= #rows = 4, and rank >= rank(M) = 4,
+            hence rank = 4 and nullity = 6 - 4 = 2 for ANY new column.
+  [PASS] nullity is 2 by rank-nullity, for every singlet charge
+  Illustration (not the proof) for a few singlet charges:
+    y_nu= 0: rank=4, nullity=2
+    y_nu= 1: rank=4, nullity=2
+    y_nu=-1: rank=4, nullity=2
+    y_nu= 2: rank=4, nullity=2
+    y_nu= 6: rank=4, nullity=2
 
   The 'three dimensions' statement belongs to Regime A only.
 
-  VERDICT: PASS -- regimes separated: charges give nullity 3, multiplicities give 2
+  VERDICT: PASS -- regimes separated; Regime B nullity 2 is an identity, not a sample
 
 ==============================================================================
 SUMMARY
@@ -332,7 +327,7 @@ SUMMARY
   PASS  check_09_regime_separation
 
   9 / 9 checks passed
-  elapsed: 2.40 s
+  elapsed: 1.81 s
 
   ALL CHECKS PASSED.
   Every numerical claim covered by the nine checks is reproduced exactly.
