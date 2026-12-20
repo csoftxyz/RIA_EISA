@@ -1,0 +1,17 @@
+run start: 2026-12-20T23:22:32+08:00
+=== verify_running ===
+=== verify_loops ===
+=== verify_frames ===
+=== verify_invariants ===
+=== verify_scale_variation ===
+=== verify_error_budget ===
+=== verify_residue_convergence ===
+=== verify_qcd_threshold ===
+=== verify_closed_form ===
+=== verify_mw_budget ===
+=== verify_alignment ===
+=== make_figures ===
+=== make_figures_3d ===
+=== make_hero_figure ===
+=== make_alignment_figures ===
+run end: 2026-12-20T23:23:07+08:00

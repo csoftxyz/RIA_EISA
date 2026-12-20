@@ -1,0 +1,20 @@
+23:22:39  INFO     exact residues = [ 0.4+0.j         -0.2+0.23094011j -0.2-0.23094011j]
+23:22:39  INFO     N= 4  degree= 4  finite roots= 4  roots in |g|<2: 3  max rel residue err=4.682e-02
+23:22:39  INFO     N= 5  degree= 5  finite roots= 5  roots in |g|<2: 3  max rel residue err=1.094e-02
+23:22:39  INFO     N= 6  degree= 6  finite roots= 6  roots in |g|<2: 3  max rel residue err=2.794e-03
+23:22:39  INFO     N= 7  degree= 7  finite roots= 7  roots in |g|<2: 3  max rel residue err=6.621e-04
+23:22:39  INFO     N= 8  degree= 8  finite roots= 8  roots in |g|<2: 3  max rel residue err=1.542e-04
+23:22:39  INFO     N= 9  degree= 9  finite roots= 9  roots in |g|<2: 3  max rel residue err=3.512e-05
+23:22:39  INFO     N=10  degree=10  finite roots=10  roots in |g|<2: 3  max rel residue err=7.885e-06
+23:22:39  INFO     N=11  degree=11  finite roots=11  roots in |g|<2: 3  max rel residue err=1.749e-06
+23:22:39  INFO     N=12  degree=12  finite roots=12  roots in |g|<2: 3  max rel residue err=3.842e-07
+23:22:39  INFO     N=13  degree=13  finite roots=13  roots in |g|<2: 3  max rel residue err=8.372e-08
+23:22:39  INFO     N=14  degree=14  finite roots=14  roots in |g|<2: 3  max rel residue err=1.812e-08
+23:22:39  INFO     N=15  degree=15  finite roots=15  roots in |g|<2: 3  max rel residue err=3.899e-09
+23:22:40  INFO     N=16  degree=16  finite roots=16  roots in |g|<2: 3  max rel residue err=8.349e-10
+23:22:40  INFO     N=17  degree=17  finite roots=17  roots in |g|<2: 3  max rel residue err=1.780e-10
+23:22:40  INFO     N=18  degree=18  finite roots=18  roots in |g|<2: 3  max rel residue err=3.780e-11
+23:22:40  INFO     C25 PASS: max relative residue error at N=18 is 3.78e-11
+23:22:40  INFO     C26 PASS: finite roots = N for all N; roots inside |g|<2 = 3
+23:22:40  INFO     fig5 written
+23:22:40  INFO     DONE verify_residue_convergence

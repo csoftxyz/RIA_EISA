@@ -1,0 +1,16 @@
+Graphical abstract caption
+==========================
+
+When 1% Is Just a Different Map: Separating Physics from Convention in
+Precision Particle Physics
+
+Left panel: the same renormalization-group running is drawn under different
+reference frames (normalization, scheme, flavor thresholds, continuation
+sheet); the maps deform the trajectories while the invariant content does not.
+Right panel: after conversion and matching, only convention-independent data
+(residues, fixed-point critical exponents) survive truncation, while
+coordinate, input, truncation, and unmatched-effective-theory terms are
+separated rather than pooled into an error bar.
+
+The graphical abstract is submitted as a separate file
+(figures/graphical_abstract.pdf / .png).

@@ -1,0 +1,9 @@
+23:22:33  INFO     QCD n_f=5 (standard MSbar): beta0=7.6667 beta1=38.6667 beta2=180.9074
+23:22:33  INFO     mu=1e+03 GeV  a1L=0.087744 a2L=0.086844 a3L=0.086810  1L->2L=-1.027%  2L->3L=-0.039%  ratio=0.038
+23:22:33  INFO     mu=1e+06 GeV  a1L=0.050440 a2L=0.049597 a3L=0.049573  1L->2L=-1.672%  2L->3L=-0.048%  ratio=0.029
+23:22:33  INFO     mu=1e+16 GeV  a1L=0.020868 a2L=0.020573 a3L=0.020567  1L->2L=-1.411%  2L->3L=-0.029%  ratio=0.020
+23:22:33  INFO     C6 PASS: 1L->2L at 1 TeV = -1.027%
+23:22:33  INFO     C7 PASS: 2L->3L at 1 TeV = -0.039%
+23:22:33  INFO     C8 PASS: ratio = 0.038 (suppression ~ alpha/pi x O(1))
+23:22:33  INFO     local rate ratios at M_Z: 2L/1L=0.0474  3L/2L=0.0439  alpha/pi=0.0376
+23:22:33  INFO     DONE verify_loops

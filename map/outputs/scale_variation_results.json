@@ -1,0 +1,35 @@
+{
+  "sweep": [
+    {
+      "C2": 0.05,
+      "shift_pct": 0.5226757074025338,
+      "ratio_shift_over_band": 0.3377289785790755
+    },
+    {
+      "C2": 0.1,
+      "shift_pct": 1.0466302604982516,
+      "ratio_shift_over_band": 0.6762842883681199
+    },
+    {
+      "C2": 0.2,
+      "shift_pct": 2.0983947237479326,
+      "ratio_shift_over_band": 1.3558860621798914
+    },
+    {
+      "C2": 0.5,
+      "shift_pct": 5.284873914804979,
+      "ratio_shift_over_band": 3.4148422126527036
+    },
+    {
+      "C2": 1.0,
+      "shift_pct": 10.70196587567527,
+      "ratio_shift_over_band": 6.915117639466573
+    }
+  ],
+  "C2_star": 0.14786680944680958,
+  "true_two_loop_shift_pct": 5.284873914804979,
+  "one_loop_scale_band_pct": 1.5476187729035962,
+  "two_loop_scale_band_pct": 0.14811545656859057,
+  "three_loop_scale_band_pct": 0.07579494423590565,
+  "ratio_shift_over_band": 3.4148422126527036
+}

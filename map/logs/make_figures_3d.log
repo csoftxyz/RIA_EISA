@@ -1,0 +1,5 @@
+23:22:53  INFO     fig3_frames_3d written
+23:22:55  INFO     fig4_running_3d written
+23:22:58  INFO     fig5_zeros_3d written; err(N=18)=3.78e-11
+23:23:01  INFO     graphical_abstract written
+23:23:01  INFO     DONE make_figures_3d

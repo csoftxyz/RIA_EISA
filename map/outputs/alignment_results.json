@@ -1,0 +1,97 @@
+{
+  "thrust_variants": [
+    {
+      "method": "NNLO + MC hadronization",
+      "alpha_s": 0.124,
+      "err": 0.0034
+    },
+    {
+      "method": "NLL + MC hadronization (a)",
+      "alpha_s": 0.1224,
+      "err": 0.0039
+    },
+    {
+      "method": "NLL + MC hadronization (b)",
+      "alpha_s": 0.1172,
+      "err": 0.0051
+    },
+    {
+      "method": "N3LL + MC hadronization",
+      "alpha_s": 0.1172,
+      "err": 0.0021
+    },
+    {
+      "method": "NLL + analytic coupling model",
+      "alpha_s": 0.1164,
+      "err": 0.0028
+    },
+    {
+      "method": "N3LL + R-gap, global fit",
+      "alpha_s": 0.1135,
+      "err": 0.0011
+    }
+  ],
+  "ledgerA": {
+    "envelope": [
+      0.1135,
+      0.124
+    ],
+    "delta_app": 0.010499999999999995,
+    "rel_spread": 0.09251101321585899,
+    "M": 0.0,
+    "note": "same data; method-induced by construction"
+  },
+  "ledgerB": {
+    "cipo_mtau": 0.339,
+    "fopt_mtau": 0.319,
+    "cipo_mz": 0.12,
+    "fopt_mz": 0.1185,
+    "rel_spread_mtau": 0.06269592476489033,
+    "delta_app_mz": 0.0015000000000000013,
+    "rel_spread_mz": 0.012658227848101278,
+    "M": 0.0
+  },
+  "ledgerC": {
+    "thrust": 0.1135,
+    "lattice": 0.1184,
+    "delta_app": 0.004900000000000002,
+    "E_doc": 0.0013601470508735444,
+    "pull_z": 3.602551648259659,
+    "M": 0.7224189692094808
+  },
+  "ledgerD": {
+    "ew": 0.1203,
+    "world": 0.118,
+    "delta_app": 0.0023000000000000104,
+    "E_doc": 0.0029410882339705484,
+    "pull_z": 0.7820234610557564,
+    "M": 0.0
+  },
+  "ledgerE": {
+    "delta_app_MeV": 78.11139853434668,
+    "E_doc_MeV": 10.865723662583497,
+    "pull_z": 7.18878934896219,
+    "M": 0.8608945190271342,
+    "E_doc_gfitter_MeV": 11.72006825918689,
+    "pull_z_gfitter": 6.664756280162301,
+    "M_gfitter": 0.8499570039828002,
+    "gfitter_prediction_GeV": 80.354,
+    "central_vs_gfitter_MeV": 1.3886014656492307,
+    "unexplained_MeV": 72.66126544316194
+  },
+  "residual_anatomy": {
+    "open_residual_rel": 0.03118813171036526,
+    "one_order_rel": [
+      0.0376,
+      0.0474
+    ],
+    "power_correction_rel": [
+      0.06,
+      0.12
+    ],
+    "nll_to_rgap_rel": 0.03259911894273123,
+    "shape_1to2_rel": 0.01147,
+    "envelope_rel": 0.09251101321585899
+  },
+  "index_definition": "z = Delta_app/E_doc; M = max(0, 1 - 1/z); for a difference of two estimates E_doc^2 = sigA^2 + sigB^2 - 2 Cov(A,B), reducing to quadrature for independent determinations; same-data method variants use E_doc = Delta_app (documented method spread, not sampling noise); M is a monotone bounded reparameterization of z, never a compression: z and Delta are always reported and the floor M=0 for z<=1 only removes a negative explained fraction."
+}

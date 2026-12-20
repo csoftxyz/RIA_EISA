@@ -1,0 +1,6 @@
+23:22:41  INFO     coupling 1: max relative error = 4.0631e-05 (0.00406%) at tau=39.24
+23:22:41  INFO     coupling 2: max relative error = 3.9428e-05 (0.00394%) at tau=32.70
+23:22:41  INFO     coupling 3: max relative error = 1.1477e-04 (0.01148%) at tau=19.43
+23:22:41  INFO     C28 overall max relative error = 0.01148% (claim <= 0.012%)
+23:22:41  INFO     C28 PASS: closed-form two-loop approximation accurate to <= 0.012%%
+23:22:41  INFO     DONE verify_closed_form

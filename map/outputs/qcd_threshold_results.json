@@ -1,0 +1,12 @@
+{
+  "mu_c_GeV": 162.5,
+  "alpha5_mu_c": 0.10855919477588569,
+  "decoupling_constant": 0.09722222222222222,
+  "delta_const_relative": -0.00011609112635143733,
+  "alpha6_mu_c_2loop": 0.10854659201668834,
+  "continuity_band_pct": 1.6066063549804985,
+  "band_over_const_shift": 138.39183109627973,
+  "shift_kappa_half": -0.0005981222720267728,
+  "shift_kappa_one": -0.001196244544053801,
+  "note": "Real QCD: band > constant shift here; the structural point is independence of the band from the matching constant."
+}

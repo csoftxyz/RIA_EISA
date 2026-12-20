@@ -1,0 +1,17 @@
+23:22:34  INFO     C9: alpha_em^{-1}(0)/alpha_em^{-1}(M_Z) = 1.07118 -> +7.12%
+23:22:34  INFO     C10: sin2_MS/sin2_OS = 1.03663 -> +3.66%
+23:22:34  INFO     C11: m_t^pole/m_t(m_t) = 1.06197 -> +6.20%
+23:22:34  INFO     C11b: 1-loop m_pole/m_MS = 1.04587 (+4.59%); alpha_s(m_t)=0.10807; two-loop+ remainder = 1.61%
+23:22:34  INFO     C13: Lambda5(1-loop)=0.0878 GeV, Lambda6(1-loop)=0.0427 GeV, ratio=2.059
+23:22:34  INFO     C12: 4-loop PDG Lambda5=0.210 GeV vs 1-loop 0.0878 GeV -> factor 2.39
+23:22:34  INFO     C14: (alpha_s/pi)^2 = 1.411e-03 (order of two-loop matching coefficients)
+23:22:34  INFO     --- frame factors ---
+23:22:34  INFO     F1 normalization (alpha_1/alpha_Y)         factor=1.6667  (factor 5/3; definition)
+23:22:34  INFO     F2/F5/F7 alpha(0) vs alpha(M_Z)            factor=1.0712  (7.1% (combined))
+23:22:34  INFO     F3 m_t pole vs MS-bar                      factor=1.0620  (6.2%)
+23:22:34  INFO     F4 sin^2 theta MS-bar vs on-shell          factor=1.0366  (3.7%)
+23:22:34  INFO     F5 n_f mismatch (alpha_s)                  factor=1.0079  (0.8%)
+23:22:34  INFO     F6 1L vs 2L (alpha_3 at 1 TeV)             factor=0.9933  (0.67%)
+23:22:34  INFO     F5 Lambda^(5)                              factor=2.3911  (2.4x)
+23:22:34  INFO     F5 Lambda5/Lambda6                         factor=2.0590  (2.1x)
+23:22:34  INFO     DONE verify_frames

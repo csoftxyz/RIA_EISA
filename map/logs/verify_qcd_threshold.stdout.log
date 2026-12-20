@@ -1,0 +1,6 @@
+23:22:41  INFO     alpha5(mu_c)=0.108559 at mu_c=162.5 GeV; known 2-loop constant shift delta_const=-1.161e-04 (-0.0116%); alpha6(mu_c)=0.108547
+23:22:41  INFO     C27: one-loop continuity band = 1.607% (vs constant shift 0.0116%); band/|shift| = 138.4
+23:22:41  INFO     C27b: shift(kappa=0.5)=-5.981e-04, shift(kappa=1.0)=-1.196e-03; band is computed without the constant and is unchanged by it
+23:22:41  INFO     C27 PASS: band independent of the known 2-loop constant 7/72
+23:22:41  INFO     C27b PASS: constant shifts the central value linearly; band untouched
+23:22:41  INFO     DONE verify_qcd_threshold

@@ -1,0 +1,14 @@
+23:22:37  INFO     C23: baseline max |2L-1L| = 1.1469%
+23:22:37  INFO        alpha_s +-0.0009       -> max |2L-1L| = 1.1562% (delta 0.00933 pp)
+23:22:37  INFO        alpha_em^-1 +-0.008    -> max |2L-1L| = 1.1469% (delta 0.00001 pp)
+23:22:37  INFO        sin2_MS +-0.00004      -> max |2L-1L| = 1.1469% (delta 0.00001 pp)
+23:22:37  INFO     C23 PASS: input sensitivity of the SM loop shift < 0.01 pp
+23:22:37  INFO     alpha(0)/alpha(M_Z) = 1.07118 +- 0.00007 (0.00625%)
+23:22:37  INFO     sin2_MS/sin2_OS = 1.03663 +- 0.00109 (sigma_OS=0.00023)
+23:22:37  INFO     m_t pole/MS = 1.06197 +- 0.01190 (1.12% relative)
+23:22:37  INFO     Lambda4/Lambda1 = 2.391 +- 0.159
+23:22:37  INFO     (alpha_s/pi)^2 = 1.4108e-03 +- 2.15e-05
+23:22:37  INFO     n_f mismatch = -0.7923% +- 0.0060% (input)
+23:22:37  INFO     QCD 1L->2L at 1 TeV = -1.027% +- 0.0124% (input)
+23:22:37  INFO     C24 PASS: truncation/order listed separately; input errors never folded in
+23:22:37  INFO     DONE verify_error_budget

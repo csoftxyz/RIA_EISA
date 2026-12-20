@@ -1,0 +1,18 @@
+23:22:33  INFO     mu= 1.00e+03 GeV  alpha1=0.017410 alpha2=0.032545 alpha3=0.089458  (2L-1L)/1L = (+0.055, +0.140, -0.667) %
+23:22:33  INFO     mu= 1.00e+04 GeV  alpha1=0.017898 alpha2=0.031367 alpha3=0.072123  (2L-1L)/1L = (+0.103, +0.244, -0.952) %
+23:22:33  INFO     mu= 1.00e+06 GeV  alpha1=0.018934 alpha2=0.029277 alpha3=0.052361  (2L-1L)/1L = (+0.186, +0.387, -1.131) %
+23:22:33  INFO     mu= 1.00e+10 GeV  alpha1=0.021373 alpha2=0.025849 alpha3=0.034018  (2L-1L)/1L = (+0.339, +0.545, -1.106) %
+23:22:33  INFO     mu= 1.00e+13 GeV  alpha1=0.023700 alpha2=0.023720 alpha3=0.026859  (2L-1L)/1L = (+0.464, +0.611, -1.027) %
+23:22:33  INFO     mu= 1.00e+16 GeV  alpha1=0.026546 alpha2=0.021935 alpha3=0.022250  (2L-1L)/1L = (+0.607, +0.651, -0.949) %
+23:22:33  INFO     mu= 1.00e+19 GeV  alpha1=0.030168 alpha2=0.020398 alpha3=0.018994  (2L-1L)/1L = (+0.782, +0.675, -0.877) %
+23:22:33  INFO     C1: dense-grid max |2L-1L| = 1.147 %
+23:22:33  INFO     C2 check: alpha_3 shift at 1 TeV = -0.667 % (expected about -0.68)
+23:22:33  INFO     C1 PASS: max |2L-1L| over [1 TeV, 1e19 GeV] = 1.131 % <= 1.2 %
+23:22:33  INFO     C3: u5(m_t)=9.2529, running back with n_f=6 gives alpha_s(M_Z)=0.11707 (shift -0.792 %)
+23:22:33  INFO     C3 PASS: |shift| = 0.792 % in [0.6, 1.0]
+23:22:33  INFO     C4: u1(M_Z)=59.0100, t_L=2*pi*u/b1=90.432 e-folds, mu_L=1.714e+41 GeV
+23:22:33  INFO     C4 PASS
+23:22:33  INFO     C5: at mu=1e+03 GeV, u=11.397, delta alpha/alpha = 0.567 %
+23:22:33  INFO     C5: at mu=1e+16 GeV, u=47.921, delta alpha/alpha = 0.135 %
+23:22:33  INFO     C5 PASS: relative input error decreases with scale (0.76% -> 0.58% -> 0.13%)
+23:22:33  INFO     DONE verify_running

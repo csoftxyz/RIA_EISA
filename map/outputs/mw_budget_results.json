@@ -1,0 +1,32 @@
+{
+  "mw_sm_GeV": 80.35538860146565,
+  "cdf_mw_GeV": 80.4335,
+  "cdf_total_unc_MeV": 9.4,
+  "cdf_gap_MeV": 78.11139853434668,
+  "input_terms_MeV": {
+    "mt": 1.7369488507853246,
+    "mh": 0.07776184388319507,
+    "mz": 2.648389307900345,
+    "dalpha_had": 1.823260538387217,
+    "alpha_s": 0.5853781512641376
+  },
+  "input_budget_quadrature_MeV": 3.7018847512621065,
+  "ew_truncation_MeV": 4.0,
+  "wrong_frame_ms_insertion_shift_MeV": -59.41774849155479,
+  "pole_ms_1loop_factor": 1.0458680532552742,
+  "conversion_1loop_residual_GeV": 2.616441346017922,
+  "conversion_1loop_residual_MeV": 15.671119962458752,
+  "explained_sm_quadrature_MeV": 5.450133091184738,
+  "unexplained_MeV": 72.66126544316194,
+  "E_doc_MeV": 10.865723662583497,
+  "pull_z": 7.18878934896219,
+  "mismatch_index_M": 0.8608945190271342,
+  "gfitter_theory_MeV": 7.0,
+  "gfitter_E_doc_MeV": 11.72006825918689,
+  "gfitter_pull_z": 6.664756280162301,
+  "gfitter_M": 0.8499570039828002,
+  "gfitter_prediction_GeV": 80.354,
+  "central_vs_gfitter_MeV": 1.3886014656492307,
+  "remark_S1": "wrong-frame m_t(m_t) insertion and 1L-only conversion residual are supplemental pedagogical illustrations",
+  "formula": "Awramik et al. PRD 69, 053006 (2004), eqs (6)-(9); truncation eq (10)"
+}

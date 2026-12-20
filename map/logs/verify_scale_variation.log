@@ -1,0 +1,17 @@
+23:22:37  INFO     C21: central matching m_t: alpha(M_Z) 1-loop-match=0.104408, 2-loop-match=0.109925, shift=+5.285%
+23:22:37  INFO     C21: one-loop matching scale band [mu/2, 2mu] = 1.5476% (alpha_lo=0.103612, alpha_hi=0.105215)
+23:22:37  INFO     C21: true two-loop shift / scale band = 3.41
+23:22:37  INFO     C21 PASS: scale band (1.5476%) underestimates 2-loop shift (5.285%)
+23:22:37  INFO     C22: two-loop matching residual band = 0.1481% (suppressed)
+23:22:37  INFO     C22 PASS
+23:22:37  INFO     C21b: sweep over the toy matching coefficient C2 (band stays 1.5476%):
+23:22:37  INFO        C2=0.05 -> 2-loop shift +0.523%, shift/band=0.34
+23:22:37  INFO        C2=0.10 -> 2-loop shift +1.047%, shift/band=0.68
+23:22:37  INFO        C2=0.20 -> 2-loop shift +2.098%, shift/band=1.36
+23:22:37  INFO        C2=0.50 -> 2-loop shift +5.285%, shift/band=3.41
+23:22:37  INFO        C2=1.00 -> 2-loop shift +10.702%, shift/band=6.92
+23:22:37  INFO     C21b PASS: ratio crosses 1; scale band is not a bound on the unknown matching
+23:22:37  INFO     C21c: crossover C2* = 0.148 (band = shift); for C2 > C2* the band underestimates
+23:22:37  INFO     C21c PASS
+23:22:37  INFO     C22b: adding toy 3-loop matching (c3=1.0): residual band = 0.07579%
+23:22:37  INFO     DONE verify_scale_variation

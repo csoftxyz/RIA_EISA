@@ -1,0 +1,17 @@
+23:22:42  INFO     SM W mass (Awramik parametrization, modern inputs) = 80.3554 GeV
+23:22:42  INFO     CDF II residual = 78.1 MeV (CDF total uncertainty 9.4 MeV)
+23:22:42  INFO     input term mt         : 1.74 MeV (1 sigma)
+23:22:42  INFO     input term mh         : 0.08 MeV (1 sigma)
+23:22:42  INFO     input term mz         : 2.65 MeV (1 sigma)
+23:22:42  INFO     input term dalpha_had : 1.82 MeV (1 sigma)
+23:22:42  INFO     input term alpha_s    : 0.59 MeV (1 sigma)
+23:22:42  INFO     C29 input parametric budget (quadrature) = 3.70 MeV
+23:22:42  INFO     electroweak higher-order truncation estimate ~4 MeV (literature)
+23:22:42  INFO     Remark S1 (pedagogical counterfactual, supplemental): inserting m_t(m_t)=162.5 GeV into the pole formula shifts M_W by -59.4 MeV (wrong-frame setup error, not an uncertainty)
+23:22:42  INFO     Remark S1 (supplemental): 1-loop pole/MS factor 1.04587; converting 162.5 GeV gives 169.95 GeV, residual 2.62 GeV (~16 MeV in M_W): omitted higher-order conversion terms, removed by the known multi-loop conversion
+23:22:42  INFO     formal: documented SM-side quadrature = 5.45 MeV; unexplained >= 72.7 MeV of the 78.1 MeV residual
+23:22:42  INFO     formal: E_doc=10.87 MeV; pull z=7.19; M=0.861 (ledger E)
+23:22:42  INFO     robustness: Gfitter total theory sigma 7.0 MeV -> E_doc=11.72, z=6.66, M=0.850; direct central 1.4 MeV from 80.354 GeV
+23:22:42  INFO     C29 PASS: CDF II residual 78 MeV; documented SM-side terms 5.5 MeV (quadrature) leave >= 73 MeV unexplained; pull z=6.7-7.2 (direct/Gfitter widths), M=0.85-0.86. The ~59 MeV top-mass frame artifact (Remark S1) is a removable wrong-sign setup error, not an explanation
+23:22:42  INFO     C29 NOTE: sin^2_eff is derived in this on-shell scheme; its OS/MS difference is not an independent M_W input (no double count).
+23:22:42  INFO     DONE verify_mw_budget

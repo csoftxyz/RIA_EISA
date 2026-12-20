@@ -1,0 +1,26 @@
+23:22:36  INFO     C15: coupling 1 circle residual = 6.776e-20
+23:22:36  INFO     C15: coupling 2 circle residual = 2.711e-19
+23:22:36  INFO     C15: coupling 3 circle residual = 2.602e-18
+23:22:36  INFO     C15 PASS
+23:22:36  INFO     C16: max two-loop deviation from 1-loop circle (relative radius) = 0.0228
+23:22:36  INFO     C16: argmax at tau=10.0 phi=0.00 coupling=3
+23:22:36  INFO     C16 PASS
+23:22:36  INFO     C18: residues = [ 0.333333+0.j       -0.166667+0.288675j -0.166667-0.288675j]
+23:22:36  INFO     C18: monodromies = [-0.5     +0.866025j  0.081517-0.141191j  3.066854-5.311946j] ; product = 1.000000+0.000000j
+23:22:36  INFO     C18 PASS: sum of residues = 0, product of monodromies = 1
+23:22:36  INFO     C17 trial 0: max relative residue error = 9.131e-11
+23:22:36  INFO     C17 trial 1: max relative residue error = 1.561e-10
+23:22:36  INFO     C17 trial 3: max relative residue error = 1.309e-09
+23:22:36  INFO     C17 trial 4: max relative residue error = 1.717e-09
+23:22:36  INFO     C17 PASS: residues invariant under random Mobius reparametrizations
+23:22:36  INFO     C19: truncation order N=2 -> degree 2, finite roots=2 : [0.8654+0.4611j 0.8654-0.4611j]
+23:22:36  INFO     C19: truncation order N=3 -> degree 3, finite roots=3 : [1.2203+1.4496j 1.2203-1.4496j 0.8927+0.j    ]
+23:22:36  INFO     C19: truncation order N=4 -> degree 4, finite roots=4 : [0.4643+2.6883j 0.4643-2.6883j 1.3036+0.j     1.1012+0.j    ]
+23:22:36  INFO     C19: truncation order N=5 -> degree 5, finite roots=5 : [-0.6124+2.9835j -0.6124-2.9835j  1.7866+0.8403j  1.7866-0.8403j
+  0.9849+0.j    ]
+23:22:36  INFO     C19: truncation order N=6 -> degree 6, finite roots=6 : [-1.3729+2.8632j -1.3729-2.8632j  1.6859+2.0096j  1.6859-2.0096j
+  1.7021+0.j      1.0053+0.j    ]
+23:22:36  INFO     C19 PASS: number of finite zeros changes with truncation order ({2: 2, 3: 3, 4: 4, 5: 5, 6: 6})
+23:22:36  INFO     C20: beta' = (-b0) g'^2 + (-b1) g'^3 + (a**2*b0 + a*b1 - b2) g'^4 + ...
+23:22:36  INFO     C20 PASS: coefficient of g'^4 is -(b2 - a*b1 - a^2*b0); beta0, beta1 unchanged; beta2' = b2 - a*b1 - a^2*b0
+23:22:36  INFO     DONE verify_invariants
