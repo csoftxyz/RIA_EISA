@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run_all.sh -- regenerate every v2 number, table and figure; logs in ../logs
-set -e
+set -eo pipefail
 cd "$(dirname "$0")"
 rm -f ../logs/*.log
 python3 verify_frame_average.py 2>&1 | tee ../logs/verify_frame_average.log
