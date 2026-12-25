@@ -1,0 +1,23 @@
+#: table_doi: 10.17182/hepdata.12794.v1/t59
+#: name: Table 59
+#: description: 1-THRUST distribution at c.m. energy 189.00 GeV.
+
+#: data_file: Table_59.yaml
+#: keyword reactions: E+ E- --> HADRONS
+#: keyword observables: DSIG/DTHRUST | DSIG/THRUST
+#: keyword phrases: Exclusive | Single Differential Cross Section | E+ E- Scattering
+#: keyword cmenergies: 189.0
+#: RE,,,E+ E- --> HADRONS
+#: SQRT(S) [GeV],,,189.0,,,,
+1-THRUST,1-THRUST LOW,1-THRUST HIGH,(1/SIG)*D(SIG)/D(1-THRUST),stat +,stat -,sys +,sys -
+0.01,0.0,0.02,15.8845,0.5601,-0.5601,0.096,-0.096
+0.03,0.02,0.04,12.1433,0.4243,-0.4243,0.1051,-0.1051
+0.05,0.04,0.06,6.6656,0.3126,-0.3126,0.0461,-0.0461
+0.07,0.06,0.08,4.3577,0.2648,-0.2648,0.0501,-0.0501
+0.1,0.08,0.12,2.379,0.1431,-0.1431,0.0508,-0.0508
+0.14,0.12,0.16,1.3349,0.1226,-0.1226,0.0194,-0.0194
+0.18,0.16,0.2,0.8522,0.1143,-0.1143,0.0239,-0.0239
+0.225,0.2,0.25,0.2684,0.0931,-0.0931,0.0136,-0.0136
+0.275,0.25,0.3,0.302,0.1015,-0.1015,0.0078,-0.0078
+0.35,0.3,0.4,0.0781,0.0491,-0.0491,0.0038,-0.0038
+

@@ -1,0 +1,37 @@
+id,order_stated,nonpert_stated,mass_scheme_stated,scale_evolution_stated,continuation_stated,note
+T1,1,1,0,0,1,FOPT expansion; N3LO stated
+T2,1,1,0,0,1,FOPT
+T3,1,1,0,0,1,FOPT
+T4,0,0,0,0,0,tau decay/lifetime fit from EW review: order and prescription not stated in Sec. 9.4
+T5,1,1,0,0,1,FOPT
+Q1,1,0,1,0,0,N3LO; simultaneous fit of alpha_s and mbar_b
+Q2,1,0,1,0,0,N3LO; renormalon-free mass combination used as input
+Q3,1,0,0,1,0,NNLO; evolved from charmonium scale to m_Z^2
+Q4,1,0,0,1,0,NNLO; evolved from bottomonium scale to m_Z^2
+Q5,0,0,0,0,0,quarkonium sum rules: order not stated in Sec. 9.4
+Q6,0,0,0,0,0,quarkonium sum rules: order not stated in Sec. 9.4
+P1,1,0,0,0,0,up to N3LO in some parts
+P2,1,0,0,0,0,NNLO
+P3,1,0,0,0,0,NNLO
+P4,1,0,0,0,0,NNLO
+P5,1,0,0,0,0,NNLO
+P6,1,0,0,0,0,NNLO
+P7,1,0,0,0,0,NNLO
+J1,1,1,0,0,0,NNLO+NLL matched, MC hadronization
+J2,1,1,0,0,0,NNLO+NLL matched, MC hadronization
+J3,1,1,0,0,0,NNLO+NLL matched, MC hadronization
+J4,1,0,0,0,0,NNLO three-jet rate
+J5,1,0,0,0,0,NNLO three-jet rate
+J6,1,1,0,0,0,NNLO+NNLL; MC hadronization
+J7,1,1,0,0,0,NNLO+NNLL; MC hadronization modelling
+H1,1,1,0,0,0,t tbar: NNLO with NNLL resummation
+H2,1,0,0,0,0,NNLO
+H3,1,0,0,0,0,NNLO
+H4,1,0,0,0,0,NNLO
+H5,1,0,0,0,0,NNLO
+H6,1,0,0,0,0,NNLO
+H7,1,0,0,0,0,NNLO
+E1,0,0,0,0,0,EW fit: QCD order not stated in Sec. 9.4
+E2,0,0,0,0,0,EW fit: QCD order not stated in Sec. 9.4
+E3,0,0,0,0,0,EW fit: QCD order not stated in Sec. 9.4
+L1,0,0,0,0,0,FLAG 2021 estimate; no fixed-order tag in Sec. 9.4

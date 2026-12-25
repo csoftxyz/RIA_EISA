@@ -1,0 +1,38 @@
+id,category,label,method,order,value,err,pdg_ref
+T1,tau,BP 2008-16 FO (pre-avg [34] 0.1183+-0.0026 and [808] 0.1181+-0.0015),FOPT,N3LO,0.1182,0.0021,"34,808"
+T2,tau,tau spectral functions (Ref. 814),FOPT,N3LO,0.1158,0.0022,814
+T3,tau,"tau spectral functions (Ref. 815, replaces [816])",FOPT,N3LO,0.1159,0.0014,815
+T4,tau,tau decay and lifetime (EW review 2024),tau-fit,not stated,0.1171,0.0018,794
+T5,tau,tau spectral functions (Ref. 818),FOPT,N3LO,0.1183,0.0012,818
+Q1,QQbar,upsilon sum rules simultaneous alpha_s + m_b fit,N3LO fit,N3LO,0.1178,0.0051,820
+Q2,QQbar,mass combination M_Bc - M_etab/2 - M_etac/2,N3LO fit,N3LO,0.1195,0.0053,821
+Q3,QQbar,mass splittings and sum rules (charmonium),NNLO sum rules,NNLO,0.1183,0.0019,822
+Q4,QQbar,mass splittings and sum rules (bottomonium),NNLO sum rules,NNLO,0.1175,0.0032,823
+Q5,QQbar,quarkonium sum rules (charmonium),sum rules,not stated,0.1168,0.0019,824
+Q6,QQbar,quarkonium sum rules (bottomonium),sum rules,not stated,0.1186,0.0048,825
+P1,PDF,non-singlet DIS,NNLO fit,N3LO (partial),0.1141,0.0022,826
+P2,PDF,singlet + non-singlet DIS,NNLO fit,NNLO,0.1162,0.0017,827
+P3,PDF,HERA + fixed-target + Tevatron/LHC,NNLO fit,NNLO,0.1147,0.0024,828
+P4,PDF,MSHT20 global fit,NNLO fit,NNLO,0.1174,0.0013,831
+P5,PDF,CT18 global fit,NNLO fit,NNLO,0.1164,0.0026,86
+P6,PDF,NNPDF3.1 global fit,NNLO fit,NNLO,0.1185,0.0012,833
+P7,PDF,HERAPDF2.0Jets (DIS + jets),NNLO fit,NNLO,0.1156,0.0031,835
+J1,jets,ALEPH jets and shapes,NNLO+NLL + MC,NNLO+NLL,0.1224,0.0039,837
+J2,jets,OPAL jets and shapes,NNLO+NLL + MC,NNLO+NLL,0.1189,0.0043,838
+J3,jets,JADE jets and shapes,NNLO+NLL + MC,NNLO+NLL,0.1172,0.0051,836
+J4,jets,ALEPH three-jet rate,NNLO 3j,NNLO,0.1175,0.0025,840
+J5,jets,JADE three-jet rate,NNLO 3j,NNLO,0.1199,0.0059,841
+J6,jets,low three-jet region (2j),NNLO+NNLL,NNLO+NNLL,0.1188,0.0013,842
+J7,jets,energy-energy correlation,NNLO+NNLL,NNLO+NNLL,0.1175,0.0029,839
+H1,hadron,t tbar production (Tevatron + LHC combined),NNLO (+NNLL),NNLO+NNLL,0.1177,0.0036,782
+H2,hadron,CMS t tbar 13 TeV (4 PDF sets),NNLO,NNLO,0.1145,0.0036,775
+H3,hadron,H1 inclusive jets (HERA),NNLO fit,NNLO,0.1147,0.0025,662
+H4,hadron,H1+ZEUS combined jets (HERA),NNLO,NNLO,0.1178,0.0026,419
+H5,hadron,ZEUS inclusive jets (new),NNLO,NNLO,0.1143,0.0022,871
+H6,hadron,"CMS inclusive jet (HERA DIS + LHC jet, PDF+alpha_s fit)",NNLO fit,NNLO,0.1176,0.0016,872
+H7,hadron,"dijet production (ATLAS+CMS, full NNLO)",NNLO,NNLO,0.1178,0.0022,873
+H8,hadron,ATLAS TEEC/ATEEC average,NNLO,NNLO,0.1180,0.0031,617
+H9,hadron,Z/W production (CT14/MMHT14 average),NNLO,NNLO,0.1180,0.0017,876
+H10,hadron,CDF Z pT recoil,NNLO,NNLO,0.1191,0.0016,877
+E1,EW,LEP/SLC Z-pole fit (EW review 2024),EW fit,not stated,0.1221,0.0027,794
+L1,lattice,FLAG 2024 estimate (6 sub-classes),lattice,not stated,0.1183,0.0007,800
