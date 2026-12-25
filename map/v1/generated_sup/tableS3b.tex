@@ -1,0 +1,39 @@
+\setcounter{table}{2}
+\begin{table}[H]
+\centering
+\tiny
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}p{0.85cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{6.9cm} p{1.05cm}@{}}
+\toprule
+Check & Assertion & Observable & Result\\
+\midrule
+C59 & 37 PDG 2026 entries reproduce the 2026 Table 9.1 pre-averages & max$|\Delta$mean$|=5.0\times10^{-5}$, max$|\Delta$err$|=1.3\times10^{-4}$ & pass\\
+C60 & 2026 frame-aligned combination and variance identity & all $0.11810\pm0.00059$ (q 0.42 + f 0.41); non-lat. $0.11790\pm0.00084$ & pass\\
+C61 & 2026 plug-in floor exceeds the 0.1\% target and the 2024 edition & 0.33\% (all), 0.65\% (non-lat.); 2024: 0.31\%, 0.55\% & pass\\
+C62 & 2026 hierarchical floor posterior is prior-dominated and above target & median 0.24\%, 95\% up 0.79\%, $P$ 0.77; $\alpha_s$ 0.11767; priors $P$ 0.57--0.87 & pass\\
+C63 & 2026 data-only 95\% CL limits give the same ceiling & $\tau_{95}/s_c=1.9$--$5.7$; ceiling $2.36\times10^{-3}$ (20$\times$ target) & pass\\
+C64 & FLAG 2024 six sub-classes: lattice robustness holds & half-range 0.000445; $\rho_{\max}=0.43$; floor 1.52; median 0.20--0.24\%, $P$ 0.76--0.77 & pass\\
+C65 & 2026 census: documentation does not improve; floor rises with composition & order 32, nonpert.\ 10, mass 2, scale 2, cont.\ 4 of 37; complete 0/37; mean 1.35; under-covered 11/35; hadron 10 entries (2024: 7), EW 1 (2024: 3) & pass\\
+C66 & Raw ALEPH spectra: moments normalized and reproduce Table 53 at 91.2 GeV & $\langle\tau\rangle=0.06594$, $\langle C\rangle=0.26186$; tail $<2\%$ & pass\\
+C67 & All 16 extracted means agree with the published ALEPH means & max $|\Delta|/\sigma=1.64$ & pass\\
+C68 & NNLO$+$dispersive closure fit converges inside bounds & $\alpha_s=0.1212\pm0.0045$, $\chi^2/$dof $=7.3/14$ & pass\\
+C69 & Result stable under fully correlated systematics across energies & $\alpha_s=0.1211$ ($\chi^2=10.3/14$) & pass\\
+C70 & Closure fit agrees with the PDG 2026 world average & $0.1212\pm0.0045$ vs $0.1180\pm0.0009$; $0.69\sigma$ & pass\\
+C71 & Toy threshold matching: one-loop $\mu_m$ band underestimates the actual two-loop shift & band 1.548\% vs shift 5.285\% ($C_2=0.5$); ratio 3.41 & pass\\
+C72 & Band is independent of $C_2$; shift/band crosses one at $C_2^*$ & $C_2=0.05$--$1.0$: shift/band 0.34--6.92; $C_2^*=0.148$ & pass\\
+C73 & Residual scale band shrinks with matching order & 1.548\% (1L) $\to$ 0.148\% (2L) $\to$ 0.0758\% (3L) & pass\\
+C74 & Real QCD decoupling: known two-loop constant is far smaller than the one-loop continuity band & $\delta=-0.0182\%$; band 1.607\%; ratio 88 & pass\\
+C75 & Decoupling constant shifts the central value linearly in $\kappa$; band untouched & $\kappa=0.5$: $-5.98\times10^{-4}$; $\kappa=1$: $-1.20\times10^{-3}$ & pass\\
+C76 & Frame-conversion ladder: standard changes of scheme, order and $n_f$ are percent-level in $\alpha_s$ & $n_f$: 6$\to$5 -0.792\%, 1L$\to$2L -1.027\%; $\alpha_s/\pi=0.0376$; $\alpha(0)/\alpha(M_Z)=1.07118$ & pass\\
+C77 & Entry-level order census: no stated-order entry is at NLO; 7 of 36 state no order; for the 29 stated orders the running-conversion step $2L\to3L$ is far below the floor (extraction-order dependence is separate) & stated 29, NLO 0, NNLO(+LL) 22, N3LO 7, not stated 7 of 36; $2L\to3L$ 0.039\% vs floor 0.55\%; unstated NLO bound 1.376\% & pass\\
+C82 & Block pseudo-inverse floor equals the closed-form harmonic sum & non-lat 0.000648208 vs 0.000648208; all 0.000366868 vs 0.000366868; rel. dev. $<10^{-12}$ & pass\\
+C83 & Floor invariant to entry multiplicity inside a family & $\tau$ entries replicated $\times5$: floor unchanged (rel.\ dev.\ $<10^{-12}$) & pass\\
+C84 & Information shares; effective number of independent families & non-lat: $\tau$ 26.9\%, $Q\bar Q$ 23.1\%, EW 21.4\%; $N_{\rm eff}=4.96$; all: lattice 68.0\%, $N_{\rm eff}=2.07$ & pass\\
+C85 & Halving one family's half-range: exact counterfactuals & baseline 0.549\%; tau 0.409\%; QQbar 0.422\%; EW 0.429\%; hadron 0.462\%; PDF 0.489\%; jets 0.504\% & pass\\
+C86 & Binary frame tags vs standardized within-family disagreement & 91 pairs; $r=-0.327$; one-sided $p(+)=0.979$; two-sided $p=0.021$ & pass\\
+\bottomrule
+\end{tabular}
+\renewcommand{\thetable}{S3b}\caption{Verification checklist of the v2 analysis, part 2a (C59--C77 and C82--C86). Assertions are in \texttt{pdg2026\_replication.py} (C59--C65), \texttt{event\_shape\_rawfit.py} (C66--C70), \texttt{theory\_frame\_audit.py} (C71--C77) and \texttt{floor\_structure.py} (C82--C86); part 1 (C31--C58) is Table~\ref{tab:S3}; part 2b is Table~\ref{tab:S3c}; logs in \texttt{logs/}.}
+\label{tab:S3b}\renewcommand{\thetable}{S\arabic{table}}
+\end{table}

@@ -1,0 +1,8 @@
+PASS C59 37 entries reproduce PDG 2026 Table 9.1 pre-averages | max |Delta mean| = 5.0e-05, max |Delta err| = 1.3e-04 (rounding only)
+PASS C60 frame-aligned combination (all 37; 36 non-lattice) and variance identity | all 0.11810+-0.00059 (q 0.00042 + f 0.00041), chi2/dof 17.3/36; non-lattice 0.11790+-0.00084 (q 0.00046 + f 0.00070), chi2/dof 17.2/35; |q2+f2-tot2|=1.1e-22
+PASS C61 plug-in convention floor exceeds the 0.1% target and the 2024 edition | all 0.33% (0.384x10^-3), non-lattice 0.65% (0.763x10^-3); 2024: 0.31%, 0.55%; closed form matches
+PASS C62 hierarchical floor posterior is prior-dominated and above target | median 0.24%, 68% [0.07, 0.53]%, 95% up 0.79%, P(>0.1%)=0.77; alpha=0.11767+-0.00072; priors: median 0.11-0.43%, P 0.57-0.87
+PASS C63 data-only 95% CL limits give a ceiling of about 20x the target | limits/s_c: 1.9-5.7; ceiling 2.36x10^-3 (2.0%, 20x target)
+PASS C64 FLAG 2024 sub-classes confirm the lattice robustness | half-range 0.000445; equicorr peak rho=0.433 err=0.00064; lattice floor(rho=.5)=0.00152; all-entry median 0.20-0.24%, P 0.76-0.77
+PASS C65 census 2026: documentation does not improve; composition changes but floor rises | order 32, nonpert 10, mass 2, scale 2, cont 4 of 37; complete 0/37; mean 1.35; under-covered 11/35 (2024: 9/35); hadron n=10 s_c=0.0024 (2024 7, 0.00175); EW n=1
+wrote outputs/pdg2026_results.json | all_pass = True

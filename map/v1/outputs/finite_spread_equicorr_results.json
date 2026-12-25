@@ -1,0 +1,125 @@
+{
+  "spreads": {
+    "tau": 0.00125,
+    "QQbar": 0.00135,
+    "PDF": 0.0022,
+    "jets": 0.0026,
+    "hadron": 0.00175,
+    "EW": 0.0014,
+    "lattice": 0.000445
+  },
+  "counts": {
+    "tau": 5,
+    "QQbar": 6,
+    "PDF": 7,
+    "jets": 7,
+    "hadron": 7,
+    "EW": 3,
+    "lattice": 1
+  },
+  "sigma": {
+    "rho1_nl": 0.0007841543960332875,
+    "rho0_nl": 0.0004952703997848329,
+    "rho1_all": 0.0005955370043210497,
+    "rho0_all": 0.0004356050710006615,
+    "rho0_all_flag5": 0.0003812158040040968
+  },
+  "pct": {
+    "rho1_nl": 0.6645376237570233,
+    "rho0_nl": 0.4197206777837567,
+    "rho1_all": 0.5046923765432626,
+    "rho0_all": 0.36915683983106906,
+    "rho0_all_flag5": 0.32306424068143796
+  },
+  "factors_above_target": {
+    "rho1_nl": 6.6453762375702325,
+    "rho0_nl": 4.197206777837567,
+    "rho1_all": 5.046923765432625,
+    "rho0_all": 3.691568398310691,
+    "rho0_all_flag5": 3.23064240681438
+  },
+  "rho_scan": {
+    "nl": {
+      "min": 0.0004952703997848329,
+      "max": 0.0007841543960332875,
+      "argmin_rho": 0.0,
+      "monotone": true
+    },
+    "all": {
+      "min": 0.0004356050710006615,
+      "max": 0.0005955370043210497,
+      "argmin_rho": 0.0,
+      "monotone": true
+    },
+    "all_flag5": {
+      "min": 0.0003812158040040968,
+      "max": 0.000524984624385777,
+      "argmin_rho": 0.0,
+      "monotone": true
+    }
+  },
+  "multiplicity_floor": {
+    "nl": 5.615074737774718,
+    "all": 4.025661599142714,
+    "all_flag5": 1.8879901125542524
+  },
+  "multiplicity_finite": {
+    "nl": 17.616544735925615,
+    "all": 13.62767723940616,
+    "all_flag5": 10.43705036070741
+  },
+  "single_family_multiplicity_floor": {
+    "tau": 19.446297320396802,
+    "QQbar": 18.929800995425694,
+    "PDF": 41.813750414043675,
+    "jets": 58.00432909068909,
+    "hadron": 26.824816248555525,
+    "EW": 39.565058931176246
+  },
+  "single_family_multiplicity_finite": {
+    "tau": 54.97108685386947,
+    "QQbar": 121.82974709493045,
+    "PDF": 86.2313632457448,
+    "jets": 170.0082352094552,
+    "hadron": 90.27727181609913,
+    "EW": 221.95855659249568
+  },
+  "family_rhoc": {
+    "all_zero_pct": 0.23696148922925683,
+    "min_random_pct": 0.27827706133779634,
+    "n_random": 2000
+  },
+  "checks": [
+    [
+      "C92",
+      "Exact finite-error equicorrelation block information matches numerical inverse",
+      "non-lat rho=0,0.5,1: max rel. dev. 1.4e-16",
+      "pass"
+    ],
+    [
+      "C93",
+      "Finite-error bracket: frame-aligned total at rho=1 vs independent endpoint rho=0",
+      "rho=1: NL 0.665%, all 0.505%; rho=0: NL 0.420%, all 0.369%, all+FLAGx5 0.323%",
+      "pass"
+    ],
+    [
+      "C94",
+      "Finite-error no-go: no uniform rho in [0,1] reaches 0.1% at published sigma_i",
+      "101-point scan monotone, min at rho=0; NL 4.20x, all 3.69x, all+FLAGx5 3.23x target",
+      "pass"
+    ],
+    [
+      "C95",
+      "Entry-multiplicity requirement at rho=0 (sigma ~ k^-1/2)",
+      "uniform: floor NL 5.62x, all 4.03x, all+FLAGx5 1.89x; finite 17.6x, 13.6x, 10.4x; single-family floor: best QQbar 18.9x, jets 58.0x",
+      "pass"
+    ],
+    [
+      "C96",
+      "Family-specific rho_c in [0,1]: no-go over the hypercube; minimum at all rho_c=0",
+      "2000 random vectors >= all-zero 0.237%; min random 0.278%",
+      "pass"
+    ]
+  ],
+  "all_pass": true
+}

@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\centering
+\tiny
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}p{0.85cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{6.9cm} p{1.05cm}@{}}
+\toprule
+Check & Assertion & Observable & Result\\
+\midrule
+C87 & Generalised equicorrelation floor equals the closed form & non-lat $\rho=0,0.5,1$: max rel.\ dev. $<10^{-10}$ & pass\\
+C88 & Bracket of the plug-in floor: perfect correlation vs independent entries & $\rho=1$: NL 0.549\%, all 0.311\%; $\rho=0$: NL 0.237\%, all 0.201\%, all+FLAG$\times5$ 0.137\% & pass\\
+C89 & Correlation no-go: no uniform $\rho\in[0,1]$ reaches the $0.1\%$ target & best case ($\rho=0$): NL 2.37$\times$, all 2.01$\times$, all+FLAG$\times5$ 1.37$\times$ target & pass\\
+C90 & Target reduction budget: uniform vs single-family-only improvement & uniform: NL 81.8\% ($\rho=1$), 57.8\% ($\rho=0$), all+FLAG$\times5$ 27.2\%; best single family: 90.4\% ($\rho=1$), 77.0\% ($\rho=0$) & pass\\
+C91 & Elasticity identity $d\ln\sigma_{\rm floor}/d\ln s_c=+p_c$ at $\rho=1$ & max numeric deviation $<10^{-9}$; $\tau$ 0.2689, jets 0.0622 & pass\\
+C92 & Exact finite-error equicorrelation block information matches numerical inverse & non-lat $\rho=0,0.5,1$: max rel.\ dev. $<10^{-15}$ & pass\\
+C93 & Finite-error bracket: frame-aligned total at $\rho=1$ vs independent endpoint $\rho=0$ & $\rho=1$: NL 0.665\%, all 0.505\%; $\rho=0$: NL 0.420\%, all 0.369\%, all+FLAG$\times5$ 0.323\% & pass\\
+C94 & Finite-error no-go: no uniform $\rho\in[0,1]$ reaches $0.1\%$ at published $\sigma_i$ & 101-point scan monotone, min at $\rho=0$; NL 4.20$\times$, all 3.69$\times$, all+FLAG$\times5$ 3.23$\times$ target & pass\\
+C95 & Entry-multiplicity requirement at $\rho=0$ ($\sigma\propto k^{-1/2}$) & floor: NL 5.62$\times$, all 4.03$\times$, FLAG$\times5$ 1.89$\times$; finite errors: 17.6$\times$, 13.6$\times$, 10.4$\times$ & pass\\
+C96 & Family-specific $\rho_c\in[0,1]$: no-go over the hypercube; minimum at all $\rho_c=0$ & 2000 random vectors $\ge$ all-zero 0.237\%; min random 0.278\% & pass\\
+C97 & Non-equicorrelation counterexample: nonnegative PSD $R$ with $\mathbf 1^{\!\top}R^{-1}\mathbf 1\to\infty$ & $R$ has eigenvalues 0,1,2; null vector $v=(1,1,-\sqrt{2})$, $\mathbf 1^{\!\top}v=0.586$; information at $\epsilon=10^{-6},10^{-8}$: 85788, 8578645 & pass\\
+C98 & Negative equicorrelation: floor-limit threshold vs finite-error PSD edge & block edge $-1/6$; floor $0.1\%$ at $-0.1502$ (NL), $-0.1486$ (all); finite singular at $-0.3067$ (PDF); finite total $0.1\%$ at $-0.3030$/$-0.3029$; block-edge total $0.342\%$/$0.313\%$; 3.4$\times$/$3.1\times$ target & pass\\
+C99 & Target rescaling: fractional reduction $1-\tau/\sigma$ and family ranking are target-independent & $\tau=0.1\%$: NL 81.8\% ($\rho=1$), 57.8\% ($\rho=0$); $\tau=0.05\%$: 90.9\%, 78.9\% & pass\\
+C100 & Tag test uncertainty: negative association bounded away from zero; no positive predictive power & $r=-0.327$, bootstrap 95\% CI [-0.463, -0.190]; mean $z$ 0.50 (Hamming$\le1$) vs 0.25 ($\ge2$); doc-count Spearman -0.12 & pass\\
+C101 & Power of the single raw-data cross-check: ALEPH cannot resolve the floor or the target & raw fit $0.1212\pm0.0045$: error 38$\times$ target, 7.5$\times$ frame-aligned error; Fisher fraction $6.9\times10^{-4}$; residual 0.69$\sigma$ & pass\\
+C102 & Extremality of the equicorrelated block: any PD correlation structure with the same diagonal has information $\ge 1/s_c^2$ and floor $\le$ the equicorrelated value & 2000 random PD $R$: $\min\,1^{\top}R^{-1}1=1.039\ge1$; max floor 0.186\% vs equicorrelated 0.549\% (NL); median 0.033\% & pass\\
+C103 & Source-resolved factor covariance: floor invariant under source rotations; $r$ independent clusters per family give $(\sum r_c/s_c^2)^{-1/2}$ & $r_c=\min(r,n_c)$: $r=1$ 0.549\%, $r=2$ 0.388\%, $r=3$ 0.317\%, $r=7$ 0.237\%; uniform $r\ge31$ per family needed for 0.1\% (30.2$\times$ single-source information) & pass\\
+C104 & Exhaustive partition atlas: all 203 set partitions of the six non-lattice families; baseline unique minimum, every merge raises the floor & min 0.549\% (6 blocks, unique), median 0.963\%, max 3.517\% (1 block); 203/203 above 0.1\%; $k=2$ min 1.014\% & pass\\
+C105 & Frame-dilution budget: if only a fraction $f$ of the spread is frame, floor scales as $\sqrt f$; target needs $f\le f^*$ & $f^*$: NL 3.3\% ($\rho=1$), 17.8\% ($\rho=0$); all 10.3\%/24.8\%; same-data envelopes exceed $s_c$ by 1.23$\times$ ($\tau$), 4.22$\times$ (jets) & pass\\
+C106 & Prior-predictive calibration: observed half-ranges lie in the low tail of the theory-anchored prior predictive; profile likelihood peaks at $\tau_f=0$ & observed $s_c$ percentiles 0.5--24.8\% of prior predictive; prior medians 1.92--5.22$\times10^{-3}$ vs observed 1.25--2.60; profile maximum at $\tau=0$ in all six families & pass\\
+\bottomrule
+\end{tabular}
+\caption{Verification checklist of the v2 analysis, part 2b (C87--C106). Assertions are in \texttt{correlation\_bracket.py} (C87--C91), \texttt{finite\_spread\_equicorr.py} (C92--C96), \texttt{correlation\_boundaries.py} (C97--C101) and \texttt{frame\_covariance\_general.py} (C102--C106); logs in \texttt{logs/}.}
+\label{tab:S3c}
+\end{table*}

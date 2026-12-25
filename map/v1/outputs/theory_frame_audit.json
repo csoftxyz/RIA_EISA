@@ -1,0 +1,78 @@
+{
+  "toy": {
+    "M6": 1000.0,
+    "C2_toy": 0.5,
+    "alpha6_1TeV": 0.08,
+    "one_loop_band_pct": 1.5476187729035962,
+    "two_loop_shift_pct": 5.284873914804979,
+    "ratio": 3.4148422126527036,
+    "C2_star": 0.14786680944680958,
+    "sweep": [
+      {
+        "C2": 0.05,
+        "shift_pct": 0.5226757074025338,
+        "ratio_shift_over_band": 0.3377289785790755
+      },
+      {
+        "C2": 0.1,
+        "shift_pct": 1.0466302604982516,
+        "ratio_shift_over_band": 0.6762842883681199
+      },
+      {
+        "C2": 0.2,
+        "shift_pct": 2.0983947237479326,
+        "ratio_shift_over_band": 1.3558860621798914
+      },
+      {
+        "C2": 0.5,
+        "shift_pct": 5.284873914804979,
+        "ratio_shift_over_band": 3.4148422126527036
+      },
+      {
+        "C2": 1.0,
+        "shift_pct": 10.70196587567527,
+        "ratio_shift_over_band": 6.915117639466573
+      }
+    ],
+    "two_loop_band_pct": 0.14811545656859057,
+    "three_loop_band_pct": 0.07579494423590565
+  },
+  "qcd_decoupling": {
+    "mu_c": 162.5,
+    "alpha5_mu_c": 0.10855919477588569,
+    "const": 0.1527777777777778,
+    "delta_const": -0.00018242891283797296,
+    "delta_const_pct": -0.018242891283797295,
+    "one_loop_band_pct": 1.6066063549804726,
+    "band_over_shift": 88.06752887944931,
+    "shift_kappa_half": -0.0005981222720267727,
+    "shift_kappa_one": -0.0011962445440538009
+  },
+  "order_census": {
+    "n_total": 36,
+    "n_stated": 29,
+    "n_nlo": 0,
+    "n_nnlo_plus_ll": 22,
+    "n_n3lo": 7,
+    "n_not_stated": 7,
+    "n_nnlo_16": 16,
+    "largest_applicable_step_pct": 0.038571293765920896,
+    "unstated_nlo_bound_pct": 1.3758341655702995
+  },
+  "ladder": {
+    "nf_6_to_5_at_MZ_pct": -0.7923150825754857,
+    "nf_sens_pp": 0.012396027047668179,
+    "d21_1TeV_pct": -1.0266885309863083,
+    "d32_1TeV_pct": -0.038571293765920896,
+    "step_ratio": 0.0375686419023953,
+    "d21_down_MZ_pct": -1.3758341655702995,
+    "alpha_s_over_pi": 0.0375605665696873,
+    "alpha_s_over_pi_sq": 0.0014107961610359114,
+    "alpha_em_ratio": 1.0711795441569607,
+    "sin2_ratio": 1.0366285586191437,
+    "mt_ratio": 1.0619692307692308,
+    "Lam5_1loop_GeV": 0.08782708014552369,
+    "Lam5_4loop_GeV": 0.21,
+    "Lam_ratio": 2.3910620693759124
+  }
+}

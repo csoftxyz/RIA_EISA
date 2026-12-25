@@ -1,0 +1,23 @@
+\begin{table}[!t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & $\rho$ & $\sigma_{\rm nl}$ (\%) & $\sigma_{\rm all}$ (\%) & /target & red. (\%) \\
+\midrule
+perfect corr. & 1 & 0.549 & 0.311 & 5.49/3.11 & 82/68\%\\
+independent & 0 & 0.237 & 0.201 & 2.37/2.01 & 58/50\%\\
+indep., FLAG$\times5$ & 0 & 0.237 & 0.137 & 2.37/1.37 & 58/27\%\\
+\midrule
+total, $\rho=1$ & 1 & 0.665 & 0.505 & 6.65/5.05 & --\\
+total, $\rho=0$ & 0 & 0.420 & 0.369 & 4.20/3.69 & --\\
+total, FLAG$\times5$ & 0 & 0.420 & 0.323 & 4.20/3.23 & --\\
+\midrule
+target & -- & 0.100 & 0.100 & 1/1 & 0/0\%\\
+\bottomrule
+\end{tabular}
+\caption{Correlation bracket of the convention floor (rows 1--3, $\sigma_i\to0$) and of the finite-error frame-aligned total (rows 4--6, published $\sigma_i$) at fixed family spreads (Sec.~\ref{sec:floor}; checks C87--C95). $\rho=1$ is the perfect-correlation model of Eq.~\eqref{eq:cov}; $\rho=0$ treats entries within a family as independent draws with standard deviation $s_c$; the FLAG$\times5$ rows also resolve the lattice anchor into five independent sub-classes. ``factor'' is $\sigma/0.1\%$ (non-lattice/all); ``red.'' is the fractional reduction of every $s_c$ needed to reach $0.1\%$ from the floor (`--' for total rows, where quoted errors are retained). No $\rho\in[0,1]$ reaches the target at the observed spreads.}
+\label{tab:bracket}
+\end{table}

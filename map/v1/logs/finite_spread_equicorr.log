@@ -1,0 +1,11 @@
+C92  Exact finite-error equicorrelation block information matches numerical inverse
+      non-lat rho=0,0.5,1: max rel. dev. 1.4e-16  [pass]
+C93  Finite-error bracket: frame-aligned total at rho=1 vs independent endpoint rho=0
+      rho=1: NL 0.665%, all 0.505%; rho=0: NL 0.420%, all 0.369%, all+FLAGx5 0.323%  [pass]
+C94  Finite-error no-go: no uniform rho in [0,1] reaches 0.1% at published sigma_i
+      101-point scan monotone, min at rho=0; NL 4.20x, all 3.69x, all+FLAGx5 3.23x target  [pass]
+C95  Entry-multiplicity requirement at rho=0 (sigma ~ k^-1/2)
+      uniform: floor NL 5.62x, all 4.03x, all+FLAGx5 1.89x; finite 17.6x, 13.6x, 10.4x; single-family floor: best QQbar 18.9x, jets 58.0x  [pass]
+C96  Family-specific rho_c in [0,1]: no-go over the hypercube; minimum at all rho_c=0
+      2000 random vectors >= all-zero 0.237%; min random 0.278%  [pass]
+finite_spread_equicorr: all checks passed

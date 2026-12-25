@@ -1,0 +1,555 @@
+{
+  "n_entries": 36,
+  "checks": {
+    "C31": {
+      "name": "36 entries reproduce PDG 2024 Table 9.1 pre-averages; PDG weighted value reproduced from column-3 pre-averages",
+      "pass": true,
+      "detail": "max|dmean|=4.3e-05, max|derr|=1.3e-04; weighted col-3: 0.11773+/-0.00051 (PDG 0.1178+/-0.0005; within 1 last digit)"
+    },
+    "C32": {
+      "name": "error-coverage census",
+      "pass": true,
+      "detail": "under-covered=9 of 35; half-range/mean-error ratios={'tau': 0.753, 'QQbar': 0.3649, 'PDF': 1.0621, 'jets': 0.7027, 'hadron': 0.6551, 'EW': 0.5}"
+    },
+    "C33": {
+      "name": "frame-aligned combination is consistent",
+      "pass": true,
+      "detail": "chi2/dof all=0.37, nonlat=0.37; est all=0.11807 vs 0.118, nonlat=0.11783 vs 0.1175"
+    },
+    "C34": {
+      "name": "quoted + frame variances add exactly",
+      "pass": true,
+      "detail": "residual all=0.00e+00, nonlat=1.06e-22"
+    },
+    "C35": {
+      "name": "convention floor",
+      "pass": true,
+      "detail": "floor all=0.31%, floor non-lattice=0.55%; non-lattice frame=0.00067 vs quoted=0.00041"
+    },
+    "C36": {
+      "name": "robustness to spread definition",
+      "pass": true,
+      "detail": "tot(all): std=0.00053, jets9.3%=0.00061, PDG=0.0009; tot(nonlat): std=0.00067, jets9.3%=0.00082, PDG=0.001"
+    },
+    "C39": {
+      "name": "null calibration: observed half-range <= pure-noise expectation; DL tau2 = 0",
+      "pass": true,
+      "detail": "null E[s_c/sigma_bar] n=3,5,6,7: 0.85,1.16,1.27,1.35; observed 0.36-1.06; DL tau2 = 0 in 6 of 6 families"
+    },
+    "C40": {
+      "name": "cross-family common systematic raises the floor monotonically",
+      "pass": true,
+      "detail": "floor non-lattice: baseline 0.00065 -> 0.00082 (s_g=0.0005) -> 0.00119 (s_g=0.001); aligned non-lattice tot: 0.00078 -> 0.00093 -> 0.00127"
+    },
+    "C41": {
+      "name": "floor sensitivity: spread definition and lattice frame term",
+      "pass": true,
+      "detail": "floor/%: std all=0.25, nonlat=0.44; jets9.3% all=0.31, nonlat=0.57; all-36 with lattice s_c=0: 0.11811 +- 0.00056"
+    }
+  },
+  "categories": {
+    "tau": {
+      "n": 5,
+      "mean": 0.11729999999999999,
+      "mean_err": 0.00166,
+      "half_range": 0.00125,
+      "ratio": 0.7530120481927711,
+      "under_covered": 2,
+      "std": 0.001017349497468791,
+      "flag_sub": null
+    },
+    "QQbar": {
+      "n": 6,
+      "mean": 0.11808333333333333,
+      "mean_err": 0.0036999999999999997,
+      "half_range": 0.00135,
+      "ratio": 0.3648648648648649,
+      "under_covered": 0,
+      "std": 0.0009368386556214812,
+      "flag_sub": null
+    },
+    "PDF": {
+      "n": 7,
+      "mean": 0.11612857142857144,
+      "mean_err": 0.0020714285714285717,
+      "half_range": 0.0022,
+      "ratio": 1.0620689655172413,
+      "under_covered": 3,
+      "std": 0.0015140610794749853,
+      "flag_sub": null
+    },
+    "jets": {
+      "n": 7,
+      "mean": 0.11888571428571429,
+      "mean_err": 0.0036999999999999993,
+      "half_range": 0.0026,
+      "ratio": 0.7027027027027029,
+      "under_covered": 2,
+      "std": 0.0018288690234026898,
+      "flag_sub": null
+    },
+    "hadron": {
+      "n": 7,
+      "mean": 0.11675714285714286,
+      "mean_err": 0.0026714285714285716,
+      "half_range": 0.00175,
+      "ratio": 0.6550802139037433,
+      "under_covered": 2,
+      "std": 0.0015501152030920596,
+      "flag_sub": null
+    },
+    "EW": {
+      "n": 3,
+      "mean": 0.12026666666666667,
+      "mean_err": 0.0028000000000000004,
+      "half_range": 0.0014,
+      "ratio": 0.49999999999999994,
+      "under_covered": 0,
+      "std": 0.0015885003409925114,
+      "flag_sub": null
+    },
+    "lattice": {
+      "n": 1,
+      "mean": 0.1184,
+      "mean_err": 0.0008,
+      "half_range": 0.000445,
+      "ratio": 0.5562499999999999,
+      "under_covered": 0,
+      "std": 0.0,
+      "flag_sub": {
+        "values": [
+          0.11848,
+          0.11782,
+          0.11871,
+          0.11826,
+          0.11863
+        ],
+        "errs": [
+          0.00081,
+          0.00165,
+          0.00128,
+          0.002,
+          0.00133
+        ]
+      }
+    }
+  },
+  "spreads_half_range": {
+    "tau": 0.00125,
+    "QQbar": 0.00135,
+    "PDF": 0.0022,
+    "jets": 0.0026,
+    "hadron": 0.00175,
+    "EW": 0.0014,
+    "lattice": 0.000445
+  },
+  "pdg_weighted_reproduction": {
+    "pre_averages": {
+      "tau": [
+        0.1174,
+        0.0009
+      ],
+      "QQbar": [
+        0.1177,
+        0.0011
+      ],
+      "PDF": [
+        0.1168,
+        0.0014
+      ],
+      "jets": [
+        0.1187,
+        0.0017
+      ],
+      "hadron": [
+        0.1169,
+        0.0014
+      ],
+      "EW": [
+        0.1203,
+        0.0016
+      ]
+    },
+    "mean": 0.11773245841840303,
+    "err": 0.0005117739364912505,
+    "rounds_to": [
+      0.1177,
+      0.0005
+    ],
+    "matches_pdg": true
+  },
+  "reproduction_deviations": {
+    "tau": [
+      -0.0,
+      -4e-05
+    ],
+    "QQbar": [
+      -1.7e-05,
+      -0.0
+    ],
+    "PDF": [
+      2.9e-05,
+      -0.000129
+    ],
+    "jets": [
+      -1.4e-05,
+      -0.0
+    ],
+    "hadron": [
+      -4.3e-05,
+      -2.9e-05
+    ],
+    "EW": [
+      -3.3e-05,
+      0.0
+    ]
+  },
+  "coverage": {
+    "under_covered": 9,
+    "multi_entry_total": 35,
+    "ratios": {
+      "tau": 0.753,
+      "QQbar": 0.3649,
+      "PDF": 1.0621,
+      "jets": 0.7027,
+      "hadron": 0.6551,
+      "EW": 0.5
+    },
+    "per_category_under": {
+      "tau": 2,
+      "QQbar": 0,
+      "PDF": 3,
+      "jets": 2,
+      "hadron": 2,
+      "EW": 0,
+      "lattice": 0
+    }
+  },
+  "aligned_all": {
+    "est": 0.11807219453436786,
+    "tot": 0.0005955370043210497,
+    "quoted": 0.00041347822750630405,
+    "frame": 0.0004286024718710044,
+    "chi2": 12.812945556323555,
+    "dof": 35,
+    "chi2_per_dof": 0.3660841587521016,
+    "n": 36
+  },
+  "aligned_nonlattice": {
+    "est": 0.11783166834063859,
+    "tot": 0.0007841543960332873,
+    "quoted": 0.0004114993075410803,
+    "frame": 0.0006675076304519231,
+    "chi2": 12.590634498502544,
+    "dof": 34,
+    "chi2_per_dof": 0.3703127793677219,
+    "n": 35
+  },
+  "floor_all": {
+    "est": 0.11828434899700545,
+    "tot": 0.00036686838052892544,
+    "quoted": 0.0,
+    "frame": 0.00036686838052892544,
+    "chi2": 4.490012457226803,
+    "dof": 35,
+    "chi2_per_dof": 0.12828607020648009,
+    "n": 36
+  },
+  "floor_nonlattice": {
+    "est": 0.11803895862719682,
+    "tot": 0.0006482075224949485,
+    "quoted": 0.0,
+    "frame": 0.0006482075224949484,
+    "chi2": 4.279156267921338,
+    "dof": 34,
+    "chi2_per_dof": 0.12585753729180404,
+    "n": 35
+  },
+  "naive_weighted_all": {
+    "est": 0.11766419442108521,
+    "tot": 0.000319819032846491,
+    "quoted": 0.00031981903284649104,
+    "frame": 0.0,
+    "chi2": 17.457604560258126,
+    "dof": 35,
+    "chi2_per_dof": 0.49878870172166073,
+    "n": 36
+  },
+  "naive_weighted_nonlattice": {
+    "est": 0.1175242295975577,
+    "tot": 0.0003489136012107023,
+    "quoted": 0.0003489136012107023,
+    "frame": 0.0,
+    "chi2": 16.450734641562022,
+    "dof": 34,
+    "chi2_per_dof": 0.48384513651653005,
+    "n": 35
+  },
+  "pdg": {
+    "nonlattice": [
+      0.1175,
+      0.001
+    ],
+    "world": [
+      0.118,
+      0.0009
+    ],
+    "weighted_nonlattice": [
+      0.1178,
+      0.0005
+    ]
+  },
+  "floor_percent": {
+    "all": 0.310158007918878,
+    "nonlattice": 0.5491471036627715
+  },
+  "target_ratio": {
+    "all": 3.1015800791887798,
+    "nonlattice": 5.491471036627715
+  },
+  "sensitivity": {
+    "std_spreads": {
+      "tau": 0.001017,
+      "QQbar": 0.000937,
+      "PDF": 0.001514,
+      "jets": 0.001829,
+      "hadron": 0.00155,
+      "EW": 0.001589,
+      "lattice": 0.000357
+    },
+    "std_all": {
+      "est": 0.11796089216991591,
+      "tot": 0.0005297403618436364,
+      "quoted": 0.00038098148720500064,
+      "frame": 0.0003680733043475075,
+      "chi2": 13.101593140418585,
+      "dof": 35,
+      "chi2_per_dof": 0.37433123258338813,
+      "n": 36
+    },
+    "std_nonlattice": {
+      "est": 0.1177077729078168,
+      "tot": 0.0006651226989094055,
+      "quoted": 0.0003847759978240174,
+      "frame": 0.0005425270832899161,
+      "chi2": 12.705524689780177,
+      "dof": 34,
+      "chi2_per_dof": 0.37369190264059343,
+      "n": 35
+    },
+    "jets_9p3pct_all": {
+      "est": 0.11804598591527891,
+      "tot": 0.0006087177683621152,
+      "quoted": 0.00042945756174177235,
+      "frame": 0.0004313971768365731,
+      "chi2": 12.76967132959126,
+      "dof": 35,
+      "chi2_per_dof": 0.364847752274036,
+      "n": 36
+    },
+    "jets_9p3pct_nonlattice": {
+      "est": 0.11776538936317459,
+      "tot": 0.0008150033275676059,
+      "quoted": 0.0004365774406457929,
+      "frame": 0.0006882082259501403,
+      "chi2": 12.50158731807607,
+      "dof": 34,
+      "chi2_per_dof": 0.36769374464929616,
+      "n": 35
+    },
+    "global_systematic": {
+      "0.0005": {
+        "aligned_all": {
+          "est": 0.11807219453436787,
+          "tot": 0.0007776016483493912,
+          "quoted": 0.000413478227506304,
+          "frame": 0.0006585590929399846,
+          "chi2": 12.81294555632355,
+          "dof": 35,
+          "chi2_per_dof": 0.36608415875210143,
+          "n": 36
+        },
+        "aligned_nonlattice": {
+          "est": 0.11783166834063867,
+          "tot": 0.0009299989875361854,
+          "quoted": 0.0004114993075410807,
+          "frame": 0.0008340062569978367,
+          "chi2": 12.590634498502537,
+          "dof": 34,
+          "chi2_per_dof": 0.37031277936772167,
+          "n": 35
+        },
+        "floor_all": {
+          "est": 0.11828434899700545,
+          "tot": 0.000620155148839318,
+          "quoted": 0.0,
+          "frame": 0.0006201551488393178,
+          "chi2": 4.490012457226803,
+          "dof": 35,
+          "chi2_per_dof": 0.12828607020648009,
+          "n": 36
+        },
+        "floor_nonlattice": {
+          "est": 0.11803895862719682,
+          "tot": 0.0008186409421834693,
+          "quoted": 0.0,
+          "frame": 0.0008186409421834696,
+          "chi2": 4.279156267921336,
+          "dof": 34,
+          "chi2_per_dof": 0.12585753729180402,
+          "n": 35
+        }
+      },
+      "0.0010": {
+        "aligned_all": {
+          "est": 0.11807219453436785,
+          "tot": 0.0011639004783552968,
+          "quoted": 0.0004134782275063036,
+          "frame": 0.0010879798154809375,
+          "chi2": 12.812945556323559,
+          "dof": 35,
+          "chi2_per_dof": 0.3660841587521017,
+          "n": 36
+        },
+        "aligned_nonlattice": {
+          "est": 0.11783166834063857,
+          "tot": 0.001270786416679975,
+          "quoted": 0.0004114993075410803,
+          "frame": 0.001202317111544014,
+          "chi2": 12.59063449850255,
+          "dof": 34,
+          "chi2_per_dof": 0.37031277936772206,
+          "n": 35
+        },
+        "floor_all": {
+          "est": 0.11828434899700542,
+          "tot": 0.0010651724783488897,
+          "quoted": 0.0,
+          "frame": 0.0010651724783488894,
+          "chi2": 4.490012457226808,
+          "dof": 35,
+          "chi2_per_dof": 0.12828607020648022,
+          "n": 36
+        },
+        "floor_nonlattice": {
+          "est": 0.11803895862719689,
+          "tot": 0.0011917101124934034,
+          "quoted": 0.0,
+          "frame": 0.0011917101124934036,
+          "chi2": 4.279156267921339,
+          "dof": 34,
+          "chi2_per_dof": 0.12585753729180407,
+          "n": 35
+        }
+      }
+    }
+  },
+  "null_calibration": {
+    "null_ratio": {
+      "3": 0.8468,
+      "5": 1.1611,
+      "6": 1.2682,
+      "7": 1.353
+    },
+    "observed_ratio": {
+      "tau": 0.753,
+      "QQbar": 0.365,
+      "PDF": 1.062,
+      "jets": 0.703,
+      "hadron": 0.655,
+      "EW": 0.5
+    },
+    "dl": {
+      "tau": {
+        "Q": 1.351,
+        "dof": 4,
+        "tau2": 0.0,
+        "sqrt_tau2": 0.0
+      },
+      "QQbar": {
+        "Q": 0.479,
+        "dof": 5,
+        "tau2": 0.0,
+        "sqrt_tau2": 0.0
+      },
+      "PDF": {
+        "Q": 4.768,
+        "dof": 6,
+        "tau2": 0.0,
+        "sqrt_tau2": 0.0
+      },
+      "jets": {
+        "Q": 1.436,
+        "dof": 6,
+        "tau2": 0.0,
+        "sqrt_tau2": 0.0
+      },
+      "hadron": {
+        "Q": 1.967,
+        "dof": 6,
+        "tau2": 0.0,
+        "sqrt_tau2": 0.0
+      },
+      "EW": {
+        "Q": 0.668,
+        "dof": 2,
+        "tau2": 0.0,
+        "sqrt_tau2": 0.0
+      }
+    },
+    "all_observed_below_null": true
+  },
+  "floor_sensitivity": {
+    "std_all": {
+      "est": 0.11820743043116352,
+      "tot": 0.00029488909240752093,
+      "quoted": 0.0,
+      "frame": 0.00029488909240752093,
+      "chi2": 5.682460113844508,
+      "dof": 35,
+      "chi2_per_dof": 0.16235600325270022,
+      "n": 36
+    },
+    "std_nonlattice": {
+      "est": 0.11779384666286559,
+      "tot": 0.000523186019178024,
+      "quoted": 0.0,
+      "frame": 0.0005231860191780239,
+      "chi2": 4.766590340203624,
+      "dof": 34,
+      "chi2_per_dof": 0.1401938335354007,
+      "n": 35
+    },
+    "jets_9p3pct_all": {
+      "est": 0.11827289583266862,
+      "tot": 0.00037034545684303834,
+      "quoted": 0.0,
+      "frame": 0.00037034545684303834,
+      "chi2": 4.438839173769987,
+      "dof": 35,
+      "chi2_per_dof": 0.12682397639342818,
+      "n": 36
+    },
+    "jets_9p3pct_nonlattice": {
+      "est": 0.11798649390624145,
+      "tot": 0.0006679871121335185,
+      "quoted": 0.0,
+      "frame": 0.0006679871121335185,
+      "chi2": 4.173426484798196,
+      "dof": 34,
+      "chi2_per_dof": 0.12274783778818224,
+      "n": 35
+    },
+    "all36_lattice_sc0": {
+      "est": 0.11811014996586855,
+      "tot": 0.0005599991073040964,
+      "quoted": 0.0004446419458383594,
+      "frame": 0.0003404299343219724,
+      "chi2": 12.848026609227373,
+      "dof": 35,
+      "chi2_per_dof": 0.3670864745493535,
+      "n": 36
+    }
+  },
+  "all_pass": true
+}

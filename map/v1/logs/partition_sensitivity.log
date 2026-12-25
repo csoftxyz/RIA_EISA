@@ -1,0 +1,10 @@
+P6  plug floor 0.549%  hier median 0.259 (q16 0.070, q84 0.564, q975 0.957) P 0.749  alpha 0.11755 +- 0.00072
+P5  plug floor 0.591%  hier median 0.332 (q16 0.094, q84 0.717, q975 1.215) P 0.803  alpha 0.11772 +- 0.00084
+P4  plug floor 0.846%  hier median 0.508 (q16 0.147, q84 1.192, q975 2.155) P 0.870  alpha 0.11769 +- 0.00103
+P2  plug floor 2.126%  hier median 1.281 (q16 0.341, q84 3.107, q975 5.810) P 0.943  alpha 0.11766 +- 0.00143
+P1  plug floor 3.517%  hier median 4.310 (q16 1.190, q84 11.920, q975 22.520) P 0.984  alpha 0.11766 +- 0.00187
+PASS C54 P6 reproduces the primary hierarchical floor posterior | median 0.000259 vs 0.000259 (rel 0.0e+00); P 0.7487 vs 0.7487; alpha 0.11755 vs 0.11755
+PASS C55 P(floor > 0.1%) >= 0.70 for every partition | min 0.749 (P6), max 0.984 (P1)
+PASS C56 hierarchical floor median rises as families are merged | medians (x1e-3) P1 4.310, P2 1.281, P4 0.508, P5 0.332, P6 0.259
+PASS C57 plug-in floor rises as families are merged (P6 lowest) | plug-in (x1e-3) P1 4.150, P2 2.509, P4 0.998, P5 0.698, P6 0.648
+wrote outputs/partition_sensitivity_results.json | all_pass = True

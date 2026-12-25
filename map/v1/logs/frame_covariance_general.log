@@ -1,0 +1,11 @@
+C102  Extremality of the equicorrelated block: any PD correlation structure with the same diagonal gives info >= 1/s_c^2 and floor <= the equicorrelated value
+      2000 random PD correlation matrices: min 1^T R^-1 1 = 1.039 (>=1), max floor 0.186% vs equicorrelated 0.549% (non-lattice); median random 0.033%; equality iff R=11^T  [pass]
+C103  Source-resolved factor covariance: floor invariant under source rotations; r independent sub-clusters per family give (sum r_c/s_c^2)^(-1/2)
+      ladder (r_c=min(r,n_c)): r=1 0.549%, 2 0.388%, 3 0.317%, 4 0.282%, 7 0.237% (independent endpoint); uniform r needs r>=31 per family (30.2x the single-source information) to reach 0.1%  [pass]
+C104  Exhaustive partition atlas: all 203 set partitions of the six non-lattice families; baseline is the unique minimum and every coarsening raises the floor
+      min 0.549% (6 blocks, unique), median 0.963%, max 3.517% (1 block), 203/203 above 0.1%; by k=2..5 min 1.014/0.759/0.639/0.587%  [pass]
+C105  Frame-dilution budget: if only a fraction f of the spread is frame, floor scales as sqrt(f); target needs f <= 3.3% (rho=1, NL) or 17.8% (rho=0, NL)
+      f* = 3.3% (NL, rho=1), 10.3% (all), 17.8% (NL, rho=0), 24.8% (all); same-data envelopes exceed s_c by 1.23x (tau) and 4.22x (jets)  [pass]
+C106  Prior-predictive calibration: observed half-ranges lie in the low tail of the theory-anchored prior predictive; profile likelihood peaks at tau=0
+      observed s_c percentiles 0.5--24.8% of the prior predictive; prior medians 1.92--5.22x10^-3 vs observed 1.25--2.60; profile maximum at tau=0 in all six families  [pass]
+frame_covariance_general: all checks passed

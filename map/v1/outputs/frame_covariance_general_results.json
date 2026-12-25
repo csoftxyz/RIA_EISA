@@ -1,0 +1,272 @@
+{
+  "spreads": {
+    "tau": 0.00125,
+    "QQbar": 0.00135,
+    "PDF": 0.0022,
+    "jets": 0.0026,
+    "hadron": 0.00175,
+    "EW": 0.0014,
+    "lattice": 0.000445
+  },
+  "counts": {
+    "tau": 5,
+    "QQbar": 6,
+    "PDF": 7,
+    "jets": 7,
+    "hadron": 7,
+    "EW": 3,
+    "lattice": 5
+  },
+  "extremality": {
+    "min_info_ratio_random": 1.0391668330043058,
+    "max_floor_pct_random": 0.18601507615664536,
+    "median_floor_pct_random": 0.03272598093882323,
+    "equi_floor_pct_nl": 0.5493284088940241,
+    "equi_floor_pct_all": 0.310905407227903,
+    "example_q3_eps1e6": 85787.98052047257,
+    "n_random": 2000
+  },
+  "source_resolved": {
+    "orthogonality_dev": 1.1102230246251565e-15,
+    "cluster_identity_holds": true,
+    "ladder_capped": {
+      "1": {
+        "floor_abs": 0.0006482075224949484,
+        "floor_pct": 0.5493284088940241,
+        "factor_target": 5.493284088940241
+      },
+      "2": {
+        "floor_abs": 0.0004583519347723096,
+        "floor_pct": 0.38843384302738104,
+        "factor_target": 3.8843384302738104
+      },
+      "3": {
+        "floor_abs": 0.0003742427876031989,
+        "floor_pct": 0.31715490474847363,
+        "factor_target": 3.1715490474847368
+      },
+      "4": {
+        "floor_abs": 0.0003331541384694027,
+        "floor_pct": 0.2823340156520362,
+        "factor_target": 2.823340156520362
+      },
+      "5": {
+        "floor_abs": 0.00030317716163689805,
+        "floor_pct": 0.25692979799737126,
+        "factor_target": 2.5692979799737126
+      },
+      "6": {
+        "floor_abs": 0.00028737031797730427,
+        "floor_pct": 0.24353416777737652,
+        "factor_target": 2.4353416777737653
+      },
+      "7": {
+        "floor_abs": 0.00027961455729052305,
+        "floor_pct": 0.23696148922925683,
+        "factor_target": 2.369614892292568
+      }
+    },
+    "uniform_r": {
+      "1": {
+        "floor_pct": 0.5493284088940241,
+        "factor_target": 5.493284088940241
+      },
+      "2": {
+        "floor_pct": 0.38843384302738104,
+        "factor_target": 3.8843384302738104
+      },
+      "3": {
+        "floor_pct": 0.31715490474847363,
+        "factor_target": 3.1715490474847368
+      },
+      "5": {
+        "floor_pct": 0.2456671328517676,
+        "factor_target": 2.4566713285176762
+      },
+      "10": {
+        "floor_pct": 0.17371289555414135,
+        "factor_target": 1.7371289555414136
+      },
+      "20": {
+        "floor_pct": 0.1228335664258838,
+        "factor_target": 1.2283356642588381
+      },
+      "30": {
+        "floor_pct": 0.10029318700989284,
+        "factor_target": 1.0029318700989285
+      },
+      "31": {
+        "floor_pct": 0.09866229479129894,
+        "factor_target": 0.9866229479129893
+      }
+    },
+    "r_uniform_needed": 31,
+    "info_unit": 2379972.1032014666,
+    "target_info": 71818442.97615628,
+    "factor_info_needed": 30.176170081804013
+  },
+  "partition_atlas": {
+    "n_partitions": 203,
+    "by_k": {
+      "1": {
+        "count": 1,
+        "min": 3.5169491525423737,
+        "median": 3.5169491525423737,
+        "max": 3.5169491525423737
+      },
+      "2": {
+        "count": 31,
+        "min": 1.0143095224619447,
+        "median": 1.8890012314895466,
+        "max": 2.381849736099326
+      },
+      "3": {
+        "count": 90,
+        "min": 0.7589732834344544,
+        "median": 1.0628924372667163,
+        "max": 1.5517619789061277
+      },
+      "4": {
+        "count": 65,
+        "min": 0.6393468041639278,
+        "median": 0.7954023064317463,
+        "max": 1.080356044695095
+      },
+      "5": {
+        "count": 15,
+        "min": 0.5871130707317788,
+        "median": 0.6451204707510101,
+        "max": 0.7346873193981972
+      },
+      "6": {
+        "count": 1,
+        "min": 0.5493284088940236,
+        "median": 0.5493284088940236,
+        "max": 0.5493284088940236
+      }
+    },
+    "overall_min": 0.5493284088940236,
+    "overall_median": 0.9633010107591278,
+    "overall_max": 3.5169491525423737,
+    "n_above_target": 203,
+    "unique_min": true,
+    "merge_monotone": true
+  },
+  "dilution": {
+    "dilution": {
+      "rho1_nl": {
+        "floor_pct": 0.5493284088940241,
+        "f_star_pct": 3.313873156497723
+      },
+      "rho1_all": {
+        "floor_pct": 0.310905407227903,
+        "f_star_pct": 10.345308581317818
+      },
+      "rho0_nl": {
+        "floor_pct": 0.23696148922925683,
+        "f_star_pct": 17.809201955454377
+      },
+      "rho0_all": {
+        "floor_pct": 0.2006405143320439,
+        "f_star_pct": 24.840637380274483
+      },
+      "rho0_all_flag5": {
+        "floor_pct": 0.13740415250472787,
+        "f_star_pct": 52.96637907955488
+      }
+    },
+    "tau_envelope_over_sc": 1.2272,
+    "jets_envelope_over_sc": 4.22076923076923,
+    "s_tau_pct": 1.0593220338983051,
+    "s_jets_pct": 2.203389830508475
+  },
+  "prior_calibration": {
+    "prior_predictive": {
+      "tau": {
+        "observed": 0.0012500000000000011,
+        "prior_median": 0.0019167222793914176,
+        "prior_q05": 0.0008470826176743537,
+        "prior_q95": 0.003498320285242069,
+        "obs_percentile": 17.5815
+      },
+      "QQbar": {
+        "observed": 0.001349999999999997,
+        "prior_median": 0.004820444679303096,
+        "prior_q05": 0.002272318546106564,
+        "prior_q95": 0.008669269309210477,
+        "obs_percentile": 0.5185000000000001
+      },
+      "PDF": {
+        "observed": 0.0022000000000000006,
+        "prior_median": 0.0028409046004208363,
+        "prior_q05": 0.0014686105120981848,
+        "prior_q95": 0.004855391808108099,
+        "obs_percentile": 24.7825
+      },
+      "jets": {
+        "observed": 0.002599999999999998,
+        "prior_median": 0.005222100786162359,
+        "prior_q05": 0.002631705779405921,
+        "prior_q95": 0.009056801808048142,
+        "obs_percentile": 4.7345
+      },
+      "hadron": {
+        "observed": 0.0017499999999999946,
+        "prior_median": 0.003652552440227882,
+        "prior_q05": 0.0019025885584315412,
+        "prior_q95": 0.006143329204867454,
+        "obs_percentile": 3.3965
+      },
+      "EW": {
+        "observed": 0.0013999999999999985,
+        "prior_median": 0.0022247742387458435,
+        "prior_q05": 0.0006098330081923226,
+        "prior_q95": 0.004641867422331854,
+        "obs_percentile": 23.931
+      }
+    },
+    "profile_peak_at_zero": {
+      "tau": true,
+      "QQbar": true,
+      "PDF": true,
+      "jets": true,
+      "hadron": true,
+      "EW": true
+    },
+    "min_pct": 0.5185000000000001,
+    "max_pct": 24.7825
+  },
+  "checks": [
+    [
+      "C102",
+      "Extremality of the equicorrelated block: any PD correlation structure with the same diagonal gives info >= 1/s_c^2 and floor <= the equicorrelated value",
+      "2000 random PD correlation matrices: min 1^T R^-1 1 = 1.039 (>=1), max floor 0.186% vs equicorrelated 0.549% (non-lattice); median random 0.033%; equality iff R=11^T",
+      "pass"
+    ],
+    [
+      "C103",
+      "Source-resolved factor covariance: floor invariant under source rotations; r independent sub-clusters per family give (sum r_c/s_c^2)^(-1/2)",
+      "ladder (r_c=min(r,n_c)): r=1 0.549%, 2 0.388%, 3 0.317%, 4 0.282%, 7 0.237% (independent endpoint); uniform r needs r>=31 per family (30.2x the single-source information) to reach 0.1%",
+      "pass"
+    ],
+    [
+      "C104",
+      "Exhaustive partition atlas: all 203 set partitions of the six non-lattice families; baseline is the unique minimum and every coarsening raises the floor",
+      "min 0.549% (6 blocks, unique), median 0.963%, max 3.517% (1 block), 203/203 above 0.1%; by k=2..5 min 1.014/0.759/0.639/0.587%",
+      "pass"
+    ],
+    [
+      "C105",
+      "Frame-dilution budget: if only a fraction f of the spread is frame, floor scales as sqrt(f); target needs f <= 3.3% (rho=1, NL) or 17.8% (rho=0, NL)",
+      "f* = 3.3% (NL, rho=1), 10.3% (all), 17.8% (NL, rho=0), 24.8% (all); same-data envelopes exceed s_c by 1.23x (tau) and 4.22x (jets)",
+      "pass"
+    ],
+    [
+      "C106",
+      "Prior-predictive calibration: observed half-ranges lie in the low tail of the theory-anchored prior predictive; profile likelihood peaks at tau=0",
+      "observed s_c percentiles 0.5--24.8% of the prior predictive; prior medians 1.92--5.22x10^-3 vs observed 1.25--2.60; profile maximum at tau=0 in all six families",
+      "pass"
+    ]
+  ],
+  "all_pass": true
+}

@@ -1,0 +1,21 @@
+\setcounter{table}{12}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+blocks $k$ & partitions & min (\%) & median (\%) & max (\%) \\
+\midrule
+6 & 1 & 0.549 & 0.549 & 0.549\\
+5 & 15 & 0.587 & 0.645 & 0.735\\
+4 & 65 & 0.639 & 0.795 & 1.080\\
+3 & 90 & 0.759 & 1.063 & 1.552\\
+2 & 31 & 1.014 & 1.889 & 2.382\\
+1 & 1 & 3.517 & 3.517 & 3.517\\
+\midrule
+all & 203 & 0.549 & 0.963 & 3.517\\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive atlas of the $B_6=203$ set partitions of the six non-lattice families (Sec.~\ref{sec:robustness}, check C104). For each number of blocks $k$ the table gives the number of partitions (Stirling numbers of the second kind), and the minimum, median and maximum of the plug-in half-range floor $\sigma_{\rm floor}=(\sum_f s_f^{-2})^{-1/2}$ over the partitions with that $k$. The six-family PDG baseline ($k=6$) is the unique minimum; every merge raises the floor strictly because the half-range of a union is at least the larger half-range of its parts; all 203 partitions lie above the $0.1\%$ target.}
+\label{tab:S13}
+\end{table}

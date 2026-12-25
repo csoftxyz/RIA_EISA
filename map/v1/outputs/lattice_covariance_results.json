@@ -1,0 +1,130 @@
+{
+ "subclasses": [
+  {
+   "name": "step scaling",
+   "value": 0.11848,
+   "err": 0.00081
+  },
+  {
+   "name": "potential",
+   "value": 0.11782,
+   "err": 0.00165
+  },
+  {
+   "name": "Wilson loops",
+   "value": 0.11871,
+   "err": 0.00128
+  },
+  {
+   "name": "heavy-quark current",
+   "value": 0.11826,
+   "err": 0.002
+  },
+  {
+   "name": "vacuum polarization",
+   "value": 0.11863,
+   "err": 0.00133
+  }
+ ],
+ "checks": {
+  "C50": {
+   "name": "half-range of 5 FLAG sub-classes equals tau_lat = 0.000445",
+   "pass_ok": true,
+   "detail": "half-range = 0.000445 (paper 0.000445)"
+  },
+  "C51": {
+   "name": "equicorrelated error maximal near rho = 0.5; matches FLAG 0.0008",
+   "pass_ok": true,
+   "detail": "rho_max = 0.508, sigma_w = 0.000783 (2.2% below FLAG 0.0008); independent 0.000549"
+  },
+  "C52": {
+   "name": "frame floor = sqrt(rho) sum(sigma^2)/sum(sigma) = block pseudo-inverse",
+   "pass_ok": true,
+   "detail": "analytic 0.001079, pinv 0.001079"
+  },
+  "C53": {
+   "name": "all-entry floor and alpha consistent across the four lattice treatments",
+   "pass_ok": true,
+   "detail": "floor median 0.19-0.22%; P(>0.1%) 0.74-0.75; alpha 0.11777-0.11809 vs baseline 0.11784+-0.00057"
+  }
+ },
+ "treatments": [
+  {
+   "name": "single entry, tau_lat = s_c (baseline)",
+   "lat_floor": 0.000445,
+   "lat_mean": 0.1184,
+   "lat_err": 0.000915437054089466,
+   "floor_median": 0.00022379994361368359,
+   "floor_q16": 6.895581141757937e-05,
+   "floor_q84": 0.00034946374351526547,
+   "floor_q975": 0.00040352369216823406,
+   "p_gt_target": 0.7393,
+   "floor_plug": 0.0003668683805289254,
+   "alpha_mean": 0.11784299414903776,
+   "alpha_sd": 0.0005702679219349377
+  },
+  {
+   "name": "five sub-classes, equicorrelated (rho = 0.5)",
+   "lat_floor": 0.0010787529039886822,
+   "lat_mean": 0.11856356213909551,
+   "lat_err": 0.0007827124716936216,
+   "floor_median": 0.0002517769827858974,
+   "floor_q16": 6.965324585316204e-05,
+   "floor_q84": 0.0005001380210103366,
+   "floor_q975": 0.0007159721461381537,
+   "p_gt_target": 0.74638,
+   "floor_plug": 0.0005556160654146414,
+   "alpha_mean": 0.11798297394606791,
+   "alpha_sd": 0.0005457712358487727
+  },
+  {
+   "name": "five sub-classes, independent (rho = 0)",
+   "lat_floor": null,
+   "lat_mean": 0.11845822073320779,
+   "lat_err": 0.0005490576766968605,
+   "floor_median": 0.0002589281409915766,
+   "floor_q16": 6.979889591736632e-05,
+   "floor_q84": 0.0005644701552099205,
+   "floor_q975": 0.0009571875105174603,
+   "p_gt_target": 0.74872,
+   "floor_plug": 0.0006482075224949484,
+   "alpha_mean": 0.11809295665484357,
+   "alpha_sd": 0.0004496217110460188
+  },
+  {
+   "name": "single entry, tau_lat = 0.0008 (frame = quoted)",
+   "lat_floor": 0.0008,
+   "lat_mean": 0.1184,
+   "lat_err": 0.001131370849898476,
+   "floor_median": 0.000246346324252926,
+   "floor_q16": 6.953473728553443e-05,
+   "floor_q84": 0.00046121799538930824,
+   "floor_q975": 0.000613837189584812,
+   "p_gt_target": 0.74416,
+   "floor_plug": 0.0005036347470075944,
+   "alpha_mean": 0.1177693957482984,
+   "alpha_sd": 0.0006087016303090289
+  }
+ ],
+ "all_pass": true,
+ "summary": {
+  "floor_pct": [
+   0.18966096916413863,
+   0.21337032439482834,
+   0.21943062795896323,
+   0.20876807140078474
+  ],
+  "p_gt": [
+   0.7393,
+   0.74638,
+   0.74872,
+   0.74416
+  ],
+  "alpha": [
+   0.11784299414903776,
+   0.11798297394606791,
+   0.11809295665484357,
+   0.1177693957482984
+  ]
+ }
+}

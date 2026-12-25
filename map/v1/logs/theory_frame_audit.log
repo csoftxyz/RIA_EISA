@@ -1,0 +1,17 @@
+C71: one-loop scale band = 1.5476%, two-loop shift (C2=0.50) = +5.2849%, ratio = 3.415
+C71 PASS: scale band (1.5476%) underestimates the two-loop shift (5.285%)
+C72: sweep C2 -> shift/band: 0.05->0.338, 0.10->0.676, 0.20->1.356, 0.50->3.415, 1.00->6.915
+C72 PASS: band independent of C2 by construction; shift/band crosses 1 at C2* = 0.148
+C73: two-loop residual band = 0.1481%, three-loop = 0.07579% (one-loop 1.5476%)
+C73 PASS: residual scale band shrinks with matching order
+C74: QCD decoupling at mbar(mbar)=162.5 GeV: alpha5=0.108559, 2-loop constant shift -1.8243e-04 (-0.0182%), 1-loop continuity band 1.607% (band/|shift|=88)
+C74 PASS: known two-loop constant is 88x smaller than the one-loop continuity band
+C75: shift(kappa=0.5)=-5.981e-04, shift(kappa=1)=-1.196e-03; exact linearity; band computed without kappa
+C75 PASS: constant shifts the central value linearly in kappa; band untouched
+C76: frame-conversion ladder: nf 6->5 at MZ -0.792% (input sens 0.0124 pp); 1L->2L at 1 TeV -1.027%; 2L->3L -0.0386%; step ratio 0.038 vs alpha_s/pi 0.0376; (alpha_s/pi)^2 0.1411%
+C76: alpha(0)/alpha(MZ)=1.07118; sin2_MS/OS=1.03663; m_t pole/MS=1.06197; Lambda5(1L)=0.0878 GeV vs 4L 0.21 -> x2.39
+C76 PASS: standard frame conversions are 0.04-1.0% in alpha_s, and 3.7-7.1% in electroweak/definition frames
+C76b: 1L->2L mismatch propagated DOWN to M_Z from a common alpha(1 TeV): -1.376%
+C77: entry orders: stated 29 of 36 (NLO 0, NNLO(+LL) 22, N3LO 7); not stated 7; the 1L->2L conversion applies to none of the stated-order entries; largest applicable step (2L->3L) is 0.039%, 14.3 times smaller than the 0.55% floor; if an unstated entry were NLO, its 1L->2L mismatch could reach 1.376%
+C77 PASS: within the stated-order subset the floor is not a perturbative-order artifact; 7 unstated orders remain open
+wrote outputs/theory_frame_audit.json

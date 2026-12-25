@@ -1,0 +1,5 @@
+PASS C50 half-range of 5 FLAG sub-classes equals tau_lat = 0.000445 | half-range = 0.000445 (paper 0.000445)
+PASS C51 equicorrelated error maximal near rho = 0.5; matches FLAG 0.0008 | rho_max = 0.508, sigma_w = 0.000783 (2.2% below FLAG 0.0008); independent 0.000549
+PASS C52 frame floor = sqrt(rho) sum(sigma^2)/sum(sigma) = block pseudo-inverse | analytic 0.001079, pinv 0.001079
+PASS C53 all-entry floor and alpha consistent across the four lattice treatments | floor median 0.19-0.22%; P(>0.1%) 0.74-0.75; alpha 0.11777-0.11809 vs baseline 0.11784+-0.00057
+wrote outputs/lattice_covariance_results.json | all_pass = True

@@ -1,0 +1,18 @@
+\setcounter{table}{5}
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Lattice treatment & $\sigma_{\rm floor}^{\rm lat}$ & all-entry floor median & 95\% upper & $P(\mathrm{floor}>0.1\%)$ & $\alpha_s$ (all 36)\\
+\midrule
+single entry, $\tau_{\rm lat}=s_c$ (baseline) & 0.44 & 0.22 & 0.40 & 0.74 & $0.11784\pm0.00057$\\
+5 sub-classes, equicorrelated $\rho=0.5$ & 1.08 & 0.25 & 0.72 & 0.75 & $0.11798\pm0.00055$\\
+5 sub-classes, independent ($\rho=0$) & -- & 0.26 & 0.96 & 0.75 & $0.11809\pm0.00045$\\
+single entry, $\tau_{\rm lat}=0.0008$ & 0.80 & 0.25 & 0.61 & 0.74 & $0.11777\pm0.00061$\\
+\bottomrule
+\end{tabular}
+\caption{The lattice family: half-range proxy versus sub-class covariance (Sec.~\ref{sec:hierarchical}). $\sigma_{\rm floor}^{\rm lat}$ is the lattice contribution to the all-entry floor in units of $10^{-3}$ (``--'': none, the sub-classes are independent); all-entry floor posterior median and 95\% upper bound in units of $10^{-3}$; $P(\mathrm{floor}>0.1\%)$ and the all-entry $\alpha_s$ posterior are from the hierarchical 35-entry posterior combined with the stated lattice likelihood. The five FLAG 2021 pre-averages (PDG 2024, Sec.~9.4.7) are $0.11848\pm0.00081$, $0.11782\pm0.00165$, $0.11871\pm0.00128$, $0.11826\pm0.00200$ and $0.11863\pm0.00133$; their half-range is $s_c=0.000445$. With $C(\rho)=(1-\rho)\mathrm{diag}(\sigma_i^2)+\rho\,\sigma\sigma^{\top}$ the weighted-average error peaks at $\rho=0.51$ with $0.000783$, reproducing the FLAG error $0.0008$ to $2\%$. Checks C50--C53; data in \texttt{outputs/lattice\_covariance\_results.json}.}
+\label{tab:S6}
+\end{table}

@@ -1,0 +1,117 @@
+{
+  "spreads": {
+    "tau": 0.00125,
+    "QQbar": 0.00135,
+    "PDF": 0.0022,
+    "jets": 0.0026,
+    "hadron": 0.00175,
+    "EW": 0.0014,
+    "lattice": 0.000445
+  },
+  "counts": {
+    "tau": 5,
+    "QQbar": 6,
+    "PDF": 7,
+    "jets": 7,
+    "hadron": 7,
+    "EW": 3,
+    "lattice": 1
+  },
+  "floor_nonlattice": 0.0006482075224949485,
+  "floor_nonlattice_numeric": 0.0006482075224949485,
+  "floor_all": 0.00036686838052892544,
+  "floor_all_numeric": 0.00036686838052892544,
+  "floor_nonlattice_pct": 0.5493284088940242,
+  "floor_all_pct": 0.31090540722790294,
+  "shares_nonlattice": {
+    "tau": 0.26891071502018504,
+    "QQbar": 0.23054759518191445,
+    "PDF": 0.08681260169814857,
+    "jets": 0.06215576807973952,
+    "hadron": 0.1371993443980536,
+    "EW": 0.21437397562195873
+  },
+  "shares_all": {
+    "tau": 0.08613914152442653,
+    "QQbar": 0.07385042997636018,
+    "PDF": 0.02780834889089183,
+    "jets": 0.019910119620105984,
+    "hadron": 0.04394854159409516,
+    "EW": 0.0686695962407737,
+    "lattice": 0.6796738221533466
+  },
+  "n_eff_nonlattice": 4.959215531894429,
+  "n_eff_all": 2.071907423801178,
+  "halved_nonlattice_pct": {
+    "tau": 0.4086816834609635,
+    "QQbar": 0.4223550866345373,
+    "PDF": 0.4892956435798797,
+    "jets": 0.5043176549787621,
+    "hadron": 0.46235604184196616,
+    "EW": 0.428545721773869
+  },
+  "halved_order": [
+    "tau",
+    "QQbar",
+    "EW",
+    "hadron",
+    "PDF",
+    "jets"
+  ],
+  "tag_test": {
+    "n_pairs": 91,
+    "r": -0.3268965517280659,
+    "p_positive": 0.97943,
+    "p_two_sided": 0.02057,
+    "hamming_counts": {
+      "0.0": 59,
+      "1.0": 16,
+      "2.0": 12,
+      "3.0": 4
+    },
+    "mean_z_by_hamming": {
+      "0.0": 0.5519117014311382,
+      "1.0": 0.3119027232395053,
+      "2.0": 0.21469878701049447,
+      "3.0": 0.3524361099085312
+    }
+  },
+  "checks": [
+    [
+      "C82",
+      "Numerical block pseudo-inverse floor equals the closed-form harmonic sum",
+      "non-lat 0.000648208 vs 0.000648208; all 0.000366868 vs 0.000366868",
+      "rel. dev. 0.0e+00",
+      "pass"
+    ],
+    [
+      "C83",
+      "Floor is invariant to entry multiplicity inside a family",
+      "tau replicated x5 (35->55 entries): 0.000648208",
+      "rel. dev. 0.0e+00",
+      "pass"
+    ],
+    [
+      "C84",
+      "Family information shares sum to one; effective number of independent families",
+      "non-lat: tau 26.9%, QQbar 23.1%, EW 21.4%; N_eff 4.96; all: lattice 68.0%, N_eff 2.07",
+      "sum = 1.000",
+      "pass"
+    ],
+    [
+      "C85",
+      "Halving one family's half-range: exact counterfactual non-lattice floors",
+      "tau 0.409%; QQbar 0.422%; EW 0.429%; hadron 0.462%; PDF 0.489%; jets 0.504%",
+      "baseline 0.549%",
+      "pass"
+    ],
+    [
+      "C86",
+      "Binary frame tags vs standardized within-family disagreement (91 pairs)",
+      "r = -0.327; one-sided p(+) = 0.979; two-sided p = 0.021",
+      "no positive association",
+      "pass"
+    ]
+  ],
+  "all_pass": true
+}

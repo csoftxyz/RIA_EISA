@@ -1,0 +1,186 @@
+{
+ "checks": {
+  "C54": {
+   "name": "P6 reproduces the primary hierarchical floor posterior",
+   "pass_ok": true,
+   "detail": "median 0.000259 vs 0.000259 (rel 0.0e+00); P 0.7487 vs 0.7487; alpha 0.11755 vs 0.11755"
+  },
+  "C55": {
+   "name": "P(floor > 0.1%) >= 0.70 for every partition",
+   "pass_ok": true,
+   "detail": "min 0.749 (P6), max 0.984 (P1)"
+  },
+  "C56": {
+   "name": "hierarchical floor median rises as families are merged",
+   "pass_ok": true,
+   "detail": "medians (x1e-3) P1 4.310, P2 1.281, P4 0.508, P5 0.332, P6 0.259"
+  },
+  "C57": {
+   "name": "plug-in floor rises as families are merged (P6 lowest)",
+   "pass_ok": true,
+   "detail": "plug-in (x1e-3) P1 4.150, P2 2.509, P4 0.998, P5 0.698, P6 0.648"
+  }
+ },
+ "schemes": {
+  "P6": {
+   "label": "6 (PDG sub-fields; baseline)",
+   "n_fam": 6,
+   "s_c": {
+    "tau": 0.00125,
+    "QQbar": 0.00135,
+    "PDF": 0.0022,
+    "jets": 0.0026,
+    "hadron": 0.00175,
+    "EW": 0.0014
+   },
+   "floor_plug": 0.0006482075224949484,
+   "alpha_plug": 0.11783166834063862,
+   "alpha_plug_err": 0.0007841543960332875,
+   "b": {
+    "tau": 0.0015,
+    "QQbar": 0.005,
+    "PDF": 0.005,
+    "jets": 0.011,
+    "hadron": 0.005,
+    "EW": 0.005
+   },
+   "floor_median": 0.0002589281409915766,
+   "floor_q16": 6.979889591736632e-05,
+   "floor_q84": 0.0005644701552099205,
+   "floor_q975": 0.0009571875105174603,
+   "p_gt_target": 0.74872,
+   "alpha_mean": 0.11755363037897135,
+   "alpha_sd": 0.0007220924729386501,
+   "edge_mass": 0.0004136063559730312,
+   "tau_median": {
+    "tau": 0.0007599999999999999,
+    "QQbar": 0.0017499999999999998,
+    "PDF": 0.0017699999999999999,
+    "jets": 0.0031499999999999996,
+    "hadron": 0.0017599999999999998,
+    "EW": 0.0030099999999999997
+   }
+  },
+  "P5": {
+   "label": "5 (PDF $+$ hadron merged)",
+   "n_fam": 5,
+   "s_c": {
+    "tau": 0.00125,
+    "QQbar": 0.00135,
+    "PDF+hadron": 0.0022,
+    "jets": 0.0026,
+    "EW": 0.0014
+   },
+   "floor_plug": 0.0006978447788446077,
+   "alpha_plug": 0.11800135064538504,
+   "alpha_plug_err": 0.0008539984957120681,
+   "b": {
+    "tau": 0.0015,
+    "QQbar": 0.005,
+    "PDF+hadron": 0.007071067811865475,
+    "jets": 0.011,
+    "EW": 0.005
+   },
+   "floor_median": 0.0003317922819640444,
+   "floor_q16": 9.438947375797224e-05,
+   "floor_q84": 0.0007172015909004986,
+   "floor_q975": 0.0012150602171917067,
+   "p_gt_target": 0.80314,
+   "alpha_mean": 0.11771736190489028,
+   "alpha_sd": 0.0008390282196114321,
+   "edge_mass": 0.0024639029877500324,
+   "tau_median": {
+    "tau": 0.00081,
+    "QQbar": 0.00179,
+    "PDF+hadron": 0.0023,
+    "jets": 0.00307,
+    "EW": 0.002895
+   }
+  },
+  "P4": {
+   "label": "4 (method classes)",
+   "n_fam": 4,
+   "s_c": {
+    "low-Q2+EW": 0.00315,
+    "QQbar": 0.00135,
+    "PDF+hadron": 0.0022,
+    "jets": 0.0026
+   },
+   "floor_plug": 0.000997996804065148,
+   "alpha_plug": 0.11767851261530599,
+   "alpha_plug_err": 0.001160425043006876,
+   "b": {
+    "low-Q2+EW": 0.005220153254455275,
+    "QQbar": 0.005,
+    "PDF+hadron": 0.007071067811865475,
+    "jets": 0.011
+   },
+   "floor_median": 0.0005082105818778979,
+   "floor_q16": 0.00014655319457526124,
+   "floor_q84": 0.001192119972539426,
+   "floor_q975": 0.002154632282978204,
+   "p_gt_target": 0.86966,
+   "alpha_mean": 0.11768680084220796,
+   "alpha_sd": 0.001034528842227976,
+   "edge_mass": 0.01118797450379075,
+   "tau_median": {
+    "low-Q2+EW": 0.0018099999999999998,
+    "QQbar": 0.00187,
+    "PDF+hadron": 0.00242,
+    "jets": 0.0031899999999999997
+   }
+  },
+  "P2": {
+   "label": "2 (low-$Q^2$+EW; rest)",
+   "n_fam": 2,
+   "s_c": {
+    "low-Q2+EW": 0.00315,
+    "heavy+collider": 0.00415
+   },
+   "floor_plug": 0.00250907548695259,
+   "alpha_plug": 0.11765645332147637,
+   "alpha_plug_err": 0.002542062068565815,
+   "b": {
+    "low-Q2+EW": 0.005220153254455275,
+    "heavy+collider": 0.014
+   },
+   "floor_median": 0.0012806421029671231,
+   "floor_q16": 0.0003408773719393636,
+   "floor_q84": 0.0031069090828569784,
+   "floor_q975": 0.005809715098208471,
+   "p_gt_target": 0.9434,
+   "alpha_mean": 0.11766423518066083,
+   "alpha_sd": 0.0014282266992509498,
+   "edge_mass": 0.08608314112732285,
+   "tau_median": {
+    "low-Q2+EW": 0.00212,
+    "heavy+collider": 0.0034999999999999996
+   }
+  },
+  "P1": {
+   "label": "1 (all 35 non-lattice entries)",
+   "n_fam": 1,
+   "s_c": {
+    "all": 0.00415
+   },
+   "floor_plug": 0.00415,
+   "alpha_plug": 0.11752422959755769,
+   "alpha_plug_err": 0.004164641725420054,
+   "b": {
+    "all": 0.014941552797483933
+   },
+   "floor_median": 0.00431,
+   "floor_q16": 0.0011899999999999999,
+   "floor_q84": 0.011919999999999998,
+   "floor_q975": 0.02252,
+   "p_gt_target": 0.98378,
+   "alpha_mean": 0.11766215299301314,
+   "alpha_sd": 0.0018717618883208622,
+   "edge_mass": 0.3517385927234644,
+   "tau_median": {
+    "all": 0.00431
+   }
+  }
+ },
+ "all_pass": true
+}

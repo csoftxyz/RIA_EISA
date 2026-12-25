@@ -1,0 +1,16 @@
+PASS C31 36 entries reproduce PDG 2024 Table 9.1 pre-averages; PDG weighted value reproduced from column-3 pre-averages | max|dmean|=4.3e-05, max|derr|=1.3e-04; weighted col-3: 0.11773+/-0.00051 (PDG 0.1178+/-0.0005; within 1 last digit)
+PASS C32 error-coverage census | under-covered=9 of 35; half-range/mean-error ratios={'tau': 0.753, 'QQbar': 0.3649, 'PDF': 1.0621, 'jets': 0.7027, 'hadron': 0.6551, 'EW': 0.5}
+aligned all      : {'est': 0.11807, 'tot': 0.0006, 'quoted': 0.00041, 'frame': 0.00043, 'chi2': 12.81295, 'dof': 35, 'chi2_per_dof': 0.36608, 'n': 36}
+aligned nonlat   : {'est': 0.11783, 'tot': 0.00078, 'quoted': 0.00041, 'frame': 0.00067, 'chi2': 12.59063, 'dof': 34, 'chi2_per_dof': 0.37031, 'n': 35}
+floor all        : {'est': 0.11828, 'tot': 0.00037, 'quoted': 0.0, 'frame': 0.00037, 'chi2': 4.49001, 'dof': 35, 'chi2_per_dof': 0.12829, 'n': 36}
+floor nonlat     : {'est': 0.11804, 'tot': 0.00065, 'quoted': 0.0, 'frame': 0.00065, 'chi2': 4.27916, 'dof': 34, 'chi2_per_dof': 0.12586, 'n': 35}
+naive all        : {'est': 0.11766, 'tot': 0.00032, 'quoted': 0.00032, 'frame': 0.0, 'chi2': 17.4576, 'dof': 35, 'chi2_per_dof': 0.49879, 'n': 36}
+naive nonlat     : {'est': 0.11752, 'tot': 0.00035, 'quoted': 0.00035, 'frame': 0.0, 'chi2': 16.45073, 'dof': 34, 'chi2_per_dof': 0.48385, 'n': 35}
+PASS C33 frame-aligned combination is consistent | chi2/dof all=0.37, nonlat=0.37; est all=0.11807 vs 0.118, nonlat=0.11783 vs 0.1175
+PASS C34 quoted + frame variances add exactly | residual all=0.00e+00, nonlat=1.06e-22
+PASS C35 convention floor | floor all=0.31%, floor non-lattice=0.55%; non-lattice frame=0.00067 vs quoted=0.00041
+PASS C36 robustness to spread definition | tot(all): std=0.00053, jets9.3%=0.00061, PDG=0.0009; tot(nonlat): std=0.00067, jets9.3%=0.00082, PDG=0.001
+PASS C39 null calibration: observed half-range <= pure-noise expectation; DL tau2 = 0 | null E[s_c/sigma_bar] n=3,5,6,7: 0.85,1.16,1.27,1.35; observed 0.36-1.06; DL tau2 = 0 in 6 of 6 families
+PASS C40 cross-family common systematic raises the floor monotonically | floor non-lattice: baseline 0.00065 -> 0.00082 (s_g=0.0005) -> 0.00119 (s_g=0.001); aligned non-lattice tot: 0.00078 -> 0.00093 -> 0.00127
+PASS C41 floor sensitivity: spread definition and lattice frame term | floor/%: std all=0.25, nonlat=0.44; jets9.3% all=0.31, nonlat=0.57; all-36 with lattice s_c=0: 0.11811 +- 0.00056
+wrote outputs/frame_average_results.json

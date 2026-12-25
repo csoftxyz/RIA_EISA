@@ -1,0 +1,42 @@
+\begin{table*}[t]
+\centering
+\tiny
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}p{0.85cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{6.9cm} p{1.05cm}@{}}
+\toprule
+Check & Assertion & Observable & Result\\
+\midrule
+C31 & 36 entries reproduce PDG 2024 Table 9.1 pre-averages; PDG weighted 0.1178$\pm$0.0005 reproduced from column-3 pre-averages & max$|\Delta$mean$|=4.3\times10^{-5}$, max$|\Delta$err$|=1.3\times10^{-4}$; weighted 0.11773$\pm$0.00051 & pass\\
+C32 & error-coverage census & 9 of 35 entries with $\sigma_i<s_c$; ratios 0.36--1.06 & pass\\
+C33 & frame-aligned combination consistent & $\chi^2/$dof $=0.37$ (both); estimates within $4\times10^{-4}$ of PDG & pass\\
+C34 & quoted and frame variances add exactly & residual $<10^{-21}$ & pass\\
+C35 & convention floor & all 0.31\%; non-lattice 0.55\%; frame $>$ quoted (non-lattice) & pass\\
+C36 & robustness to spread definition & std: 0.53/0.67; jets $s=0.0105$: 0.61/0.82 ($\times10^{-3}$); all below PDG & pass\\
+C37 & census of 36 entries coded & order 29, nonpert.\ 10, mass 2, scale 2, continuation 4 & pass\\
+C38 & no complete frame tag & 0/36 complete; mean 1.31 of 5 fields & pass\\
+C39 & null calibration of $s_c$; DerSimonian--Laird $\tau^2$ & null $E[s_c/\bar\sigma]=0.85,1.16,1.27,1.35$ ($n=3,5,6,7$); observed 0.36--1.06; DL $\tau^2=0$ (6/6) & pass\\
+C40 & cross-family common systematic $s_g$ & floor non-lat.\ $0.65\to0.82\to1.19$ ($\times10^{-3}$) for $s_g=0,0.0005,0.001$ & pass\\
+C41 & floor sensitivity to definition; lattice $s_c$ & floor/\%: std 0.25/0.44; jets 0.31/0.57; lattice $s_c=0$: $0.11811\pm0.00056$ & pass\\
+C42 & Sherman--Morrison likelihood $=$ explicit Gaussian & max $|\Delta\log L|=1.2\times10^{-13}$ (200 random cases) & pass\\
+C43 & block-BLUE floor $=(\sum_c\tau_c^{-2})^{-1/2}$ & max rel.\ dev.\ $<10^{-15}$ (200 random $\tau$ vectors) & pass\\
+C44 & quadrature and sampling convergence & $|\Delta$median$|=7.5\times10^{-6}$, $|\Delta$97.5\%$|=4.2\times10^{-6}$, seed diff $2.0\times10^{-6}$; edge mass $4.1\times10^{-4}$ & pass\\
+C45 & data-only $\tau_f$ limits exceed $s_c$; plug-in at upper end & $\tau_{95}/s_c=2.0$--$7.8$; plug-in at 89th pct; $P(>0.1\%)=$ 0.75 & pass\\
+C46 & prior sensitivity; $\kappa$ scaling & median $0.17/0.30/0.44$ ($b=0.002/0.005/0.010$); $\kappa=0.6/0.8$: $0.25$; log-unif.\ $0.12$ ($\times10^{-3}$) & pass\\
+C47 & free quoted-error scale $\kappa$ & $\kappa=$ 0.60 [0.54, 0.69]; floor median 0.25 ($\times10^{-3}$); $P(>0.1\%)=$ 0.74 & pass\\
+C48 & hierarchical $\alpha_s$ consistent with plug-in & 0.11755$\pm$0.00072 vs $0.11783\pm0.00078$ ($-0.4\sigma$) & pass\\
+C49 & common $s_g$ raises floor by quadrature & median $0.26\to0.56\to1.03$ ($s_g=0,0.0005,0.001$; $\times10^{-3}$) & pass\\
+C50 & half-range of the 5 FLAG sub-classes equals $\tau_{\rm lat}$ & 0.000445 in both & pass\\
+C51 & equicorrelated sub-class error peaks near $\rho=0.5$; matches FLAG 0.0008 & $\rho_{\max}=0.508$, $\sigma_w=0.000783$ (2.2\% below 0.0008); independent 0.000549 & pass\\
+C52 & lattice frame floor $=\sqrt{\rho}$-weighted sum $=$ block pseudo-inverse & 0.001079 in both (rel.\ $<10^{-10}$) & pass\\
+C53 & all-entry floor and $\alpha_s$ stable across four lattice treatments & median 0.19--0.22\%; $P$ 0.74--0.75; $\alpha_s$ 0.11777--0.11809 & pass\\
+C54 & six-family partition reproduces the primary posterior & median 0.000259 both; $P$ 0.7487 both & pass\\
+C55 & $P(\mathrm{floor}>0.1\%)$ at least 0.70 in every partition & min 0.749 ($K=6$), max 0.984 ($K=1$) & pass\\
+C56 & hierarchical floor median rises as families are merged & 4.31, 1.28, 0.51, 0.33, 0.26 ($K=1,2,4,5,6$; $\times10^{-3}$) & pass\\
+C57 & plug-in floor rises as families are merged & 3.52, 2.13, 0.85, 0.59, 0.55\% ($K=1,2,4,5,6$) & pass\\
+C58 & data-only ceiling on the floor (six 95\% CL limits in the hierarchical floor) exceeds the target & floor $<2.36\times10^{-3}$ ($20\times$ the $0.1\%$ target) & pass\\
+\bottomrule
+\end{tabular}
+\caption{Verification checklist of the v2 analysis, part 1 (C31--C58). Every check is an assertion in the scripts listed in the captions of Tables~\ref{tab:S3b} and~\ref{tab:S3c}; logs in logs/.}
+\label{tab:S3}
+\end{table*}

@@ -1,0 +1,19 @@
+\setcounter{table}{6}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Partition & $K$ & plug-in floor & floor median & 95\% upper & $P(\mathrm{floor}>0.1\%)$ & $\alpha_s$ (non-lattice)\\
+\midrule
+6 (PDG sub-fields; baseline) & 6 & 0.55\% & 0.26 & 0.96 & 0.75 & $0.11755\pm0.00072$\\
+5 (PDF $+$ hadron merged) & 5 & 0.59\% & 0.33 & 1.22 & 0.80 & $0.11772\pm0.00084$\\
+4 (method classes) & 4 & 0.85\% & 0.51 & 2.15 & 0.87 & $0.11769\pm0.00103$\\
+2 (low-$Q^2$+EW; rest) & 2 & 2.13\% & 1.28 & 5.81 & 0.94 & $0.11766\pm0.00143$\\
+1 (all 35 non-lattice entries) & 1 & 3.52\% & 4.31 & 22.52 & 0.98 & $0.11766\pm0.00187$\\
+\bottomrule
+\end{tabular}
+\caption{Partition sensitivity of the non-lattice convention floor (Limitation~(vii)). $K$ is the number of families; floors in units of $10^{-3}$ except the plug-in column, which is relative to $\alpha_s=0.118$. $K=6$: the six PDG sub-fields (baseline); $K=5$: PDF fits and hadron colliders merged (the merge tested by the Review); $K=4$: method classes $\{\tau+\mathrm{EW}\}$, $\{Q\bar Q\}$, $\{\mathrm{PDF}+\mathrm{hadron}\}$, $\{\mathrm{jets}\}$; $K=2$: $\{\tau+\mathrm{EW}\}$ and the rest; $K=1$: all 35 entries. Merged families inherit $b=\sqrt{\sum_i b_i^2}$ of their constituents; $K=6$ reproduces the primary posterior exactly (C54). Checks C54--C57; data in \texttt{outputs/partition\_sensitivity\_results.json}.}
+\label{tab:S7}
+\end{table}

@@ -1,0 +1,11 @@
+PASS C42 Sherman-Morrison likelihood equals explicit Gaussian matrix | max |dloglik| = 1.2e-13 over 200 random (family, alpha, tau, kappa)
+PASS C43 BLUE floor of the block covariance equals (sum_c 1/tau_c^2)^(-1/2) | max relative deviation = 4.8e-16 over 200 random tau vectors
+primary: floor median 0.00026 (0.220%), 68% [0.00007, 0.00056], 95% upper 0.00096; alpha 0.11755 +- 0.00072; P(>0.1%) 0.75; pct of plug 89
+PASS C44 quadrature and sampling convergence | |d median| coarse grid 7.5e-06, |d 97.5%| 4.2e-06, seed diff 2.0e-06, alpha edge mass 4.1e-04
+PASS C45 data-only 95% CL limits on tau_f exceed the half-ranges; plug-in at upper end | tau95/s_c = tau 3.5, QQbar 5.7, PDF 2.0, jets 2.5, hadron 3.4, EW 7.8; plug-in at 89th pct; P(floor>0.1%)=0.75
+PASS C58 data-only ceiling on the floor (six 95% CL limits inserted into Eq. (floor)) is between 0.118e-3 and 3e-3 | floor < 2.36e-3 (2.00%) = 20.0 x the 0.1% target
+PASS C46 prior sensitivity is monotone and documented; kappa scaling leaves the floor unchanged | median floor (x1e-3): HN b=0.002 0.170, 0.005 0.304, 0.010 0.436; median-s_c 0.194; kappa 0.6/0.8 0.252/0.255; log-uniform 0.120; 95% upper (primary) 0.957
+PASS C47 free quoted-error scale: kappa < 1 preferred and floor posterior moves down | kappa 0.600 [0.540,0.690]; floor median 0.249e-3 (95% <= 0.951e-3); P(>0.1%) 0.74
+PASS C48 hierarchical alpha posterior consistent with the frame-aligned plug-in value | alpha = 0.11755 +- 0.00072 vs 0.11783 +- 0.00078 (pull -0.39 sigma)
+PASS C49 adding a common cross-family scale raises the floor by quadrature | median floor: 0.259 -> 0.563 (s_g=0.0005) -> 1.033 (s_g=0.001)
+wrote outputs/theory_covariance_results.json

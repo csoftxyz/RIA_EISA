@@ -1,0 +1,11 @@
+C82  Numerical block pseudo-inverse floor equals the closed-form harmonic sum
+      non-lat 0.000648208 vs 0.000648208; all 0.000366868 vs 0.000366868  [rel. dev. 0.0e+00]  pass
+C83  Floor is invariant to entry multiplicity inside a family
+      tau replicated x5 (35->55 entries): 0.000648208  [rel. dev. 0.0e+00]  pass
+C84  Family information shares sum to one; effective number of independent families
+      non-lat: tau 26.9%, QQbar 23.1%, EW 21.4%; N_eff 4.96; all: lattice 68.0%, N_eff 2.07  [sum = 1.000]  pass
+C85  Halving one family's half-range: exact counterfactual non-lattice floors
+      tau 0.409%; QQbar 0.422%; EW 0.429%; hadron 0.462%; PDF 0.489%; jets 0.504%  [baseline 0.549%]  pass
+C86  Binary frame tags vs standardized within-family disagreement (91 pairs)
+      r = -0.327; one-sided p(+) = 0.979; two-sided p = 0.021  [no positive association]  pass
+floor_structure: all checks passed

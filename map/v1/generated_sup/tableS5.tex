@@ -1,0 +1,30 @@
+\setcounter{table}{4}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Prior / model & median & 68\% interval & 95\% upper & $P(\mathrm{floor}>0.1\%)$\\
+\midrule
+half-normal, theory-anchored (primary) & 0.26 & 0.07--0.56 & 0.96 & 0.75\\
+\midrule
+half-normal, $b=0.002$ (all families) & 0.17 & 0.05--0.36 & 0.59 & 0.63\\
+half-normal, $b=0.005$ (all families) & 0.30 & 0.09--0.67 & 1.16 & 0.79\\
+half-normal, $b=0.010$ (all families) & 0.44 & 0.12--1.00 & 1.87 & 0.85\\
+half-normal, median $=s_c$ & 0.19 & 0.05--0.42 & 0.69 & 0.68\\
+exponential, mean $=b_f$ (anchored) & 0.21 & 0.06--0.48 & 0.87 & 0.69\\
+log-uniform $[10^{-4},0.03]$ & 0.12 & 0.09--0.20 & 0.38 & 0.52\\
+\midrule
+quoted errors $\times0.6$ ($\kappa=0.6$) & 0.25 & 0.07--0.55 & 0.93 & 0.75\\
+quoted errors $\times0.8$ ($\kappa=0.8$) & 0.25 & 0.07--0.56 & 0.94 & 0.75\\
+$\kappa$ free, log-uniform $[0.3,1.5]$ & 0.25 & 0.06--0.56 & 0.95 & 0.74\\
+\midrule
+all 36 entries, $\tau_{\rm lat}=0.000445$ fixed & 0.22 & 0.07--0.35 & 0.40 & 0.74\\
+primary $+$ common $s_g=0.0005$ (quadrature) & 0.56 & 0.50--0.75 & 1.08 & --\\
+primary $+$ common $s_g=0.001$ (quadrature) & 1.03 & 1.00--1.15 & 1.38 & --\\
+\bottomrule
+\end{tabular}
+\caption{Sensitivity of the hierarchical floor posterior of Sec.~\ref{sec:hierarchical} to the prior on the family shared scales $\tau_f$ and to model variants. Entries are the posterior median, 68\% credible interval and 95\% upper bound of the non-lattice floor in units of $10^{-3}$, and the posterior probability that the floor exceeds the $0.1\%$ target ($0.118\times10^{-3}$ at $\alpha_s=0.118$). Unless stated, the quoted errors are the published ones. HN: half-normal with the stated scale; ``median $=s_c$'': half-normal with median equal to the tabulated half-range; log-uniform: $p(\tau)\propto1/\tau$ on the stated interval; $\kappa$: common multiplicative scale of all quoted errors (``free'' with a log-uniform prior on $[0.3,1.5]$, posterior median $\kappa=0.60$); $s_g$ rows add a common cross-family systematic by quadrature. Checks C46, C47, C49; data in \texttt{outputs/theory\_covariance\_results.json}.}
+\label{tab:S5}
+\end{table}

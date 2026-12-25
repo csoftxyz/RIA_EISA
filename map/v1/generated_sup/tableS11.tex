@@ -1,0 +1,20 @@
+\setcounter{table}{10}
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Order of the 36 entries & $n$ & Applicable higher-order step\\
+\midrule
+NLO & 0 & $1L\to2L$ (1.03\%); applies to none of the 29 stated\\
+NNLO, NNLO+NLL, NNLO+NNLL & 22 & $2L\to3L$ (0.039\%)\\
+N3LO (incl.\ partial) & 7 & next order not known\\
+stated (subtotal) & 29 & none at NLO\\
+order not stated & 7 & none assigned\\
+\midrule
+total & 36 & largest applicable: 0.039\%\\
+\bottomrule
+\end{tabular}
+\caption{Perturbative-order census of the 36 determinations entering the PDG 2024 world average (Sec.~\ref{sec:frameaudit}, check C77). Orders are read from the Review text and stored in \texttt{data/pdg2024\_alpha\_s\_entries.csv}; NNLO+LL counts both NLL and NNLL resummations. An order is stated for 29 of the 36 entries; none of those 29 is at NLO, so the $1L\to2L$ conversion of Table~\ref{tab:S10} does not apply to any stated-order entry, and the running-conversion step $2L\to3L$ is $0.039\%$, a factor $14$ below the $0.55\%$ non-lattice plug-in floor. The seven unstated entries (tau lifetime, two $Q\bar Q$ sum rules, three EW fits and the lattice value) are an open item: if any were NLO, its $1L\to2L$ mismatch could reach $1.376\%$, comparable to the floor. This bounds running-conversion artefacts only: Ref.~\cite{Kardos2020} finds that moving an extraction from NNLO to N$^3$LO can shift the fitted $\alpha_s$ by $0.6$--$1.7\%$, comparable to the floor, so extraction-order dependence remains part of the theory frame and is one candidate for the spread rather than something the ladder removes.}\label{tab:S11}
+\end{table}

@@ -1,0 +1,164 @@
+{
+  "spreads": {
+    "tau": 0.00125,
+    "QQbar": 0.00135,
+    "PDF": 0.0022,
+    "jets": 0.0026,
+    "hadron": 0.00175,
+    "EW": 0.0014,
+    "lattice": 0.000445
+  },
+  "counts": {
+    "tau": 5,
+    "QQbar": 6,
+    "PDF": 7,
+    "jets": 7,
+    "hadron": 7,
+    "EW": 3,
+    "lattice": 1
+  },
+  "counterexample": {
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.7071067811865475
+      ],
+      [
+        0.0,
+        1.0,
+        0.7071067811865475
+      ],
+      [
+        0.7071067811865475,
+        0.7071067811865475,
+        1.0
+      ]
+    ],
+    "eigs": [
+      1.012141129485522e-16,
+      1.0,
+      2.0
+    ],
+    "null_vector": [
+      1.0,
+      1.0,
+      -1.4142135623730951
+    ],
+    "one_dot_v": 0.5857864376269049,
+    "info_by_eps": {
+      "1e-06": 85787.98052047257,
+      "1e-07": 857865.9176062075,
+      "1e-08": 8578645.229040518
+    }
+  },
+  "negative_equicorrelation": {
+    "nl": {
+      "floor_rho_star": -0.15024222460220651,
+      "distance_to_block_edge": 0.016424442064460143,
+      "floor_rho0_pct": 0.23696148922925683,
+      "finite_rho0_pct": 0.4197206777837567,
+      "finite_at_block_edge_pct": 0.3417746748880395,
+      "finite_at_block_edge_factor": 3.4177467488803943,
+      "finite_rho_star": -0.30300773855162555
+    },
+    "all": {
+      "floor_rho_star": -0.14856760727831267,
+      "distance_to_block_edge": 0.01809905938835399,
+      "floor_rho0_pct": 0.20064051433204394,
+      "finite_rho0_pct": 0.3691568398310691,
+      "finite_at_block_edge_pct": 0.31276826282826065,
+      "finite_at_block_edge_factor": 3.127682628282606,
+      "finite_rho_star": -0.30293852951222017
+    },
+    "all_flag5": {
+      "floor_rho_star": -0.1065957001872941,
+      "distance_to_block_edge": 0.06007096647937256,
+      "floor_rho0_pct": 0.13740415250472793,
+      "finite_rho0_pct": 0.323064240681438,
+      "finite_at_block_edge_pct": 0.2800502636141337,
+      "finite_at_block_edge_factor": 2.8005026361413368
+    },
+    "finite_psd_edge": -0.3067332587288001,
+    "singular_by_family": {
+      "tau": -0.6555086882494228,
+      "QQbar": -1.282752502647016,
+      "PDF": -0.3067332587288001,
+      "jets": -0.4480948655858281,
+      "hadron": -0.5140062950323449,
+      "EW": -2.4980736031222035
+    }
+  },
+  "target_rescale_reduction": {
+    "5.9e-05": {
+      "nl_rho1": 0.9089797665832244,
+      "nl_rho0": 0.7889952491325469,
+      "all_rho1": 0.8391793811313533,
+      "all_rho0": 0.7507980869842966
+    },
+    "0.000118": {
+      "nl_rho1": 0.8179595331664489,
+      "nl_rho0": 0.5779904982650939,
+      "all_rho1": 0.6783587622627064,
+      "all_rho0": 0.5015961739685932
+    },
+    "0.000236": {
+      "nl_rho1": 0.6359190663328977,
+      "nl_rho0": 0.1559809965301877,
+      "all_rho1": 0.35671752452541283,
+      "all_rho0": 0.0031923479371864794
+    }
+  },
+  "tag_test_extended": {
+    "r": -0.3268965517280659,
+    "bootstrap_ci": [
+      -0.4627097941496105,
+      -0.19017057929872144
+    ],
+    "mw_p_less": 0.9940963479761581,
+    "mean_z_low": 0.5007097860835901,
+    "mean_z_high": 0.24913311773500368,
+    "doc_spearman": -0.12320525439528406,
+    "doc_spearman_p": 0.24462873676901245
+  },
+  "aleph_power": {
+    "aleph_err_over_target": 38.13559322033898,
+    "aleph_err_over_frame_err": 7.5,
+    "fisher_fraction_of_target": 0.000687604938271605,
+    "z_vs_frame_aligned": 0.6894540731414788,
+    "aleph_pct": 3.7128712871287126
+  },
+  "checks": [
+    [
+      "C97",
+      "Non-equicorrelation counterexample: nonnegative PSD R with divergent 1^T R^{-1} 1",
+      "eigs 1.0e-16,1.00,2.00; 1.v=0.586; 1^T R^-1 1 at eps=1e-6,1e-7,1e-8: 85788, 857866, 8578645",
+      "pass"
+    ],
+    [
+      "C98",
+      "Negative equicorrelation: floor-limit threshold vs finite-error PSD edge",
+      "block edge -0.1667; floor reaches 0.1% at rho=-0.1502 (NL), -0.1486 (all); finite covariance singular at -0.3067 (PDF family), finite threshold rho=-0.3030 (NL)/-0.3029 (all); at block edge total 0.342%/0.313%",
+      "pass"
+    ],
+    [
+      "C99",
+      "Target rescaling: fractional reduction 1 - tau/sigma and family ranking are target-independent",
+      "for tau=0.1%: NL rho=1 81.8%, rho=0 57.8%; tau=0.05% gives 90.9%/78.9%",
+      "pass"
+    ],
+    [
+      "C100",
+      "Tag test uncertainty: negative association is bounded away from zero; no positive predictive power",
+      "r=-0.327, bootstrap 95% CI [-0.463,-0.190]; mean z at Hamming<=1 0.50 vs >=2 0.25 (one-sided p=0.994); documentation-count Spearman rho=-0.12 (p=0.24)",
+      "pass"
+    ],
+    [
+      "C101",
+      "Power of the single raw-data cross-check: ALEPH cannot resolve the floor or the target",
+      "raw fit 0.1212+-0.0045 (3.7%): error is 38x target and 7.5x the frame-aligned error; Fisher fraction (target/err)^2 = 6.9e-04; residual to frame-aligned value 0.69 sigma",
+      "pass"
+    ]
+  ],
+  "all_pass": true
+}

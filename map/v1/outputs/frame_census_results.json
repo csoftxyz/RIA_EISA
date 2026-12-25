@@ -1,0 +1,103 @@
+{
+  "n_entries": 36,
+  "field_counts": {
+    "order_stated": 29,
+    "nonpert_stated": 10,
+    "mass_scheme_stated": 2,
+    "scale_evolution_stated": 2,
+    "continuation_stated": 4
+  },
+  "field_labels": {
+    "order_stated": "perturbative order",
+    "nonpert_stated": "resummation / nonperturbative treatment",
+    "mass_scheme_stated": "heavy-quark mass definition",
+    "scale_evolution_stated": "scale / flavour evolution",
+    "continuation_stated": "continuation prescription (FOPT/CIPT)"
+  },
+  "field_fraction": {
+    "order_stated": 0.8055555555555556,
+    "nonpert_stated": 0.2777777777777778,
+    "mass_scheme_stated": 0.05555555555555555,
+    "scale_evolution_stated": 0.05555555555555555,
+    "continuation_stated": 0.1111111111111111
+  },
+  "mean_fields_per_entry": 1.3055555555555556,
+  "per_category": {
+    "tau": {
+      "n": 5,
+      "order_stated": 4,
+      "nonpert_stated": 4,
+      "mass_scheme_stated": 0,
+      "scale_evolution_stated": 0,
+      "continuation_stated": 4
+    },
+    "QQbar": {
+      "n": 6,
+      "order_stated": 4,
+      "nonpert_stated": 0,
+      "mass_scheme_stated": 2,
+      "scale_evolution_stated": 2,
+      "continuation_stated": 0
+    },
+    "PDF": {
+      "n": 7,
+      "order_stated": 7,
+      "nonpert_stated": 0,
+      "mass_scheme_stated": 0,
+      "scale_evolution_stated": 0,
+      "continuation_stated": 0
+    },
+    "jets": {
+      "n": 7,
+      "order_stated": 7,
+      "nonpert_stated": 5,
+      "mass_scheme_stated": 0,
+      "scale_evolution_stated": 0,
+      "continuation_stated": 0
+    },
+    "hadron": {
+      "n": 7,
+      "order_stated": 7,
+      "nonpert_stated": 1,
+      "mass_scheme_stated": 0,
+      "scale_evolution_stated": 0,
+      "continuation_stated": 0
+    },
+    "EW": {
+      "n": 3,
+      "order_stated": 0,
+      "nonpert_stated": 0,
+      "mass_scheme_stated": 0,
+      "scale_evolution_stated": 0,
+      "continuation_stated": 0
+    },
+    "lattice": {
+      "n": 1,
+      "order_stated": 0,
+      "nonpert_stated": 0,
+      "mass_scheme_stated": 0,
+      "scale_evolution_stated": 0,
+      "continuation_stated": 0
+    }
+  },
+  "complete_frame_entries": [],
+  "not_in_average": {
+    "nlo_fig93": 19,
+    "analytic_power_corrections_excluded": 3,
+    "mentioned_not_included": 2
+  },
+  "universe_mentioned": 60,
+  "checks": {
+    "C37": {
+      "name": "census of 36 entries coded from PDG 2024 Sec. 9.4",
+      "pass": true,
+      "detail": "N=36; counts={'order_stated': 29, 'nonpert_stated': 10, 'mass_scheme_stated': 2, 'scale_evolution_stated': 2, 'continuation_stated': 4}"
+    },
+    "C38": {
+      "name": "no determination carries a complete frame tag",
+      "pass": true,
+      "detail": "complete=0; mean fields per entry=1.31 of 5"
+    }
+  },
+  "all_pass": true
+}

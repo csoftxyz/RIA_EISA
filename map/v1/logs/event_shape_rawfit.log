@@ -1,0 +1,6 @@
+C66 PASS raw moments normalized (<2% tail) and reproduce Table 53 at 91.2 GeV
+C67 PASS max |data - Table53|/sigma = 1.64
+C68 PASS alpha_s=0.12120+-0.00454, chi2/dof=7.32/14, corr(alpha_s,alpha_0)=-0.97
+C69 PASS fully correlated systematics shift alpha_s to 0.12112 (chi2=10.3/14)
+C70 PASS alpha_s(M_Z) agrees with PDG 2026 world average (0.118+-0.0009) at 0.69 sigma (including fit error)
+wrote outputs/event_shape_rawfit.json and generated/tableS9.tex

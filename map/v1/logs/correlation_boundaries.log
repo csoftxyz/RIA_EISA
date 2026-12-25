@@ -1,0 +1,11 @@
+C97  Non-equicorrelation counterexample: nonnegative PSD R with divergent 1^T R^{-1} 1
+      eigs 1.0e-16,1.00,2.00; 1.v=0.586; 1^T R^-1 1 at eps=1e-6,1e-7,1e-8: 85788, 857866, 8578645  [pass]
+C98  Negative equicorrelation: floor-limit threshold vs finite-error PSD edge
+      block edge -0.1667; floor reaches 0.1% at rho=-0.1502 (NL), -0.1486 (all); finite covariance singular at -0.3067 (PDF family), finite threshold rho=-0.3030 (NL)/-0.3029 (all); at block edge total 0.342%/0.313%  [pass]
+C99  Target rescaling: fractional reduction 1 - tau/sigma and family ranking are target-independent
+      for tau=0.1%: NL rho=1 81.8%, rho=0 57.8%; tau=0.05% gives 90.9%/78.9%  [pass]
+C100  Tag test uncertainty: negative association is bounded away from zero; no positive predictive power
+      r=-0.327, bootstrap 95% CI [-0.463,-0.190]; mean z at Hamming<=1 0.50 vs >=2 0.25 (one-sided p=0.994); documentation-count Spearman rho=-0.12 (p=0.24)  [pass]
+C101  Power of the single raw-data cross-check: ALEPH cannot resolve the floor or the target
+      raw fit 0.1212+-0.0045 (3.7%): error is 38x target and 7.5x the frame-aligned error; Fisher fraction (target/err)^2 = 6.9e-04; residual to frame-aligned value 0.69 sigma  [pass]
+correlation_boundaries: all checks passed

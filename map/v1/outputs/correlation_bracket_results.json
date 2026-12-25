@@ -1,0 +1,184 @@
+{
+  "spreads": {
+    "tau": 0.00125,
+    "QQbar": 0.00135,
+    "PDF": 0.0022,
+    "jets": 0.0026,
+    "hadron": 0.00175,
+    "EW": 0.0014,
+    "lattice": 0.000445
+  },
+  "counts": {
+    "tau": 5,
+    "QQbar": 6,
+    "PDF": 7,
+    "jets": 7,
+    "hadron": 7,
+    "EW": 3,
+    "lattice": 1
+  },
+  "target": 0.000118,
+  "floors": {
+    "rho1_nl": 0.0006482075224949485,
+    "rho0_nl": 0.00027961455729052305,
+    "rho1_all": 0.00036686838052892544,
+    "rho0_all": 0.00023675580691181184,
+    "rho0_all_flag5": 0.00016213689995557893
+  },
+  "pct": {
+    "rho1_nl": 0.5493284088940242,
+    "rho0_nl": 0.23696148922925683,
+    "rho1_all": 0.31090540722790294,
+    "rho0_all": 0.20064051433204394,
+    "rho0_all_flag5": 0.1374041525047279
+  },
+  "factors_above_target": {
+    "rho1_nl": 5.493284088940242,
+    "rho0_nl": 2.369614892292568,
+    "rho1_all": 3.1090540722790294,
+    "rho0_all": 2.0064051433204395,
+    "rho0_all_flag5": 1.374041525047279
+  },
+  "budget": {
+    "rho1_nl": {
+      "floor": 0.0006482075224949485,
+      "uniform_remaining": 0.1820404668335511,
+      "uniform_reduction": 0.8179595331664489
+    },
+    "rho0_nl": {
+      "floor": 0.00027961455729052305,
+      "uniform_remaining": 0.42200950173490615,
+      "uniform_reduction": 0.5779904982650939
+    },
+    "rho1_all": {
+      "floor": 0.00036686838052892544,
+      "uniform_remaining": 0.3216412377372936,
+      "uniform_reduction": 0.6783587622627064
+    },
+    "rho0_all": {
+      "floor": 0.00023675580691181184,
+      "uniform_remaining": 0.49840382603140676,
+      "uniform_reduction": 0.5015961739685932
+    },
+    "rho0_all_flag5": {
+      "floor": 0.00016213689995557893,
+      "uniform_remaining": 0.7277800428670387,
+      "uniform_reduction": 0.2722199571329613
+    }
+  },
+  "single_family": {
+    "rho1": {
+      "by_family": {
+        "tau": {
+          "share": 0.26891071502018504,
+          "remaining": 0.09556473911783929,
+          "reduction": 0.9044352608821608
+        },
+        "QQbar": {
+          "share": 0.23054759518191445,
+          "remaining": 0.08854356874418194,
+          "reduction": 0.9114564312558181
+        },
+        "PDF": {
+          "share": 0.08681260169814857,
+          "remaining": 0.05446682886366987,
+          "reduction": 0.9455331711363302
+        },
+        "jets": {
+          "share": 0.06215576807973952,
+          "remaining": 0.04610674547359259,
+          "reduction": 0.9538932545264074
+        },
+        "hadron": {
+          "share": 0.1371993443980536,
+          "remaining": 0.06841371079294645,
+          "reduction": 0.9315862892070536
+        },
+        "EW": {
+          "share": 0.21437397562195873,
+          "remaining": 0.08540478786963518,
+          "reduction": 0.9145952121303649
+        }
+      },
+      "best": "tau",
+      "reduction": 0.9044352608821608
+    },
+    "rho0": {
+      "by_family": {
+        "tau": {
+          "share": 0.2501897620760806,
+          "remaining": 0.22676787962074854,
+          "reduction": 0.7732321203792515
+        },
+        "QQbar": {
+          "share": 0.2573968745638689,
+          "remaining": 0.22984072125192653,
+          "reduction": 0.7701592787480734
+        },
+        "PDF": {
+          "share": 0.11307646788045998,
+          "remaining": 0.15464662224831077,
+          "reduction": 0.8453533777516893
+        },
+        "jets": {
+          "share": 0.08096007463630567,
+          "remaining": 0.1313015328111279,
+          "reduction": 0.8686984671888721
+        },
+        "hadron": {
+          "share": 0.17870697291148613,
+          "remaining": 0.19307748011909545,
+          "reduction": 0.8069225198809046
+        },
+        "EW": {
+          "share": 0.11966984793179877,
+          "remaining": 0.1589805852968232,
+          "reduction": 0.8410194147031768
+        }
+      },
+      "best": "QQbar",
+      "reduction": 0.7701592787480734
+    }
+  },
+  "shares_rho1_nl": {
+    "tau": 0.26891071502018504,
+    "QQbar": 0.23054759518191445,
+    "PDF": 0.08681260169814857,
+    "jets": 0.06215576807973952,
+    "hadron": 0.1371993443980536,
+    "EW": 0.21437397562195873
+  },
+  "checks": [
+    [
+      "C87",
+      "Generalised equicorrelation floor equals the closed form",
+      "non-lat rho=0,0.5,1: max rel. dev. 0.0e+00",
+      "pass"
+    ],
+    [
+      "C88",
+      "Bracket of the plug-in floor: perfect correlation vs independent entries",
+      "rho=1: NL 0.549%, all 0.311%; rho=0: NL 0.237%, all 0.201%, all+FLAGx5 0.137%",
+      "pass"
+    ],
+    [
+      "C89",
+      "Correlation no-go: no uniform rho in [0,1] reaches the 0.1% target",
+      "best case (rho=0): NL 2.37x, all 2.01x, all+FLAGx5 1.37x target",
+      "pass"
+    ],
+    [
+      "C90",
+      "Target reduction budget: uniform vs single-family-only improvement",
+      "uniform reduction: NL 81.8% (rho=1), 57.8% (rho=0), all+FLAGx5 27.2%; best single family: 90.4% (rho=1, tau), 77.0% (rho=0, QQbar)",
+      "pass"
+    ],
+    [
+      "C91",
+      "Elasticity identity d ln sigma_floor / d ln s_c = +p_c at rho=1",
+      "max |numeric - p_c| = 1.6e-10; tau 0.2689, jets 0.0622",
+      "pass"
+    ]
+  ],
+  "all_pass": true
+}

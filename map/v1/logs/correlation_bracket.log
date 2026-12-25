@@ -1,0 +1,11 @@
+C87  Generalised equicorrelation floor equals the closed form
+      non-lat rho=0,0.5,1: max rel. dev. 0.0e+00  [pass]
+C88  Bracket of the plug-in floor: perfect correlation vs independent entries
+      rho=1: NL 0.549%, all 0.311%; rho=0: NL 0.237%, all 0.201%, all+FLAGx5 0.137%  [pass]
+C89  Correlation no-go: no uniform rho in [0,1] reaches the 0.1% target
+      best case (rho=0): NL 2.37x, all 2.01x, all+FLAGx5 1.37x target  [pass]
+C90  Target reduction budget: uniform vs single-family-only improvement
+      uniform reduction: NL 81.8% (rho=1), 57.8% (rho=0), all+FLAGx5 27.2%; best single family: 90.4% (rho=1, tau), 77.0% (rho=0, QQbar)  [pass]
+C91  Elasticity identity d ln sigma_floor / d ln s_c = +p_c at rho=1
+      max |numeric - p_c| = 1.6e-10; tau 0.2689, jets 0.0622  [pass]
+correlation_bracket: all checks passed
