@@ -345,8 +345,8 @@ def main():
             title_sub = l[3:].strip()
             break
     header.append("{\\large " + inline(title_sub) + "}\\\\[6pt]")
-    header.append("\\textit{Companion to the Physics Letters B manuscript\\ ``A percent-level naturalness ceiling and")
-    header.append("the geometry--seesaw obstruction in three-family $SO(10)$ orbifold GUTs''.}")
+    header.append("\\textit{Companion to the Physics Letters B manuscript\\ ``Geometry--seesaw exclusion and")
+    header.append("conditional naturalness bounds in three-family $SO(10)$ orbifold GUTs''.}")
     header.append("\\end{center}")
     header.append("\\vspace{2pt}\\hrule\\vspace{10pt}")
     header.append("")

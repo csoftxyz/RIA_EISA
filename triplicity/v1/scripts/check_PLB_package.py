@@ -66,7 +66,7 @@ if not re.search(r"\\section\{Anomaly-free skeleton and scope\}", s):
     errors.append("missing scope section")
 for pat, msg in [
     (r"\\begin\{thebibliography\}", "missing bibliography"),
-    (r"\\title\{A percent-level naturalness ceiling", "title not updated"),
+    (r"\\title\{Geometry--seesaw exclusion", "title not updated"),
     (r"Declaration of competing interest", "missing competing-interest statement"),
     (r"Data availability", "missing data-availability statement"),
 ]:

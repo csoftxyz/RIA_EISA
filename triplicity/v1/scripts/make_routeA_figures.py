@@ -39,7 +39,7 @@ BRANCHES = [
         ("T0: trT^2=18, trT^3=24", "pass"),
         ("Exact D-flat: trD^3=0, D^2=I", "nogo"),
         ("V(D)=10 m^2 phi^2 -> runaway", "nogo"),
-        ("Z,Z' pair gives positive quartic", "tension"),
+        ("S,S' pair gives positive quartic", "tension"),
         ("T0 Hessian: 62+ / 12 zero", "tension"),
         ("Global M1/G1 not excluded", "nogo"),
     ]),
@@ -87,7 +87,7 @@ BRANCHES = [
         ("racetrack hand-set W0,N", "nogo"),
         ("hand-set uplift -> dS", "tension"),
         ("only MSSM LSP DM", "pass"),
-        ("no axion / no accessible Z'", "nogo"),
+        ("no axion / no accessible singlet", "nogo"),
     ]),
 ]
 
@@ -467,7 +467,7 @@ def draw_audit_workload(outfile="figS6_audit_workload_3d.png"):
 
 
 def draw_joint_squeeze(outfile="fig2_PLB_joint_squeeze"):
-    """Three-panel audited squeeze plot: vacuum island, heavy Z', proton decay."""
+    """Three-panel audited squeeze plot: vacuum island, singlet floor, proton decay."""
     import numpy as np
     fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.6), dpi=240)
     fig.patch.set_facecolor("white")
@@ -488,7 +488,7 @@ def draw_joint_squeeze(outfile="fig2_PLB_joint_squeeze"):
     ax.set_title("(a) 75 vacuum island vs perturbativity", fontsize=12, fontweight="bold")
     ax.grid(alpha=0.25)
     ax.legend(fontsize=7.5, loc="upper right", framealpha=0.9)
-    # Panel (b): positive branch Z' floor
+    # Panel (b): positive branch singlet mass floor
     ax = axes[1]
     C0 = 0.0205
     lam = np.linspace(math.sqrt(C0) + 0.003, 0.60, 400)
@@ -501,14 +501,14 @@ def draw_joint_squeeze(outfile="fig2_PLB_joint_squeeze"):
     ax.axvline(lpl, color="#e67e22", ls=":", lw=1.8, label=r"$\lambda_{\max}(M_{\rm Pl})$")
     m10 = math.sqrt(C0 / (l10 ** 2 - C0))
     mpl = math.sqrt(C0 / (lpl ** 2 - C0))
-    ax.axhline(m10, color="#2c3e50", ls="-.", lw=1.4, label=rf"$m_{{Z'}}/M_{{\rm GUT}}\geq {m10:.3f}$")
+    ax.axhline(m10, color="#2c3e50", ls="-.", lw=1.4, label=rf"$m_S/M_{{\rm GUT}}\geq {m10:.3f}$")
     ax.plot([l10, lpl], [m10, mpl], "o", color="#c0392b", ms=7)
     ax.fill_betweenx([0, 3.5], 0.12, l10, color="#27ae60", alpha=0.07)
     ax.set_xlim(0.12, 0.55)
     ax.set_ylim(0, 3.5)
     ax.set_xlabel(r"singlet coupling $\lambda$", fontsize=11)
-    ax.set_ylabel(r"$m_{Z'}/M_{\rm GUT}$", fontsize=11)
-    ax.set_title(r"(b) Positive branch: no light $Z'$", fontsize=12, fontweight="bold")
+    ax.set_ylabel(r"$m_S/M_{\rm GUT}$", fontsize=11)
+    ax.set_title(r"(b) Positive branch: $m_S$ floor", fontsize=12, fontweight="bold")
     ax.grid(alpha=0.25)
     ax.legend(fontsize=7.5, loc="upper right", framealpha=0.9)
     # Panel (c): proton decay bound

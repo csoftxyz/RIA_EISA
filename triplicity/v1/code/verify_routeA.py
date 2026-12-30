@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Route A verification for DZR1140:
-  Homogeneity obstruction -> classification -> minimal SU(5) x Z3 toy model.
+Route A verification for the geometry-seesaw exclusion audit:
+  T^2/Z_3 SO(10) orbifold GUT selection rules -> conditional naturalness bounds.
 
 All algebraic anomaly checks use exact Fraction arithmetic.
 Only the Landau-pole estimate uses floating point (timing/order-of-magnitude only).
