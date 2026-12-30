@@ -16,7 +16,7 @@ Headline results reproduced by the code:
 | Diagonal Cartan 75 involutions: exactly 12 five-cycle sign patterns, one S₅ orbit, D²=I, tr D³=0, exact cubic F-flat runaways | Sec. 234 |
 | Negative-mass branch: analytic large-A vacuum-margin cap 2.00602899% at C*=0.5942655681; F-term-complete sextic does not raise it | Secs. 219–222 |
 | Positive-mass branch survivor: 6.362676% at A=6.11, C=0.0205 (K=0); 6.193% at K=0.05; full 74-dim angular Hessian positive (min 0.616) | Secs. 224, 231–232 |
-| β_λ/λ = [316λ² − 2g²C₂(75)]/(16π²), 316=4N+16 (N=75), C₂(75)=8; Landau pole 0.1117 e-folds at λ=1.5; λ<0.3495/0.2615/0.2313 for pole above 10/100 M_GUT / M_Pl | Sec. 229 |
+| β_λ/λ = [316λ² − 2g²C₂(75)]/(16π²), 316=4N+16 (N=75; adopted one-loop convention, robustness discussed in Letter §3.3), C₂(75)=8 derived from l(75)=25; Landau pole 0.1117 e-folds at λ=1.5; λ<0.3495/0.2615/0.2313 for pole above 10/100 M_GUT / M_Pl | Sec. 229 |
 | Perturbativity excludes the negative-mass T₀ island for all A; singlet mass parameter m_S ≥ 0.449 M_GUT (log label `mZ'` is the singlet scalar mass, not a gauge boson) | Secs. 230–231 |
 | Dim-8 lifting operator S² tr(Φ⁶): relative correction (M_GUT/M*)⁶ = 1.9×10⁻⁷ at M*=2.622×10¹⁷ GeV | Sec. 225 |
 | Conservative dim-5 proton decay: M_S ≳ 0.77–4.8×10³ TeV; tanβ≳20 needed to exclude M_S=100 TeV | Sec. 223 |
