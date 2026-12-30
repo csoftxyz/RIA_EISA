@@ -1,0 +1,155 @@
+## 0. Slim-Letter restructuring (2026-12-30, latest)
+
+- Rewrote `manuscript/routeA_PLB_letter.tex` and `.md` from ~3900 to ~2000 body words (abstract 220 words, 14 references, one main figure): removed the separate obstruction-map figure from the Letter (kept in Supplement/package) and retained only the three-panel joint-squeeze figure as Letter Fig. 1.
+- Moved the former 1059-word §4.1 and all secondary scan details into a new **Supplement §S12** (“Detailed audit evidence relocated from the Letter”), including: 75-island edges, analytic 2.00602899% cap, F-term K-scan, positive-branch 6.36%/6.193%, finite-λ windows, 75-multiplicity Landau pole, global-A edge 0.4284346, Hessian 0.615999 and Z′ bounds; plus brane seesaw/axion/neutrino and flavor/proton/moduli details.
+- Abstract now explicitly restricts the 2.006% ceiling to the F-term-complete quartic-plus-singlet effective potential and “in the controlled range”; the UV-sensitive large-A caveat is retained in §3.1 and Outlook.
+- Added two classic references and citations: Masiero–Nanopoulos–Tamvakis–Yanagida, Phys. Lett. B 115 (1982) 380; Derendinger–Kim–Nanopoulos, Phys. Lett. B 139 (1984) 170 (flipped SU(5) contrast in Outlook). All 14 bibitems are cited.
+- Unified the dim-5 proton-decay 100 TeV threshold to tanβ≳20 (derived from the audited M_S(tanβ) benchmark: M_S=20.97 TeV at tanβ=10 scales as sin⁻²2β; exact crossing at tanβ=14.86), replacing tanβ≳22 in the old figure caption and tanβ≥30 in the old Letter text; Supplement line 435 and §S12 updated accordingly.
+- Updated `scripts/check_PLB_package.py` for the slim-Letter contract: abstract ≤220 words, Letter body ≤2600 words, headline values required in the Letter, full detailed numerical strings required in Supplement §S12. Latest result: abstract_words=220, letter_body_words=1993, bibitems=14 cites=14, RESULT: PASS.
+- Data availability now states code/logs/atlas are included in the Supplementary Material of this submission and will be deposited with a Zenodo DOI upon acceptance; no repository URL is fabricated because no Route A remote exists in the working tree (the RIA_EISA URL belongs to a different paper).
+
+# PLB revision notes (2026-12-30)
+
+This revision responds to the reviewer-style self-evaluation of the earlier draft. It includes the four escape-route audits (Sections 213–217) and the latest physics refinements (Sections 218–234): total **234 Sections / 2,418 assertions**.
+
+## 1. Abstract revision (2026-12-30)
+
+- Rewrote the abstract to make the only perturbative branch's quantitative outcome explicit: 6.36% tuning, positive full 74-dimensional Hessian, and the forced bound \(m_{Z'}\ge0.449\,M_{
+m GUT}\simeq9	imes10^{15}\) GeV, so no light \(Z'\) survives.
+- Kept the abstract at 220 words and retained both structural obstructions and the four audited escape routes.
+
+## 1d. Positive-prediction subsection and boundary cleanup
+
+- Added a dedicated Letter subsection **“Forced Green–Schwarz axion and conditional neutrino benchmark”**: the anomalous U(1)_A charges Tr q=-144, Tr q^3=-120 make a GS axion a forced ingredient; its decay constant and cosmology require hidden-sector/UV input and are not claimed as a controlled signal.
+- Restored the conditional falsifiable neutrino statement: brane 126 benchmark gives M_R~(0.67-0.72)M_GUT, normal ordering, Σmν≈59 meV, inside projected CMB-S4–DESI sensitivity.
+- Corrected the moduli/cosmology paragraph that previously said “no viable axion” without qualification, which could contradict the forced GS axion; it now distinguishes model-independent light states from the forced hidden-sector axion.
+
+## 1c. Theorem-level additions (Sections 233–234) and headline rewrite
+
+- **Section 233 (crystallographic Z_N exclusion):** fixed-point counts for T²/Z_N (N=2,3,4,6) are 4,3,2,1, so three fixed-point families lock N=3. Any nontrivial SU(5) twist assigns the bulk 126 singlet phase ζ_N^{5q}; since gcd(5,N)=1, it is projected out for every N. Fixed-point family geometry and bulk 126 seesaw are mutually exclusive in this crystallographic class.
+- **Section 234 (75 Cartan involution classification):** among all 252 six-five sign vectors in the diagonal Cartan basis, exactly 12 are orthogonal to su(5); they form one S5 orbit of twelve 5-cycle sign patterns, all with D²=I₁₀, trD³=0, P₇₅(D²)=0 exact cubic F-flat runaways. Scope is explicitly the diagonal Cartan class.
+- **Title superseded:** current title is “A percent-level naturalness ceiling and the geometry–seesaw obstruction in three-family SO(10) orbifold GUTs”; the earlier “Two structural obstructions…” title is historical.
+- **Title/abstract reframed** around the 2.006% closed-form naturalness ceiling theorem and the geometry–seesaw exclusion; abstract also restores the forced GS axion (anomalous U(1)_A) and the Σmν≈59 meV normal-ordering benchmark as honest completion predictions.
+- **Honest novelty boundary:** priority search for 75 flat directions and non-Cartan involutions remains a pre-submission check; the paper is still a constrained structural/no-go result and does not claim a no-go for all orbifold GUTs.
+
+## 1b. Latest addition: Section 232 (full F-term completion on the positive branch)
+
+- Restored the full singlet $F$-term $|F_S|^2$ on the only perturbative positive-\(m_{75}^2\) branch, where Section 231 had kept the quartic truncation.
+- The sextic term is $Kc_3^2x^6$ with \(K=\kappa^2\ge0\); its cubic cross term only shifts \(A\), and its constant is direction independent.
+- Over \(K=0.001\)--\(1\), \(A=5.4\)--\(8\), \(C=0\)--\(0.2\), no \(K>0\) point improves the \(K=0\) optimum: the best nonzero value is \(6.193\%\) at \(K=0.05,\ A=6.11,\ C=0.015\), versus \(6.3627\%\) at \(K=0\). At \(K=1\) the tuned point \(A=6.11,\ C=0.0205\) loses its nontrivial minimum.
+- Therefore the \(6.36\%\) tuning is an upper bound for the \(F\)-term-complete singlet potential; this closes the last superpotential-term loophole but still produces no positive new physics or light \(Z'\).
+- Audit counts updated to **234 Sections / 2,418 assertions**; output 763,180 bytes, SHA256 `86705EF2484F025235CDF3AC3851049E69E10B3CFEB141227F3F053AA0FCBFA6`; code 34,764 lines, 257 top-level functions, 2,218 check call sites.
+
+## 1a. Latest addition: Section 231 (full angular Hessian and forced heavy Z' in the only perturbative branch)
+
+- At the positive-\(m_{75}^2\) survivor \(A=6.11,C=0.0205\), the full 74-dimensional angular Hessian has 12 SM-orbit zero modes, 62 positive modes (minimum \(0.616\), 2.09 times the \(A=5\) benchmark) and no negative mode; the point \(x=1.069587,\ V=-0.0153894\) is a genuine local minimum, not a saddle.
+- Perturbativity bounds the singlet mass from below: with \(\lambda>\sqrt{C}=0.14318\) and the \(10\,M_{
+m GUT}\) ceiling \(\lambda\le0.34947\), \(r=m_{Z'}^2/M^2=C/(\lambda^2-C)\ge0.20171\), so \(m_{Z'}\ge0.44912\,M_{
+m GUT}\simeq9.0	imes10^{15}\) GeV. Up to \(M_{
+m Pl}\) (\(\lambda\le0.23129\)) this strengthens to \(m_{Z'}\ge0.78825\,M_{
+m GUT}\simeq1.58	imes10^{16}\) GeV.
+- Physics conclusion: the only perturbative branch is locally controlled but \(6.36\%\)-tuned and cannot host a light or accessible \(Z'\). The improved audit removes any saddle ambiguity while reinforcing that the minimal completion has no accessible new-physics signature.
+
+## 1. Scientific scope and claims
+
+- Retitled the Letter to **“Two structural obstructions in a minimal three-family SO(10) orbifold GUT on T²/Z₃”**; removed the broader “obstructions to a realistic … GUT” phrasing and restricted the leading-75 statement to the leading \(Z_{12}\)-invariant EFT rather than an exact all-orders theorem.
+- Added **Sec. 2, “Scope and minimality assumptions”**, with six explicit assumptions (orbifold/twist, minimal brane content, leading \(Z_{12}\)-invariant effective superpotential up to field dimension four with cutoff \(M_*\), no Wilson lines/extra flux, one-loop matching, 4D EFT level).
+- Restricted the discrete-symmetry claim to the finite scanned class (\(Z_N\), \(N=2,\dots,15\), and representative \(S_3,A_4,A_5,S_4\) embeddings); no longer states a theorem for arbitrary \(Z_N\).
+- Replaced the previous list of **untested escape routes** in the Letter and Supplement S0.1/S11 by the **completed audit** of all four routes (Sections 213–217): \(SU(2)_{4+}\) family symmetry/quasi-anarchy, \(126+\overline{126}\) missing-partner DTS, Wilson-line/non-minimal projections, and warped/non-perturbative Kähler corrections; each is now recorded with its obstruction or residual UV-completion condition.
+- Made the conclusion explicitly conditional and identified the two sharpest geometric outputs: the exact 75 \(D\)-flat direction and the projection of the bulk 126 singlet.
+- Sharpened the Letter and Supplement around novelty and physical significance: the title, 220-word abstract, Introduction and Discussion now separate the two exact obstructions (bulk-126 singlet projection and the 75 \(D\) runaway) from conditional model-building costs; added the gauge Coleman–Weinberg wrong-vacuum statement (the CW-only radial minimum is the non-SM \(D\) vacuum breaking \(SU(5)\to U(1)^4\), while its shift at \(x=1\) is only 0.54% of the tree F-term quartic); and stated explicitly that no new particle, symmetry, or MSSM deviation survives on the minimal skeleton and that a future completion must specify brane 126+126bar plus GS/hidden sector, a singlet/Kähler lifting with \(M_*>2.6\times10^{17}\) GeV, and non-minimal flavor/threshold inputs. The audit baseline at the start of that round was 217 Sections / 2,305 PASS; the latest rounds add Sections 218–228 (see below).
+
+- **New quantitative physics in the 75 sector (Section 218).** The old one-sided statement “\(C>C_{\rm crit}\sim1.59\) is excluded” was incomplete. Scanning the stabilized potential \(V_{\rm eff}=-\phi^2+Ac_3\phi^3+[C+9q_4]\phi^4\) against the audited competitor directions shows that at \(A=5\) the SM-singlet \(T_0\) is the lowest vacuum only on a **finite island** \(1.0441<C<1.5420\). The lower edge is set by a generic \(G_1\) direction (not by \(D\); at \(C=0.90\), \(V(G_1)-V(T_0)=-3.67\times10^{-3}\)) and the upper edge by \(M_1\). The best margin anywhere in the island is \(0.004469\), only **0.94% of \(|V(T_0)|\)**, at \(C=1.4800\). Gauge Coleman–Weinberg shifts the upper edge by \(+3.3\%\) to \(\sim1.59\) but leaves the island intact. Thus \(T_0\) is a percent-level tuned valley bounded by non-SM minima on both sides, a sharper and more falsifiable statement than the earlier one-sided bound. This is a quantitative vacuum-selection conclusion, not a technical consistency check.
+
+- **Global-A naturalness bound (Section 219).** Section 218 fixed \(A=5\); a referee could ask whether another cubic soft ratio makes \(T_0\) natural. Scanning \(A=3,5,10,20,50,100,200,500\) over \(C\in[0.05,10]\) shows that every \(A\) admits a finite \(T_0\) island, but the best relative margin increases monotonically from \(0.478\%\) (\(A=3\)) and \(0.936\%\) (\(A=5\)) to the analytic large-\(A\) cap \(2.006\%\) at \(C_*=0.59427\) derived in Section 220 (all scanned values at or below \(2.01\%\)). Varying the soft ratio therefore cannot rescue naturalness: \(T_0\) stays a percent-level tuned valley across the scanned \((A,C)\) plane. This closes the main “parameter-choice” attack on the 75 conclusion.
+
+- **Analytic large-A cap (Section 220).** The numerical \(2.00\%\) saturation is now derived rather than extrapolated. For fixed \(B=C+9q_4\) and \(b=Ac_3\to\infty\), the deepest stationary point lies on the negative-\(\phi\) branch, \(x_*=-3b/(4B)+O(1/b)\), with \(V_{\min}=-27b^4/(256B^3)+O(b^2)\). Hence the relative gap of competitor \(k\) to \(T_0\) tends to \(1-R_k(C)\), \(R_k=(c_{3,k}/c_{3,T_0})^4[(C+9q_{4,T_0})/(C+9q_{4,k})]^3\). The max--min optimum is the \(G_1\)--\(M_1\) crossing \(R_{G_1}=R_{M_1}\), at \(C_*=9(rq_{4,G_1}-q_{4,M_1})/(1-r)=0.59427\) with \(r=(c_{3,M_1}/c_{3,G_1})^{4/3}\), giving the closed-form cap \(1-R_*=2.00603\%\). Exact minimization at \(A=10^6\) agrees to better than \(10^{-8}\), and moving away from \(C_*\) lowers the limiting margin. This replaces a scanned asymptote by an analytic theorem and strengthens the naturalness obstruction; it does not introduce a new positive-physics prediction, and the minimal completion remains closed unless non-minimal ingredients are specified.
+
+- **EFT-validity boundary of the large-A cap (Section 221).** The Section 220 cap is exact for the quartic \(\mathbf{75}\) potential, but it is not a controlled small-field expansion. At \(C_*\), the exact \(T_0\) minimum lies at \(x=-1.10084\) for \(A=5\) and \(x=-79.4640\) for \(A=500\), scaling as \(x_*/A\to-0.15891956\); the cubic/quartic ratio at the minimum tends to \(-4/3\) (from \(-0.962\) at \(A=5\) to \(-1.33326\) at \(A=500\)). A dimension-five operator \(x^5/M\) has relative size \(|x_*|/M\): for \(M=10\) field units it is \(0.110\) at \(A=5\) but \(7.95\) at \(A=500\), and \(A=500\) requires \(M\gtrsim79.5\) field units to remain controlled. The Letter and Supplement now state explicitly that the large-\(A\) end is UV-sensitive and that the robust statement is: within the minimal quartic \(\mathbf{75}\) potential no \(A\) makes \(T_0\) natural, while the controlled \(A\approx5\) benchmark already gives only \(0.94\%\) margin. This does not rescue \(T_0\); it tightens the conclusion boundary against a referee attack on the quartic extrapolation. No new positive physics is claimed, and further work on the minimal completion remains closed.
+
+- **F-term-complete sextic bound (Section 222).** Restoring the full singlet F-term \(|F_S|^2=K c_3^2 x^6+2\sqrt{K} y c_3 x^3+y^2\) adds only a non-negative sextic term \(K c_3^2 x^6\) (the cross term is absorbed into \(A\), \(y^2\) is direction independent, and the sextic vanishes on \(D\)). The optimized \(A=5\) margin falls from \(0.936\%\) (\(K=0\)) to \(0.867\%\) (\(K=1\)) and \(0.780\%\) (\(K=3\)); over \(K=0.01\)–\(10\), \(A=5\)–\(500\) the maximum is \(1.8562\%\), below \(2.00603\%\). Thus the \(2.006\%\) cap is a uniform upper bound for the F-term-complete singlet family, not a quartic-truncation artifact.
+
+- **Corrected proton-decay bound direction and chiral window (Section 223).** The earlier draft inverted the chirality-suppressed 2x2 bound (\(M_S\lesssim0.3\) TeV) and mis-scaled the lower conservative Frobenius end by \(10^3\) (\((0.77\text{--}4.8)\times10^3\) TeV). Section 153 gives required \(M_S=0.7719,2.859,20.97,637.88,4792.19\) TeV for \(\tan\beta=3,5,10,30,50\), i.e. \(0.77\text{--}4.79\times10^3\) TeV. Since \(\tau_p\propto M_S^2\), the condition is \(M_S\ge M_{\rm req}\): the 2x2 block gives \(M_S\ge0.3014\) TeV, and the first-generation \(c_{11}\) entry gives \(M_S\ge1.14\times10^{-4}\) TeV. At \(M_S=100\) TeV, \(\tau/\tau_{\rm SK}\) is \(1.68\times10^4,1.22\times10^3,22.7,0.0246,4.36\times10^{-4}\) for the conservative estimate (only \(\tan\beta\ge30\) is excluded), \(1.10\times10^5\) for the 2x2 block, and \(7.7\times10^{11}\) for \(c_{11}\). Thus low-\(\tan\beta\) conservative dim-5 is compatible with 100 TeV SUSY, and flavor-conserving dim-5 is harmless; only \(O(1)\) sfermion flavor mixing restores the conservative bound. This is a physical conclusion-boundary correction, not a new positive-physics prediction.
+
+- **Opposite-sign quadratic branch and no natural T0 (Section 224).** Reversing the sign of the 75 quadratic term, \(V(x)=+x^2-Ac_3 x^3+(C+9q_4)x^4\), keeps the origin stable and places the exact \(D\) direction at \(V=0\) instead of a runaway. A deterministic scan over \(A=5.5\)–\(20\), \(C=0\)–\(0.5\) (same audited competitors) gives a best global \(T_0\) margin of \(6.3627\%\) at \(A=6.11\), \(C=0.0205\) (\(V_{T_0}=-0.0153894\); gaps \(D/Sp_4/M_1/G_1=0.0153894/0.008194/0.0010095/0.0009792\)), with \(G_1/M_1\) limiting. At \(C=0.9\) no sampled \(A\) up to \(10^6\) gives a global \(T_0\), and at \(A=10^6\), \(C_*=0.5942655681\) the margin returns to \(2.00602899\%\), reproducing the analytic \(G_1/M_1\) cap. Thus the sign of \(m_{75}^2\) is not a loophole for natural \(T_0\). This is a new quantitative sign-branch result, not a new positive-physics prediction; the minimal completion remains closed.
+
+- **UV dimension and exactness boundary of the 75 flat direction (Section 225).** With the chosen \(Z_{12}\) charges \(Q(\mathbf{75})=1\), \(Q(S)=9\), a term \(S^m\operatorname{tr}(\Phi^n)\) requires \(9m+n\equiv0\pmod{12}\). No dimension-3 term is invariant: in particular \(\operatorname{tr}\Phi^3\) has charge 3 and is forbidden. The leading terms are the dimension-4 \(S\operatorname{tr}\Phi^3\) and \(S^4\), both requiring \(1/M_*\); they are therefore not renormalizable. Along \(D\), all \(S^m\operatorname{tr}\Phi^3\) terms vanish and \(S^8\) is direction independent; the first allowed \(D\)-lifting operator is the dimension-8 \(S^2\operatorname{tr}\Phi^6\) (\(\operatorname{tr}D^6=10\), \(P_{75}(D^5)=D\)), with pure \(\operatorname{tr}\Phi^{12}\) lifting at dimension 12. In the quartic normalization \(|\kappa s/M_*|=1\), \(s/M_*=1/\kappa\); the EFT field range \(s\le M_*\) implies \(\kappa\ge1\), so the worst case \(\kappa=1\) gives a squared relative correction \((\phi/M_*)^6\sim(M_{\rm GUT}/M_*)^6\): \(1.9\times10^{-7}\) at \(M_*=2.622\times10^{17}\) GeV, below \(10^{-4}\) for \(M_*>4.64M_{\rm GUT}\) and below \(10^{-6}\) for \(M_*>10M_{\rm GUT}\), but \(O(1)\) at \(M_*=M_{\rm GUT}\). If \(Z_{12}\) were relaxed, the renormalizable \(\kappa\operatorname{tr}\Phi^3\) operator would preserve the same \(D\)-flat direction. The exactness statement is therefore a leading-\(Z_{12}\) EFT statement with cutoff \(M_*\), and the paper no longer calls \(S\operatorname{tr}\Phi^3\) renormalizable; the first obstruction is robust for \(M_*\gtrsim4.64M_{\rm GUT}\).
+
+- **Singlet-coupling bound on the 75 quartic and the A=5 benchmark (Section 226).** In the singlet stabilization \(W_{\rm st}=\lambda Z\operatorname{tr}(\Phi^2)+MZZ'\), integrating out \(Z,Z'\) gives \(C=\lambda^2m_{Z'}^2/(M^2+m_{Z'}^2)<\lambda^2\). An \(O(1)\) perturbative coupling \(\lambda\le1\) therefore implies \(C<1\), but the full \(A=5\) \(T_0\) island is \(1.0441<C<1.5420\): it is inaccessible for \(\lambda\le1\), and its lower edge requires \(\lambda>1.0218\) even for \(m_{Z'}\gg M\). The \(C<1\) branch first becomes nonempty at \(A_{\min}=5.19\); its best margins are \(1.1137\%\) at \(A=7\), \(C=0.999\), and \(1.5604\%\) at \(A=10\), \(C=0.814\), while the large-\(A\) optimum \(C_*=0.59427\) needs only \(\lambda\ge0.7709\) and remains capped at \(2.00603\%\). Thus \(\lambda\le1\) removes the controlled \(A\approx5\) benchmark and forces \(A>5.19\), whereas retaining the \(0.94\%\) \(A=5\) point requires \(\lambda>1.02\). This is a quantitative constraint on the singlet UV completion, not a new positive-physics prediction.
+
+- **Finite-lambda access window and full-island threshold (Section 227).** Since \(C=\lambda^2r/(1+r)\) with \(r=m_{Z'}^2/M^2>0\) maps \(r\in(0,\infty)\) onto \(0<C<\lambda^2\), finite \(\lambda\) truncates the \(A=5\) island to \(1.0440347<C<\min(1.5420733,\lambda^2)\). The exact tree edges are \(C_{\rm low}=1.0440347\) (G1) and \(C_{\rm high}=1.5420733\) (M1). Retaining the full \(0.9358\%\) island therefore requires \(\lambda>\sqrt{1.5420733}=1.241802\), not merely \(\lambda>1.0218\). For \(1.0218<\lambda<1.2418\) the best margin rises continuously from zero: \(0.1612\%\) at \(\lambda=1.05\), \(0.4241\%\) at \(\lambda=1.10\), and \(0.8711\%\) at \(\lambda=1.20\), with the supremum approached as \(C\to\lambda^2\). Reaching \(0.25\%\), \(0.50\%\), and \(0.75\%\) requires \(\lambda>1.0663\), \(1.1155\), and \(1.1706\), respectively. At the best point \(C=1.48\), \(\lambda=1.25\) requires \(m_{Z'}^2/M^2=17.94\), while \(m_{Z'}=M\) requires \(\lambda=1.7205\). These are below the naive unitarity ceiling \(\sqrt{4\pi}=3.54\) and \(\lambda\sim1.24\)--\(1.72\) is still an \(O(1)\) perturbative coupling. The finite-\(\lambda\) bound therefore removes only the restricted \(\lambda\le1\) benchmark; Section 228 shows explicitly that \(\lambda=1.5\) recovers the full island. What survives is the percent-level vacuum tuning, not an impossible coupling. No new positive physics is claimed; the minimal completion remains tuned/closed.
+
+- **Algebraic viability of the singlet completion at O(1) lambda (Section 228; superseded by Section 229).** At \(\lambda=1.5<\sqrt{4\pi}=3.5449\), \(\lambda^2=2.25>C_{\rm high}\), and the full \(0.9358\%\) island maps algebraically to \(0.8657<m_{Z'}^2/M^2<2.1783\), i.e. \(0.930<m_{Z'}/M<1.476\). The exact best point \(C=1.48\) requires \(r=m_{Z'}^2/M^2=1.92208\) and reproduces the full \(0.93583\%\) margin (\(V(T_0)=-0.4775413\), minimum gap \(0.0044690\)). If one requires \(m_{Z'}\le M\) (\(r\le1\)), then \(C<\lambda^2/2\) and retaining the full island needs \(\lambda>\sqrt{2C_{\rm high}}=1.7562\). This mapping is only algebraic: Section 229 shows that the running coupling with the full 75 multiplicity is non-perturbative for \(\lambda=1.5\).
+- **75-multiplicity Landau pole corrects the O(1)-lambda claim (Section 229).** The naive \(\sqrt{4\pi}\) single-coupling bound omits the 75 components in \(\operatorname{tr}(\Phi^2)\). With \(C_2(\mathbf{75})=8\) (from \(10\otimes\overline{10}=1+24+75\)) and \(N=75\), \(\beta_\lambda/\lambda=[(4N+16)\lambda^2-2g^2C_2]/(16\pi^2)\); with \(g^2=4\pi/24.3\), \(A=2.0011\) and \(D=0.05240\). At \(\lambda=1.5\), \(\beta_\lambda/\lambda=4.45\) and the Landau pole lies only \(0.1117\) e-folds (factor 1.118) above \(M_{\rm GUT}\); \(\lambda=1.2418\) gives 0.1634 and \(\lambda=1.0\) gives 0.2532. Requiring the pole above \(10(100)\,M_{\rm GUT}\) gives \(\lambda<0.3495(0.2615)\); to \(M_{\rm Pl}\) gives \(0.2313\). Even the generous 10-\(M_{\rm GUT}\) ceiling has \(\lambda^2=0.1221<C_{\rm low}=1.044\) and is a factor 2.92 below the \(A=5\) edge \(\lambda>1.0218\). The \(A=5\) island is therefore excluded in the perturbative 4D EFT; controlled perturbativity re-closes the minimal singlet completion unless new physics below \(M_*\) or a non-perturbative UV completion is specified.
+
+- Reduced the abstract to **220 words** (from the longer 2026-12-29 version; exactly at the 220-word cap).
+- Removed the large main-text summary table; the same information is now in the Supplement, leaving a compact Letter with one figure.
+- Replaced the dark 3D main figure by a clean white-background 2D obstruction map:
+  - `figures/fig1_PLB_obstruction_map.pdf` (vector, used by the LaTeX source),
+  - `figures/fig1_PLB_obstruction_map.png` (400 dpi fallback).
+- Added the footnote distinction: leaf count is schematic/atlas structure, while status is the physics outcome.
+- Clarified throughout that **PASS** means an assertion executed as expected, not that the model survives; the 2,418 assertions are not 2,418 independent no-go theorems. The physics map has 9 branches and 49 leaves.
+
+## 3. Technical additions to the Supplement
+
+- **S0.1:** explicit assumptions, scope, and audited escape routes (Sections 213–217).
+- **S2.4:** general \(4\times4\) color-triplet mass matrix determinant and a benchmark table (minimal point, symmetric 50 block, diagonal-grid range).
+- **S5:** explicit \(Z_{12}\) exponent matrix \(K\), \(Y_u=C_u\odot\varepsilon^K\), \(Y_d=C_d\odot\varepsilon^{K+1}\), and benchmark \(C_u,C_d\) magnitudes/phases; clarified that the residual \(Z_2\) is a representation kernel and gives no proton-decay selection rule.
+- **S6.2:** explicit high-scale-SUSY dim-5 proton-lifetime formula and note on the 5.9 vs 6.6 ×10³³ yr reference bound.
+- **S11:** literature comparison and a clear statement of the new results versus audited alternatives; added the Section 217 CG row-splitting audit showing that generic \(O(1)\) \(SU(5)\) CG coefficients restore rank 3 for the schematic Eq. (26) triplet matrix, so the literal rank-2 degeneracy is a schematic notation point rather than a no-go for the missing-partner mechanism (brane-localization and anomalous-\(U(1)_A\) embedding costs remain).
+- Updated references to 12 entries in both Letter and Supplement.
+
+## 4. Author metadata and declarations
+
+- Added the author list, affiliations, corresponding author, and emails used in the sibling project manuscript:
+  Yuxuan Zhang (Jilin University; csoft@live.cn), Weitong Hu (Aviation University of Air Force; csoft@hotmail.com), Wei Zhang (Jilin University; zwei25@mails.jlu.edu.cn).
+- Added “Declaration of competing interest” and “Data availability” sections.
+
+## 5. Verification of the revised package
+
+- `scripts/check_PLB_package.py` static checks pass:
+  - abstract 220 words;
+  - 12 bibitems, 12 cited keys, 3 labels, 3 refs, no missing figure;
+  - no placeholder text;
+  - Supplement contains S0.1, S2.4 determinant, \(Z_{12}\) coefficient table, proton formula, S11, and \(SU(2)_{4+}\) caveat.
+  - Supplement contains the Section 222 \(|F_S|^2\) consistency paragraph and uniform-bound statement, Section 223 corrects the proton-decay bound direction and span, Section 224 adds the opposite-sign quadratic branch (6.3627% best margin and 2.00602899% large-\(A\) cap), Section 225 adds the UV-dimension/exactness paragraph (dimension-8 \(S^2\operatorname{tr}\Phi^6\) first lift, \((M_{\rm GUT}/M_*)^6\) worst-case suppression), Section 226 adds the singlet-coupling bound (lambda<=1 implies C<1, removing the A=5 island and forcing A>5.19), and Section 227 adds the finite-lambda access window (exact edges 1.0440347/1.5420733, full island requires lambda>1.241802, finite-lambda margins 0.1612%/0.4241%/0.8711%, best point m_Z'^2/M^2=17.94 at lambda=1.25), Section 228 gives the algebraic lambda=1.5 mapping (r=1.9221, full 0.93583% margin), and Section 229 adds the 75-multiplicity running (beta_lambda/lambda=[316 lambda^2-2g^2C2]/(16pi^2), Landau pole 0.1117 e-folds above M_GUT at lambda=1.5, ceilings lambda<0.3495 at 10 M_GUT and lambda^2=0.1221<C_low=1.044), excluding A=5 in the perturbative 4D EFT; the static check rejects the old reversed proton bound and old renormalizable-superpotential wording, and requires the corrected 0.77-4.79e3 TeV span, \(M_S\ge0.30\) TeV wording, and the Section 224/225/226/227/228/229 numbers; abstract remains 220 words; static check returns RESULT: PASS.
+- The final audit rerun (2026-12-30) is authoritative: **EXIT=0, 2,418 PASS / 0 FAIL** (Section 229 adds 7 checks), output 763,180 bytes (753,686 characters), SHA256 `86705EF2484F025235CDF3AC3851049E69E10B3CFEB141227F3F053AA0FCBFA6`; diagnostics/atlas/CSV/figures regenerated from this output.
+
+## 6. Still to do locally before journal submission
+
+1. ~~**Compile the LaTeX**~~ **Done 2026-12-30 (final round):** both surfaces are compiled in-package — `manuscript/routeA_PLB_letter.pdf` (9 pages, `elsarticle` preprint 12pt) and `supplement/routeA_PLB_supplement.pdf` (26 pages, generated from `supplement/routeA_PLB_supplement.tex` by `scripts/md_to_tex_supplement.py`). See section 7.
+2. Confirm PLB's current abstract/page requirements against the compiled PDF; the source is 220-word abstract, 14 references, one figure, and no main-text table.
+3. Add funding/acknowledgements if applicable, and replace the “archive upon acceptance” data-availability wording with the final repository DOI/URL when available.
+4. Consider supplying the main figure in the journal's preferred vector format (PDF is already included).
+
+## 2026-12-30（第三轮闭环）：摘要统一上界矛盾、阈值与文档同步
+- 修正摘要 vs 正文硬矛盾：原摘要“sextic or reversed quadratic mass cannot exceed cap”不成立（反转质量分支 6.36%/6.193% > 2.006%）。现明确为：2.006% 帽仅对 negative-mass branch 成立；sextic does not raise this cap；reversed quadratic removes runaway but survivor tuned at 6.4% or worse。摘要压至恰好 220 词（checker 上限）。
+- tanβ 口径改为保守 `tanβ ≳ 20`（Letter 正文、Fig. 1 caption、Supplement §S6/S12、README/checker 全部同步）；原 ≳15 处于插值不确定带，改取覆盖各插值口径的保守侧。
+- 清除 MANIFEST.md/README.md 陈旧描述：fig1_PLB_obstruction_map.* 与 fig1_PLB_no_go_overview.png 标注为 legacy/historical, not used in the Letter；唯一主图标为 fig2_PLB_joint_squeeze.*（Letter Fig. 1）；MANIFEST 的 220 words/12 refs/two main figures 更新为 220 words/14 refs/1 figure；README 同步 220-word abstract。
+- 重建 MANIFEST.sha256 与 zip 后复验：check_PLB_package.py RESULT: PASS (abstract_words=220, letter_body_words=1993, bibitems=14 cites=14)。
+
+## 2026-12-30（最终轮）：PDF 编译与死标签清理
+
+- **主文 PDF**：`manuscript/routeA_PLB_letter.pdf`，tectonic 0.17.0 编译（`elsarticle` preprint 12pt，图形路径 `../figures/`），9 页，137.9 KB；渲染与 fig2 引用正常。
+- **补充材料 PDF**：新增转换器 `scripts/md_to_tex_supplement.py`（纯 stdlib，把 `routeA_PLB_supplement.md` 逐节转为 LaTeX：标题层级、数学、6 处 `![]()` 图片转 `\includegraphics`、表格、列表、代码段），生成 `supplement/routeA_PLB_supplement.tex` 并编译为 `supplement/routeA_PLB_supplement.pdf`，26 页，3.7 MB，figS1–S6 全部嵌入。
+- **死标签清理**：主文 `\section{Outlook}` 的未被引用标签 `sec:discussion` 已删除（编译日志零未定义引用；checker 现在 labels=2 refs=2）。
+- **摘要口径复核**：md 版摘要 206 词（tex 版 220 词），均在 PLB 250 词上限内；摘要 6.4% 表述与补充材料 S2.3/S2.4 的 6.3627%/6.193% 数值一致，无矛盾。
+- MANIFEST.md / README.md 已登记两份 PDF 与转换器；MANIFEST.sha256 与 zip 重建后全量复验通过。
+
+## 2026-12-30（复跑一致性验证）：全部代码与论文结果核对
+
+在独立目录 `../rerun_20261230/pkg`（投稿包完整副本）重执行全部代码，与留档产物逐字节/计数比对：
+
+- **主审计程序** `code/verify_routeA.py`：
+  - Python 3.12.10 复跑输出与留档（Python 3.13）**逐字节完全一致**（MD5 相同、去 CR 后 diff = 0 行、2418 PASS / 0 FAIL）。
+  - Python 3.14.6 复跑出现 104 行浮点末位差异、1 个 FAIL，均为跨解释器 libm 舍入噪声，逐项核查：差异只出现在 `unitarity residual / m1/m3 / SVD eigen-residual / simplex residual / determinant` 等**机器精度级浮点尾数**（1e-15–1e-11 量级）；唯一 FAIL 为 Sec.176 对最轻中微子质量 m₁ 写死的 `|m₁ − 6.808783e-11| < 1e-16` 判据——m₁ 由 `sqrt(max(0,x))` 从近零本征值开方，跨版本浮点噪声把 6.81e-11 推到 0.0，绝对容差过紧导致假阳性。**该数值 6.808783e-11 及 m₁/m₃ 的具体尾数在正文与补充材料中均未引用**，论文所有主张（2.00603%、6.3627%、m_Z′≥0.449、Σmν、m_ββ 等）在两版下逐字一致。故 FAIL 属复现工具鲁棒性问题，不影响任何科学结论。
+- **转换器** `scripts/md_to_tex_supplement.py`：重跑输出与留档 `supplement/routeA_PLB_supplement.tex` **逐字节一致** ✓。
+- **图集构建器** `scripts/build_verification_atlas.py`：重跑 atlas / CSV / CODE_INDEX / audit_statistics.json 四项产物全部 **逐字节一致** ✓（234 节 / 2418 / 0 / 763180 B / SHA 不变）。
+- **配图脚本** `scripts/make_routeA_figures.py` + `make_PLB_obstruction_map.py`：全部 PNG 与留档 **逐字节一致** ✓；两张 PDF 仅内嵌 `CreationDate` 时间戳不同（`/Producer` 同为 matplotlib 3.11.2），图形内容一致。
+- **结论**：投稿包内所有代码在干净环境重跑，结果与论文一致；确定性可复现（同版本解释器逐字节复现，跨版本仅机器精度尾数差异且不触及任何被引主张）。
+
+## 2026-12-30（AI 声明）：Elsevier 生成式 AI 声明加入
+
+- 主文 `routeA_PLB_letter.tex` 与 `routeA_PLB_letter.md` 在 Data availability 之后新增 `\section*{Declaration of generative AI in scientific writing}` / `## Declaration of generative AI in scientific writing`，按 Elsevier Generative AI 政策口径写明：使用 Qwen AI 助手辅助核对验证代码、复跑审计脚本与改善文字可读性，作者审阅编辑并对内容负全责。
+- 主文 PDF 重编译（tectonic 0.17.0 + elsarticle，仍 9 页，142 KB）；checker 全 PASS（abstract 220 / body 1993 / bibitems=cites=14 / labels=refs=2，均在 PLB 限制内）。补充材料不含该声明（Elsevier 声明随主文正文提交）。
+- PLB 格式合规复核：摘要 220 词（≤250 ✓）、elsarticle preprint ✓、无占位符/TODO ✓、四项声明齐全（Declaration of competing interest / Data availability / Declaration of generative AI）✓、参考文献 elsarticle-num 内联 thebibliography 14 条全被引 ✓、图 PDF 矢量 ✓、正文 1993 词（Letter 篇幅内 ✓）。
