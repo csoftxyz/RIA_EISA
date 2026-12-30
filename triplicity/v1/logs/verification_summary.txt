@@ -1,0 +1,20 @@
+Route A verification summary
+Date: 2026-12-30 (Asia/Shanghai)
+Environment: Windows local PC LAPTOP-1ANVPMVD
+Command: python verify_routeA.py
+Exit code: 0
+PASS: 2418
+FAIL: 0
+Output bytes: 763180
+Text characters: 753686
+Output SHA256: 86705EF2484F025235CDF3AC3851049E69E10B3CFEB141227F3F053AA0FCBFA6
+Code lines: 34764
+Code bytes: 1787543
+Top-level functions: 257
+All functions: 1144
+check(...) call sites: 2218
+AST assert statements: 18
+Complete assertion CSV: supplement/verification_assertions.csv (2418 rows)
+Complete section atlas: supplement/verification_atlas.md (234 sections)
+Complete code index: supplement/CODE_INDEX.md (257 top-level functions)
+Note: PASS counts include explicit no-go tests; PASS does not mean the model is viable.
